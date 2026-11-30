@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { preconnect } from "react-dom";
-import { Playfair_Display, DM_Mono, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LazyToaster } from "@/components/lazy-toaster";
 import { SiteHeader } from "@/components/site-header";
@@ -16,20 +16,29 @@ import { sanityFetch } from "@/lib/sanity/client";
 import { postCountQuery } from "@/lib/sanity/queries";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const playfairDisplay = localFont({
+  // Playfair Display, self-hosted (Google's latin files)
+  src: [
+    { path: "../lib/fonts/files/playfair-display/playfair-display-latin-normal-400-900.woff2", weight: "400 900", style: "normal" },
+  ],
   variable: "--font-display",
-  subsets: ["latin"],
 });
 
-const dmMono = DM_Mono({
+const dmMono = localFont({
+  // DM Mono, self-hosted (Google's latin files)
+  src: [
+    { path: "../lib/fonts/files/dm-mono/dm-mono-latin-normal-400.woff2", weight: "400", style: "normal" },
+    { path: "../lib/fonts/files/dm-mono/dm-mono-latin-normal-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-mono",
-  weight: ["400", "500"],
-  subsets: ["latin"],
 });
 
-const sourceSans3 = Source_Sans_3({
+const sourceSans3 = localFont({
+  // Source Sans 3, self-hosted (Google's latin files)
+  src: [
+    { path: "../lib/fonts/files/source-sans-3/source-sans-3-latin-normal-200-900.woff2", weight: "200 900", style: "normal" },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tonygreenberg.com";
