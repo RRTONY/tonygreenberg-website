@@ -1,0 +1,175 @@
+/*
+ * Unified Intimacy Intelligence Assessment stylesheet, ported from the UIIA Manus app's client/src/index.css
+ * (source export, 2026-12-01), same approach as aqueous.css / sake.css: every selector is scoped under
+ * .uiia-root (the /intimacy-assessment layout's wrapper), and the app's :root colors became the shadcn
+ * tokens on the wrapper, so bg-background, text-muted-foreground, border-border etc. show the app's
+ * "Neural Cartography" palette (deep navy) inside this section only. The app forced its dark theme
+ * (ThemeProvider defaultTheme="dark", not switchable), so the section stays dark whatever the main site's
+ * theme. Its five signal colors are site tokens (globals.css: uiia-cyan, uiia-coral, uiia-violet,
+ * uiia-phosphor, uiia-amber).
+ *
+ * Fonts come from next/font (src/lib/fonts/uiia-fonts.ts): `font-sans` reads --font-body and `font-mono`
+ * reads --font-mono (globals.css @theme inline), so they're pointed at IBM Plex Sans and Space Mono here;
+ * the app's `font-display` (Space Grotesk) is a class below.
+ *
+ * Only the pieces the pages use are carried over: the app's .container and .flex rules, .glow-cyan and the
+ * print styles. Not carried: the unused glitch-text / scan-lines / pulse-ring / topo-drift effects and the
+ * content-protection rules (no text selection, no image dragging), which went with ContentProtection.
+ */
+.uiia-root {
+  --radius: 0.5rem;
+  --background: oklch(0.13 0.025 265);
+  --foreground: oklch(0.93 0.005 250);
+  --card: oklch(0.17 0.03 265);
+  --card-foreground: oklch(0.93 0.005 250);
+  --popover: oklch(0.17 0.03 265);
+  --popover-foreground: oklch(0.93 0.005 250);
+  --primary: oklch(0.82 0.15 192);
+  --primary-foreground: oklch(0.13 0.025 265);
+  --secondary: oklch(0.22 0.03 265);
+  --secondary-foreground: oklch(0.85 0.01 250);
+  --muted: oklch(0.2 0.025 265);
+  --muted-foreground: oklch(0.65 0.02 250);
+  --accent: oklch(0.6 0.22 285);
+  --accent-foreground: oklch(0.95 0.005 285);
+  --destructive: oklch(0.72 0.18 25);
+  --destructive-foreground: oklch(0.13 0.025 265);
+  --border: oklch(0.28 0.04 265);
+  --input: oklch(0.22 0.03 265);
+  --ring: oklch(0.82 0.15 192);
+  --font-body: var(--font-uiia-plex), "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: var(--font-uiia-mono), "Space Mono", monospace;
+  color-scheme: dark;
+}
+
+@layer base {
+  .uiia-root *,
+  .uiia-root *::before,
+  .uiia-root *::after {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  /* The app's body: bg-background text-foreground font-sans, antialiased. */
+  .uiia-root {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* The app's own .container (padding steps; Tailwind's container utility sets the max-width, as in the app). */
+  .uiia-root .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .uiia-root .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .uiia-root .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .uiia-root .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* The app's `font-display` (Tailwind theme font in the app). */
+  .uiia-root .font-display {
+    font-family: var(--font-uiia-grotesk), "Space Grotesk", system-ui, sans-serif;
+  }
+
+  .uiia-root .glow-cyan {
+    box-shadow: 0 0 20px oklch(0.82 0.15 192 / 0.3), 0 0 40px oklch(0.82 0.15 192 / 0.1);
+  }
+}
+
+@layer utilities {
+  /* The rating slider as the app's shadcn version drew it (a 6px track, a 16px white thumb with a cyan
+     ring and shadow); this site's vendored slider (src/components/ui/slider.tsx) is the newer, thinner style. */
+  .uiia-root [data-slot="slider-track"][data-orientation="horizontal"] {
+    height: 0.375rem;
+  }
+
+  .uiia-root [data-slot="slider-thumb"] {
+    width: 1rem;
+    height: 1rem;
+    border-color: var(--primary);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiia-root *,
+  .uiia-root *::before,
+  .uiia-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══ PRINT (Print / Save Results) ═══ */
+@media print {
+  .uiia-root nav,
+  .uiia-root canvas,
+  .uiia-root footer,
+  .uiia-root button {
+    display: none !important;
+  }
+
+  .uiia-root,
+  .uiia-root * {
+    color: #1a1a1a !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #ccc !important;
+  }
+
+  .uiia-root {
+    background: white !important;
+  }
+
+  .uiia-root .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .uiia-root section {
+    break-inside: avoid;
+  }
+
+  .uiia-root a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #666 !important;
+  }
+}
+
+/* Score and confidence bars growing in from the left, as the app's framer-motion width animation did
+   (initial width 0 -> the score). Used as animate-[uiia-grow_0.8s_ease-out_0.2s_both]. */
+@keyframes uiia-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
