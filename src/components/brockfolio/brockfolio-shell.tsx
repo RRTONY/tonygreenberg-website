@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, ChevronDown, ChevronRight, Menu, Search, TrendingUp, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { appPath, bf, navGroups } from "./nav";
+import { appPath, bf, navGroupsFor } from "./nav";
 
 // The Brockfolio app's DashboardLayout (top bar, slide-out menu, footer). In the app every page
 // wrapped itself in it; here it is the (shell) layout, so the menu keeps its state between pages.
@@ -18,7 +18,16 @@ import { appPath, bf, navGroups } from "./nav";
 
 export type ShellSummary = { portfolioLabel: string; healthLabel: string; healthScore: number };
 
-export function BrockfolioShell({ summary, children }: { summary: ShellSummary; children: ReactNode }) {
+export function BrockfolioShell({
+  summary,
+  role = "owner",
+  children,
+}: {
+  summary: ShellSummary;
+  role?: "owner" | "partner";
+  children: ReactNode;
+}) {
+  const navGroups = navGroupsFor(role);
   const pathname = usePathname();
   const location = appPath(pathname);
   const [isMenuOpen, setIsMenuOpen] = useState(false);

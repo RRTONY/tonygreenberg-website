@@ -105,6 +105,15 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
+/** Pages only the owner may open (owner's decision, 2026-12-01); partners don't see them in the menu. */
+export const OWNER_ONLY_PATHS = ["/add", "/session-analytics"];
+
+/** The menu for a role: partners get every group minus the owner-only pages. */
+export function navGroupsFor(role: "owner" | "partner"): NavGroup[] {
+  if (role === "owner") return navGroups;
+  return navGroups.map((g) => ({ ...g, items: g.items.filter((i) => !OWNER_ONLY_PATHS.includes(i.href)) }));
+}
+
 /** App path → readable page title, for Session Analytics. */
 export const PAGE_TITLES: Record<string, string> = {
   "/": "Intro",
