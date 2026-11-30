@@ -1,7 +1,7 @@
 import { AlertTriangle, Clock, Eye, Lock, Shield, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { connection } from "next/server";
-import { NotPorted } from "@/components/brockfolio/not-ported";
+import { PublicView } from "@/components/brockfolio/pages/public";
 import { ShareUnlockForm } from "@/components/brockfolio/share-unlock-form";
 import { resolveShareView } from "@/lib/brockfolio/share";
 import { brockfolioMetadata } from "@/lib/brockfolio/seo";
@@ -45,10 +45,8 @@ export default async function BrockfolioShareRoute({ params }: PageProps<"/brock
             <div className="text-xs text-[#D9C0B9]">© 2025 SIE Portfolio Intelligence™</div>
           </div>
         </div>
-        {/* WIP: the Public View (PublicDashboard) isn't ported yet. */}
-        <div className="brockfolio-root p-4">
-          <NotPorted title="Public Dashboard" />
-        </div>
+        {/* The Public View, rendered on the server only for a link whose password was accepted. */}
+        <PublicView />
       </div>
     );
   }
