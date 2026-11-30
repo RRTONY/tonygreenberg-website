@@ -1,4 +1,4 @@
-# Brockfolio port (/brockfolio) — WORK IN PROGRESS
+# Brockfolio port (/brockfolio) — all pages ported, not merged
 
 Brockfolio ("Portfolio Intelligence") was a private family-office dashboard on Manus
 (`portfoliofamilyoffice.manus.space`, source exported to `~/Downloads/brock-portfolio-dashboard` on the
@@ -61,10 +61,42 @@ webmaster's Mac: Vite + React 19 + wouter + tRPC + Drizzle/MySQL + Manus OAuth).
 _ip_rate_limits, _daf_accounts/_contributions/_grants. RLS on, no policies (service role only). The webmaster applies
 it; until then analytics/share links quietly do nothing (`warnOnce`).
 
+## How a page is built (part 2, 2026-12-01)
+
+- Route `src/app/brockfolio/(gated)/(shell)/<route>/page.tsx` (Public View: `(gated)/public`, no menu, like the app):
+  `metadata = brockfolioMetadata(title)`, `await requireBrockfolioAccess("/brockfolio/<route>")` before anything else,
+  then `<XPage />` from `src/components/brockfolio/pages/<name>.tsx`. No catch-all any more: an unknown
+  `/brockfolio/x` is a plain 404.
+- Pages are Server Components; inline figures from the app's page files live in
+  `src/lib/content/brockfolio/pages/<name>.ts` (server-only). Radix Tabs/Select/Dialog from `ui-client.tsx` wrap
+  server-rendered children, so most tabbed pages need no client file.
+- Client islands (`<name>-client.tsx`, `client-bits.tsx`: AnimatedCounter, ClickableCard) take data only as props
+  and hold no portfolio facts. Filters over server-rendered cards use a small context (reputation, real estate,
+  deadlines, tax, benchmarks): the cards render on the server, the island only hides/shows them by key.
+- recharts charts are small client components; tooltip formatters are exported for tests.
+- Request-time values (`Date.now()`) are read in the route through a content helper (`requestTime()`), not in a
+  component (react-hooks/purity).
+- Owner only: `/add` and `/session-analytics` (partners get an "Owner Access Required" card and the menu hides them,
+  `OWNER_ONLY_PATHS` in `nav.ts`), and the Settings "Share links" card. Session lengths stay owner 20 min / partner 24 h.
+- Session Analytics reads sessions/overview on the server (`src/lib/brockfolio/session-analytics.ts`, owner checked
+  in the route); a row's page list, blocked IPs and unblock go through the owner-checked actions.
+- Settings: owner card to create/list/revoke share links (`createBrockfolioShareLink`, `listBrockfolioShareLinks`,
+  `revokeBrockfolioShareLink`); the app's own fields stay local only (its Save did nothing).
+- Fonts: self-hosted with `next/font/local` from `src/lib/fonts/files/<family>/` (Turbopack's Google-font loader
+  fails builds at random; see `feedback_self_hosted_fonts.md` from PR #63).
+
+## Leak check
+
+`pnpm build && pnpm start`, then `node scripts/check-brockfolio-leaks.mjs --base=http://localhost:3000`. It collects
+distinctive literals (names, quotes, $ figures; ~2150) from `src/lib/content/brockfolio/**`, drops ones the rest of
+the site also uses plus a short allow-list of generic status labels, then greps every `.next/static` file and the
+signed-out response of every `/brockfolio` route, and checks each route 307s to `/login?next=` with
+`Cache-Control: private, no-store` and `X-Robots-Tag: noindex`. Exit 1 on any hit. Run it after every batch.
+
 ## New dependency
 
-`recharts@3.10.1` (the app's 11 chart-using files: ~40 Area/Bar/Pie/Radar/Line/Composed charts). Flag for the
-owner (AGENTS.md: no new deps without asking).
+`recharts@3.10.1` (the app's 11 chart-using files: ~40 Area/Bar/Pie/Radar/Line/Composed charts). Approved by the
+owner (2026-12-01).
 
 ## Removed / not carried over
 
@@ -73,9 +105,14 @@ voiceTranscription, llm, the shared passwords, the per-IP 2-session cap (replace
 rate-limits share-link passwords), the gate's background video (Manus CDN). The Intro's two hero images were signed
 Manus links that now return "Unknown Key"; a CSS glass orb stands in (owner to supply images).
 
-## Status (2026-12-01)
+## Status (2026-12-01, part 2)
 
-Done: gate, layouts, data layer, CSS, fonts, primitives, shell, session badge/tracker, actions, migration,
-share route (shows "not ported" in place of the Public View), no-access/expired pages, robots/headers/SiteChrome,
-recent-creations card linked, Intro page. Every other route renders the gated "not ported yet" card
-(`(shell)/[page]/page.tsx`). See NEXTJS-MIGRATION-TODO.md for the remaining steps.
+Done: every page of the Manus app (28 routes + Intro) ported; Public View inside the share page; Session Analytics
+and Settings share links wired; owner-only pages; fonts self-hosted; `[page]` catch-all and `not-ported.tsx` deleted.
+Leak check: 0 hits. Differences from the app worth knowing: brand icons (X, YouTube, LinkedIn, Instagram) are generic
+lucide icons (this lucide has none); navy-on-dark headings on Risk/Tax/Reputation-type pages use the light text colour
+where they were unreadable; emoji icons are lucide icons; fixed multi-column grids collapse on phones; buttons that
+did nothing in the app still do nothing (Data Entry saves nothing, Settings Save, report requests). Session Analytics'
+"IP Rate Limiting" card describes the share-link password limit (5 wrong → blocked) instead of the app's 2-session cap.
+Open: apply migration 0012 and set the env vars (below), owner to supply the two Intro images, review on a deploy
+preview with a real owner and partner account.

@@ -184,7 +184,7 @@ export function PublicView() {
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <Reveal enter="fade-in slide-in-from-bottom-5">
             <blockquote className="font-serif text-3xl leading-tight font-light tracking-tight text-stone-100 md:text-5xl">
-              &ldquo;{publicCopy.quote}&rdquo;
+              {`\u201C${publicCopy.quote}\u201D`}
             </blockquote>
           </Reveal>
           <Reveal enter="fade-in" delay={0.3}>

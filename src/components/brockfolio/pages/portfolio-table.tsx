@@ -78,7 +78,8 @@ export function PortfolioTable({ investments }: { investments: ImpactTableRow[] 
   const expanded = investments.find((inv) => inv.id === expandedId);
 
   return (
-    <div className="overflow-x-auto">
+    // relative: without it the rows' absolutely placed pieces widened the page at 375px.
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[1100px]">
         <thead>
           <tr className="border-b border-border">
