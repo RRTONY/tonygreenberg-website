@@ -48,6 +48,11 @@
   --color-ochre: oklch(0.75 0.15 90);
   --color-cream: oklch(0.92 0.02 85);
   --color-earth: oklch(0.15 0.04 35);
+  /* Brockfolio (/brockfolio) neon accents, the hex values of the Brockfolio app's .text-neon-* utilities (2026-12-01). */
+  --color-neon-cyan: #00ffd1;
+  --color-neon-violet: #8b5cf6;
+  --color-neon-coral: #ff6b6b;
+  --color-soft-blush: #f0e1dc;
   --color-pri-cream: var(--pri-cream);
   --color-pri-parchment: var(--pri-parchment);
   --color-pri-ink: var(--pri-ink);

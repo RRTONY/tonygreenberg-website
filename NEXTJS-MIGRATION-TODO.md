@@ -15,6 +15,18 @@
 
 ## Current status — 2026-11-28
 
+**Brockfolio private dashboard at /brockfolio (2026-12-01, branch `feat/brockfolio`, WORK IN PROGRESS, not merged):**
+ported from its Manus app with a real server-side login (Supabase sign-in + owner/partner email allow-list,
+20 min / 24 h sessions checked on the server). Notes: `docs/ai/project_brockfolio_port.md`.
+- [x] Gate, layouts, server-only data layer, styles, shell/menu, session badge + analytics tracker, server actions,
+  share links (`/brockfolio/share/<token>`), no-access/expired pages, noindex + robots + no-store headers, Intro page.
+  Checked: typecheck and eslint on changed files pass.
+- [ ] Port the remaining 28 pages (each currently shows a gated "not ported yet" card): Dashboard (Home), Portfolio,
+  Wealth, Real Estate, Command Center first, then the rest; then the Public View inside the share page.
+- [ ] Vitest tests for access-rules / share-rules; build + signed-out curl/Playwright leak check of every route.
+- [ ] **Webmaster:** apply `supabase/migrations/0012_brockfolio.sql`; set `BROCKFOLIO_OWNER_EMAILS`,
+  `BROCKFOLIO_PARTNER_EMAILS`, `BROCKFOLIO_NOTIFY_EMAIL` in Netlify. **Owner:** OK the new `recharts` dependency.
+
 **Owner editing incident (Tony, 2026-11-26 P1): three causes found and fixed (2026-11-28, webmaster):**
 - [x] **Sanity webhook 401 since 2026-10-28:** the secret in Sanity no longer matched Netlify's
   `SANITY_WEBHOOK_SECRET` (Netlify hides the value, so it couldn't be read back). New 64-character
