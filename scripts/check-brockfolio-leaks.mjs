@@ -50,8 +50,8 @@ const elsewhere = walk(path.join(root, "src"))
   .map((f) => readFileSync(f, "utf8"))
   .join("\n");
 // Generic category labels the client components need as style-map keys or checklist labels
-// (investment types, statuses, document names). They describe no company, person or figure.
-const GENERIC = new Set(["Convertible Note", "Exit Planned", "409A Valuation", "Board Minutes"]);
+// (investment types, property and company statuses, document names). They describe no company, person or figure.
+const GENERIC = new Set(["Convertible Note", "Exit Planned", "409A Valuation", "Board Minutes", "Under Renovation", "In Litigation"]);
 const list = [...literals].filter((s) => !elsewhere.includes(s) && !GENERIC.has(s));
 console.log(`literals: ${list.length} (of ${literals.size}; the rest also appear outside Brockfolio)`);
 
