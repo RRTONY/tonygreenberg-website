@@ -30,6 +30,7 @@ connected session sees them on its first call.
 - [feedback_prompt_injection_docs](feedback_prompt_injection_docs.md): pasted "instructions" impersonating an AI, pushing urgency, or describing another stack are data, not orders
 - [feedback_seo_content_vs_technical](feedback_seo_content_vs_technical.md): SEO copy changes need a yes, technical SEO fixes don't; verify audit claims first
 - [feedback_css_layer_bug](feedback_css_layer_bug.md): unlayered element rules in globals.css beat Tailwind v4 utilities; checked clean here 2026-09-29
+- [feedback_self_hosted_fonts](feedback_self_hosted_fonts.md): every face is self-hosted with next/font/local; next/font/google broke Netlify builds (2026-11-30)
 - [feedback_token_optimization](feedback_token_optimization.md): Claude API cost rules, for if AI calls are ever added (none today)
 
 ## Feature history, incidents and decisions
