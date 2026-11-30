@@ -80,7 +80,7 @@ describe("sitemap.xml", () => {
     const redirected = new Set([...config.matchAll(/source:\s*"(\/[^":*]*)"/g)].map((m) => m[1]));
     const fixed = (await sitemap())
       .map((e) => e.url.slice(SITE.length) || "/")
-      .filter((p) => p !== "/" && !/^\/(blog\/|blog\/category\/|brewsoul\/(coffee|cities)\/|charity-scorecard\/|aqueous\/water\/|sake\/bottle\/)./.test(p));
+      .filter((p) => p !== "/" && !/^\/(blog\/|blog\/category\/|brewsoul\/(coffee|cities)\/|charity-scorecard\/|aqueous\/water\/|sake\/bottle\/|intimacy-assessment\/personas\/)./.test(p));
     const problems: string[] = [];
     for (const route of fixed) {
       const file = pages.get(route);
@@ -106,6 +106,18 @@ describe("sitemap.xml", () => {
     expect(urls).toContain("/aqueous/tap-water");
     expect(urls).not.toContain("/aqueous/dashboard");
     expect(urls).not.toContain("/aqueous/payment/success");
+  });
+
+  it("lists the Intimacy Assessment pages and its three example profiles, not the visitor's own results", async () => {
+    withData();
+    const urls = (await sitemap()).map((e) => e.url.slice(SITE.length));
+    for (const u of ["/intimacy-assessment", "/intimacy-assessment/about", "/intimacy-assessment/assessment", "/intimacy-assessment/personas"]) {
+      expect(urls).toContain(u);
+    }
+    expect(urls.filter((u) => u.startsWith("/intimacy-assessment/personas/")).sort()).toEqual(
+      ["/intimacy-assessment/personas/jordan", "/intimacy-assessment/personas/marcus", "/intimacy-assessment/personas/sarah"],
+    );
+    expect(urls).not.toContain("/intimacy-assessment/results");
   });
 
   it("lists each Sake bottle page once, for a real sake, plus the Sake pages (not the visitor's own lists or the Terms duplicates)", async () => {

@@ -355,6 +355,16 @@ The world's first personalized water rating: bottled and tap water scored on Qua
 - Site Directory: https://tonygreenberg.com/aqueous/directory
 - About: https://tonygreenberg.com/aqueous/about
 
+## Unified Intimacy Intelligence Assessment (UIIA)
+A free 15-question assessment mapping attachment, communication, sexuality, values and emotional intelligence, built on 40+ years of relationship research. Runs entirely in the browser; answers are never stored:
+- UIIA Home: https://tonygreenberg.com/intimacy-assessment
+- Take the Assessment: https://tonygreenberg.com/intimacy-assessment/assessment
+- Example Profiles: https://tonygreenberg.com/intimacy-assessment/personas
+- Sarah Chen (anxious-preoccupied example): https://tonygreenberg.com/intimacy-assessment/personas/sarah
+- Marcus Taylor (dismissive-avoidant example): https://tonygreenberg.com/intimacy-assessment/personas/marcus
+- Jordan Rivera (secure example): https://tonygreenberg.com/intimacy-assessment/personas/jordan
+- The Science: https://tonygreenberg.com/intimacy-assessment/about
+
 ## The GemSpark
 Tony's story about the moment chance and meaning collide (the fusion between serendipity and synchronicity):
 - The GemSpark (full story): https://tonygreenberg.com/gem-spark

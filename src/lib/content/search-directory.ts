@@ -116,6 +116,12 @@ export const SEARCH_DIRECTORY: PageItem[] = [
   { title: "Aqueous: Wall of Shame", href: "/aqueous/wall-of-shame", description: "Which billion-dollar brands sell the worst water", tags: ["wall of shame", "bottled water", "brands", "aqueous"] },
   { title: "Aqueous Filter Guide", href: "/aqueous/filter-guide", description: "Tested and ranked water filtration systems", tags: ["filter", "reverse osmosis", "water filter", "aqueous"] },
   { title: "Aqueous Pricing", href: "/aqueous/pricing", description: "Personalized AWI report and monthly water insights", tags: ["pricing", "report", "subscribe", "aqueous"] },
+  // The Unified Intimacy Intelligence Assessment, ported from Manus to /intimacy-assessment (2026-12-01).
+  // Descriptions are the pages' own words.
+  { title: "Unified Intimacy Intelligence Assessment", href: "/intimacy-assessment", description: "Map the invisible architecture of your intimacy. 15 questions, 10 minutes, decades of science", tags: ["intimacy", "uiia", "relationship", "attachment", "attachment style", "sexual blueprint", "communication", "compatibility", "assessment", "quiz"] },
+  { title: "Intimacy Assessment: Take the Assessment", href: "/intimacy-assessment/assessment", description: "15 questions across 5 domains: attachment, communication, sexuality, values and emotional intelligence", tags: ["intimacy", "uiia", "assessment", "quiz", "attachment", "relationship"] },
+  { title: "Intimacy Assessment: Example Profiles", href: "/intimacy-assessment/personas", description: "Three complete assessment profiles for diverse personas", tags: ["intimacy", "uiia", "personas", "example profiles", "anxious", "avoidant", "secure"] },
+  { title: "Intimacy Assessment: The Science", href: "/intimacy-assessment/about", description: "Built on 40+ years of peer-reviewed relationship research. Every score has a citation", tags: ["intimacy", "uiia", "science", "research", "gottman", "attachment theory", "ecr-r"] },
   // Added 2026-11-09: a reader searched for SoulSmoke; /spirits describes all of Tony's drinks sites.
   { title: "The Liquid Library", href: "/spirits", description: "Mezcal, tequila, sake, coffee and wine: Tony's liquid obsessions, including SoulSmoke (mezcal) and LiquidSun (tequila)", tags: ["spirits", "liquid library", "soulsmoke", "soul smoke", "mezcal", "agave", "liquidsun", "liquid sun", "tequila", "sake", "wine", "drinks"] },
   { title: "Built by Tony G", href: "/recent-creations", description: "Things Tony has built recently", tags: ["built", "creations", "portfolio", "projects", "tony g"] },
