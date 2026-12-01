@@ -15,7 +15,26 @@
 
 ## Current status — 2026-12-01
 
-**Intimacy Assessment (UIIA) rebuilt at `/intimacy-assessment` (2026-12-01, branch `feat/intimacy-assessment`, not merged):**
+**Brockfolio private dashboard at /brockfolio (2026-12-01, branch `feat/brockfolio`, all pages ported, not merged):**
+ported from its Manus app with a real server-side login (Supabase sign-in + owner/partner email allow-list,
+20 min / 24 h sessions checked on the server). Notes: `docs/ai/project_brockfolio_port.md`.
+- [x] Gate, layouts, server-only data layer, styles, shell/menu, session badge + analytics tracker, server actions,
+  share links (`/brockfolio/share/<token>`), no-access/expired pages, noindex + robots + no-store headers, Intro page.
+  Checked: typecheck and eslint on changed files pass.
+- [x] All 28 remaining pages ported (2026-12-01, part 2): Dashboard, Portfolio, Wealth, Real Estate, Command Center,
+  then Analytics, Benchmarks, Compliance, DAF, Deadlines, Documents, Impact, Impact Measurement, Investment Life,
+  Methodology, Optimization, Press, Public, Reports, Reputation, Reputation Economics, Risk, Social Impact, Tax,
+  Value Impact, Add Data, Settings (owner share-links card), Session Analytics (owner only). Public View shows inside
+  the share page. Catch-all "not ported" route removed. Fonts self-hosted (next/font/local).
+  Checked: typecheck, eslint, Vitest for every new file (90%+ lines), `pnpm build` (all /brockfolio routes ƒ),
+  `scripts/check-brockfolio-leaks.mjs` 0 hits in `.next/static` and signed-out responses, every route 307 to
+  `/login` with private/no-store and noindex; Playwright at 375/1280 with a local-only owner bypass (not committed).
+- [x] Vitest tests for access-rules / share-rules (part 1) and every ported page (part 2).
+- [x] **Webmaster:** `supabase/migrations/0012_brockfolio.sql` applied and verified; `BROCKFOLIO_OWNER_EMAILS` and
+  `BROCKFOLIO_NOTIFY_EMAIL` set in Netlify (2026-12-01). `BROCKFOLIO_PARTNER_EMAILS` not set yet (no partners).
+- [ ] **Owner:** review on a deploy preview with a real owner and a partner account; supply the two Intro images.
+
+**Intimacy Assessment (UIIA) rebuilt at `/intimacy-assessment` (2026-12-01, merged as PR #63, live):**
 from the Manus source export (`~/Downloads/intimacy-assessment`), same pages, copy, look and behaviour, minus Manus. Its own
 sub-site (own header, main header/footer hidden): Home, The Science, the 15-question assessment, Example Profiles (plus
 `/personas/sarah|marcus|jordan`), Results. Free as on live: the app's placeholder Stripe paywall, the dead donation banner and
@@ -27,7 +46,7 @@ Notes: `docs/ai/project_intimacy_assessment_port.md`.
 - [ ] **Owner:** the pages still say "Start Free Preview" / "Full assessment & personalized profile: $20" (live's wording)
   although the assessment is free; decide the wording. The app's 4 background pictures were already deleted on Manus
   (403), so those sections show gradients (as live does now); supply pictures if wanted.
-- [ ] Review the deploy preview, then merge.
+- [x] Merged (PR #63) and live; production builds fixed by self-hosted fonts (PR #64).
 
 ### Earlier — 2026-11-28
 

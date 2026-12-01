@@ -1,11 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const BROCKFOLIO_PATH_HEADER = "x-brockfolio-path";
+
 // Renamed from `middleware.ts` in Next.js 16 — same purpose: refreshes the
 // Supabase auth session on every matched request so Server Components (which
 // can't write cookies themselves) always see a valid session. Required by
 // Supabase's SSR pattern; see src/lib/supabase/server.ts.
 export async function proxy(request: NextRequest) {
+  // Brockfolio's gated layout redirects signed-out visitors to /login?next=<this page>; a layout
+  // can't see the URL, so pass the path along (src/lib/brockfolio/access.ts, currentBrockfolioPath).
+  // Only the return address depends on it; the check itself never trusts it.
+  if (request.nextUrl.pathname.startsWith("/brockfolio")) {
+    request.headers.set(BROCKFOLIO_PATH_HEADER, request.nextUrl.pathname);
+  }
   let response = NextResponse.next({ request });
 
   // Returning-visitor tracking for `ReturningVisitorHero` — ported from

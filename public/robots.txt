@@ -6,106 +6,139 @@
 # ── Standard search crawlers: full access ──
 User-agent: Googlebot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Bingbot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Applebot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Yandex
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Slurp
 Allow: /
+Disallow: /brockfolio
 
 # ── AI agents: full access to all content ──
 User-agent: GPTBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /brockfolio
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /brockfolio
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /brockfolio
 
 User-agent: YouBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: xAI-Bot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Grok
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Gemini
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Google-CloudVertexBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: mistral-ai
 Allow: /
+Disallow: /brockfolio
 
 User-agent: AI2Bot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Timpibot
 Allow: /
+Disallow: /brockfolio
 
 # ── Social preview crawlers: full access ──
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: LinkedInBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: WhatsApp
 Allow: /
+Disallow: /brockfolio
 
 User-agent: TelegramBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Slackbot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Discordbot
 Allow: /
+Disallow: /brockfolio
 
 # ── Content scrapers & SEO tools: blocked ──
 # CCBot feeds Common Crawl which powers AI training datasets — allowed
 User-agent: CCBot
 Allow: /
+Disallow: /brockfolio
 
 User-agent: Bytespider
 Disallow: /
@@ -137,6 +170,7 @@ Disallow: /
 # ── Default: allow all content, block internal paths ──
 User-agent: *
 Allow: /
+Disallow: /brockfolio
 Disallow: /api/
 Disallow: /.well-known/
 Disallow: /admin
