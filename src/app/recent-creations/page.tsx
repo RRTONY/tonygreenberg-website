@@ -120,9 +120,12 @@ const PROJECTS: Project[] = [
     icon: Heart,
   },
   {
-    title: "Vancefolio",
+    // The Brockfolio app (its card said "Vancefolio"), rebuilt at /brockfolio (2026-12-01): private,
+    // sign-in only (owner and partner accounts), so the link leads to the sign-in page.
+    title: "Brockfolio",
     tagline: "Family office intelligence, enforced.",
-    description: "A password-protected portfolio enforcement dashboard built for a family office. Tiered access controls, session management, and confidential analytics.",
+    url: "/brockfolio",
+    description: "A sign-in-protected portfolio enforcement dashboard built for a family office. Tiered access controls, session management, and confidential analytics.",
     category: "Family Office / DD",
     accent: "#7C3AED",
     icon: Briefcase,
