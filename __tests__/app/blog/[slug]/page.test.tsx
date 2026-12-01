@@ -128,8 +128,8 @@ const block = (key: string, text: string, style = "normal") => ({
 
 describe("/blog/[slug] page details", () => {
   it.each([
-    ["95", "bg-[#2E8B57]"],
-    ["80", "bg-[#4682B4]"],
+    ["95", "bg-[#226440]"],
+    ["80", "bg-[#315f85]"],
     ["65", "bg-[#B8860B]"],
     ["40", "bg-[#8B0000]"],
   ])("colours a validity score of %s with %s", async (score, cls) => {
