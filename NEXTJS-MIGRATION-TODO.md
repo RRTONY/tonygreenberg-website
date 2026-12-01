@@ -13,7 +13,92 @@
 - UI: Tailwind CSS v4 + shadcn/ui (Radix base) — same design-system convention the team already uses elsewhere. `next/image` for all images. No framer-motion — CSS transitions / `tailwindcss-animate` only.
 
 
-## Current status — 2026-11-26
+## Current status — 2026-12-01
+
+**Brockfolio private dashboard at /brockfolio (2026-12-01, branch `feat/brockfolio`, all pages ported, not merged):**
+ported from its Manus app with a real server-side login (Supabase sign-in + owner/partner email allow-list,
+20 min / 24 h sessions checked on the server). Notes: `docs/ai/project_brockfolio_port.md`.
+- [x] Gate, layouts, server-only data layer, styles, shell/menu, session badge + analytics tracker, server actions,
+  share links (`/brockfolio/share/<token>`), no-access/expired pages, noindex + robots + no-store headers, Intro page.
+  Checked: typecheck and eslint on changed files pass.
+- [x] All 28 remaining pages ported (2026-12-01, part 2): Dashboard, Portfolio, Wealth, Real Estate, Command Center,
+  then Analytics, Benchmarks, Compliance, DAF, Deadlines, Documents, Impact, Impact Measurement, Investment Life,
+  Methodology, Optimization, Press, Public, Reports, Reputation, Reputation Economics, Risk, Social Impact, Tax,
+  Value Impact, Add Data, Settings (owner share-links card), Session Analytics (owner only). Public View shows inside
+  the share page. Catch-all "not ported" route removed. Fonts self-hosted (next/font/local).
+  Checked: typecheck, eslint, Vitest for every new file (90%+ lines), `pnpm build` (all /brockfolio routes ƒ),
+  `scripts/check-brockfolio-leaks.mjs` 0 hits in `.next/static` and signed-out responses, every route 307 to
+  `/login` with private/no-store and noindex; Playwright at 375/1280 with a local-only owner bypass (not committed).
+- [x] Vitest tests for access-rules / share-rules (part 1) and every ported page (part 2).
+- [x] **Webmaster:** `supabase/migrations/0012_brockfolio.sql` applied and verified; `BROCKFOLIO_OWNER_EMAILS` and
+  `BROCKFOLIO_NOTIFY_EMAIL` set in Netlify (2026-12-01). `BROCKFOLIO_PARTNER_EMAILS` not set yet (no partners).
+- [ ] **Owner:** review on a deploy preview with a real owner and a partner account; supply the two Intro images.
+
+**Intimacy Assessment (UIIA) rebuilt at `/intimacy-assessment` (2026-12-01, merged as PR #63, live):**
+from the Manus source export (`~/Downloads/intimacy-assessment`), same pages, copy, look and behaviour, minus Manus. Its own
+sub-site (own header, main header/footer hidden): Home, The Science, the 15-question assessment, Example Profiles (plus
+`/personas/sarah|marcus|jordan`), Results. Free as on live: the app's placeholder Stripe paywall, the dead donation banner and
+the copy-blocking ContentProtection were removed. Per-page SEO + JSON-LD, sitemap (7), site search (4), `llms.txt`, own icon and
+share image; the `/recent-creations` UIIA card now links here (description corrected to the real five domains).
+Notes: `docs/ai/project_intimacy_assessment_port.md`.
+- [x] Checked: typecheck, eslint, UIIA unit tests (90%+ per file), production build (UIIA routes static), production server in
+  Chrome at 375/820/1280 (all routes, no console errors, no sideways scroll, full assessment to results and a persona).
+- [ ] **Owner:** the pages still say "Start Free Preview" / "Full assessment & personalized profile: $20" (live's wording)
+  although the assessment is free; decide the wording. The app's 4 background pictures were already deleted on Manus
+  (403), so those sections show gradients (as live does now); supply pictures if wanted.
+- [x] Merged (PR #63) and live; production builds fixed by self-hosted fonts (PR #64).
+
+### Earlier — 2026-11-28
+
+**Owner editing incident (Tony, 2026-11-26 P1): three causes found and fixed (2026-11-28, webmaster):**
+- [x] **Sanity webhook 401 since 2026-10-28:** the secret in Sanity no longer matched Netlify's
+  `SANITY_WEBHOOK_SECRET` (Netlify hides the value, so it couldn't be read back). New 64-character
+  secret set in Netlify (production, deploy previews, branch deploys) and `.env.local`, then on the
+  `tonygreenberg` webhook through Sanity's API. Checked: a correctly signed request to
+  `https://tonygreenberg.com/api/revalidate` and the netlify.app URL returns 200 `revalidated`; a
+  wrong signature returns 401. Still to confirm: the next real publish shows "success" in
+  `pnpm exec sanity hook logs tonygreenberg`.
+- [x] **Production builds failing since 2026-11-27** (both deploys of `4546e0a`, PR #61): Turbopack
+  "Can't resolve '@vercel/turbopack-next/internal/font/google/font'" right after "Next.js cache
+  restored"; deploy previews of the same code built fine. Rebuilt with the cache cleared: **ready**,
+  so PR #61 (essay contrast) is live now (checked on `/blog/your-blood-lies-without-your-dna`). If a
+  build fails like this again, retry with "Clear cache and deploy".
+- [x] **Tony not a Sanity member:** his 2026-11-03 invite (tony@tonygreenberg.com, Administrator)
+  was still pending. Re-sent 2026-11-28. Needs Tony to accept from that inbox.
+- [x] **No way to add pictures through MCP:** new `sanity_upload_image` tool (branch
+  `feat/sanity-image-upload`): uploads into Sanity and optionally sets the hero or adds an inline
+  picture to `body` / `updatedBody` as a draft. Checked: typecheck, lint, `test:changed` (197 tests,
+  changed files 100% lines). Notes: `docs/ai/project_mcp_server.md`. Not yet tested end to end on a
+  deploy preview with ChatGPT.
+- [ ] **Owner:** merge the tool, then run Tony's 15-step QA list (iPhone + desktop login, ChatGPT and
+  Claude connection, upload, place, preview, publish, undo) before calling the workflow fixed.
+- [x] **Claude.ai pictures (2026-11-28):** `request_upload_link` with `sanity_image` gives a private
+  page that uploads straight into Sanity and places the picture, same checks as the tool.
+  Checked: `test:changed` 228 tests. The site's Sanity token was confirmed able to upload
+  (1x1 test asset uploaded and deleted).
+- [ ] ThanksDOING `/thanksdoing` and `/thanksdoing.mp4` still 404 on live: **PR #60 is ready**
+  (2026-11-28: page made a Server Component with its own title, description, canonical and
+  absolute og:video; spinner on Share; 8 tests, 100%). Preview checked: page 200, MP4 200
+  `video/mp4`, byte ranges 206. **Needs:** iPhone test (share the file to WhatsApp and Messages,
+  forward from the recipient), then owner's yes to merge.
+
+### Earlier — 2026-11-27
+
+**Essay accessibility and responsive typography (2026-11-27, PR #61):** corrected the shared essay hero overlay to maintain white-text contrast even over a white image; removed the fixed-height text constraint; balanced headings, increased metadata sizes, improved quote legibility and tightened mobile spacing. Theme-aware gold labels and the site header wordmark now use the primary foreground accent. Code-quality checks passed for the four changed TSX files. No article wording or images changed.
+- [ ] Verify deploy preview and browser contrast, zoom and wrapping in both themes at 320 / 375 / 820 / 1280 / 1440px; owner approval before publishing.
+
+**Real hero for `grateful-smuggest-sentiment-or-selfish-act` (2026-11-27):** the team's "The Gratitude Circus" picture
+(1600x900) uploaded to Sanity (`image-ea4a0b1b6a8980cc445ba12436ee72d57621eb3e-1600x900-jpg`) and set as the post's
+`heroImage` (replaces the generated 2026-10-13 art). **Published 2026-11-27 (owner: "you can publish it").** Checked:
+live tonygreenberg.com essay page (200) serves the new image as hero and share image, the old art is gone.
+- [x] **Banner crop (2026-11-27, branch `fix/essay-hero-focus-point`):** the essay banner cut the picture to a centred
+  2000x900 strip and then trimmed it again, so the picture's own "The Gratitude Circus" sign was cut off. Now, when a
+  hero has a focus point (Sanity hotspot), the page sends the whole picture and positions it on that point; heroes
+  without one keep the old crop. This post's hotspot (x 0.5, y 0.12) is saved as a **draft**. Checked: typecheck,
+  lint, `test:changed`; a mock of the banner at 375 / 1280 / 2000px shows the full sign above the title.
+- [ ] **Owner:** yes to put the banner fix live (merge + publish the hotspot draft together).
+
+### Earlier — 2026-11-26
 
 **Sake for Sake's Sake rebuilt at /sake (2026-11-26, branch `feat/sake`, pushed to `main` on the webmaster's
 request):** Tony's sake guide, ported from its Manus export (`~/Downloads/sake-for-sakes-sake`) the same way as
@@ -228,6 +313,8 @@ Compiled copies (HTML, scripts, styles, plus a list of each one's Manus-hosted i
 2026-11-10; this is not a source-code export. Size: SoulSmoke 35 pages, LiquidSun 33, sake 50+, Find My Stem Cells
 30+, Aqueous 21 (with payments), Gem Spark 5. Six of the eight call a Manus server (logins, saved data); Find My
 Stem Cells and Intimacy run entirely in the browser. SoulSmoke's page header says "© 2025 Tony Huang" (check with Tony).
+**Update 2026-12-01:** Intimacy is now ported from its source export to `/intimacy-assessment` on branch
+`feat/intimacy-assessment` (not merged yet); see the 2026-12-01 status above and `docs/ai/project_intimacy_assessment_port.md`.
 The Oct 9 link removal (`d7492aa`) was done on the owner's instruction ("drop Manus links everywhere").
 **Decided (webmaster, 2026-11-10):** rebuild each product as real tonygreenberg.com pages, same code/UI/style,
 Manus parts removed. SoulSmoke first.
@@ -782,7 +869,7 @@ Source: legacy `client/src/pages/*.tsx`. Port real copy/structure into Next.js p
 - [x] `/quiz_25q` — PeptideQuiz25.tsx. Real content ported in full — all 25 questions across 5 scoring dimensions (Science Literacy, Red Flag Detection, Provider Evaluation, Regulatory Awareness, Personal Risk Assessment), all 4 answer choices with real feedback text per question, all 5 result profiles with real recommendations. Built `PeptideQuiz` (client component, `components/marketing/peptide-quiz.tsx`) matching the existing single-file precedent set by `engage-audit.tsx`. The email-gate phase's "GET MY REPORT" never posted anywhere even in the legacy source (no backend call in its handler) — kept as real client-only gating. `AssessmentResultActions`'s "Send to Tony"/"Keep Private" (a tRPC CRM write) was dropped; "Download PDF" (`window.print`) kept since it's real and backend-free. Legacy hero image (CloudFront) confirmed 403. Reused `PeptideShutdownBanner` + `BioChainCTA`. Verified live: 200 OK, intro copy/dimensions present, typecheck/lint/production-build clean.
 - [x] `/clock-keeper-part-2` — ClockKeeperPartII.tsx. **Built 2026-10-06**: hero, intro, 5 modes, the 5 questions, optional name/email; saves to Supabase `clock_keeper_responses` (anonymous allowed; server-validated), response count in the hero. Fixes the dead link from the Part I essay. Saving works once the database script is run. Was: **Deferred, not skipped.** A companion response-collection form for the `/blog/the-clock-keeper-chronicles-part-1` essay — 5 questions + alternate "modes" (reframe/meta/jazz/minimum), posts to `trpc.clockKeeper.submit`, displays a live `trpc.clockKeeper.count` response counter. Unlike `/post-intervention`, this doesn't promise anonymity, so a `mailto:` fallback (matching `newsletter-popup.tsx`'s pattern) could work for the submit action — but the live response counter has no honest fallback without a real backend. Lower priority than the rest of Phase 4 (a companion piece to one specific post, not a core marketing page); revisit with a mailto-based submit and the counter dropped.
 - [x] `/charity-scorecard` + `/charity-scorecard/:slug` — CharityScorecard.tsx, CharityProfile.tsx (uses `charityData.ts`). Real content ported in full — 98 real named charities scored across 7 weighted dimensions unifying GiveWell/Charity Navigator/CharityWatch/Candid ratings plus a proprietary Cloak-vs-Clear transparency score; 3-tab explorer (Rankings with search/filter/sort/expand, Scorecard, Evaluators) and a full per-charity profile page with an SVG radar chart, score breakdown, quick facts, external ratings, and similar-charity cross-links. No backend dependency in the legacy source at all. Built `CharityScorecardExplorer` (client) + shared `components/marketing/charity-badges.tsx` (GradeBadge/CloakBadge/CloakPanel/ScoreBar/RadarChart/EvaluatorBadges, plain presentational, safe in both Server and Client contexts) + `lib/content/charity-data.ts`. `/charity-scorecard/[slug]` is a full Server Component (legacy had zero client state on that page) with `generateStaticParams` for all 98 slugs — confirmed all 98 statically generated in `pnpm build`. Fixed a real crawlability gap: the Scorecard/Evaluators tabs were conditionally unmounted until clicked (same pattern as the peptide-watch fix) — now always server-rendered, toggled via `hidden`, verified present in raw HTML. Verified live: 200 OK on both the index and a profile page, all real charity names present.
-- [x] `/find-your-journey` — JourneyFinder.tsx. Real content ported in full — all 5 NLP-style questions with real weighted choices, all 6 journey archetypes (Thinker/Operator/Relationship/Body/Impact/Crusade) with real curated article lists linking to real `/blog/[slug]` posts. Built `JourneyFinder` (single client component, data + UI together, matching the `engage-audit.tsx`/`peptide-quiz.tsx` precedent). Converted legacy's plain Unicode glyph icons (◉⬡∞◈◎⚔) to lucide-react icons. Dropped the "relationship" journey's external link to `intimacyassess-tcir3hon.manus.space` — confirmed dead, same fully-decommissioned Manus host as everywhere else in this migration. `AssessmentResultActions`'s backend save dropped; retake kept (real, client-only). Verified live: 200 OK, intro copy present, typecheck/lint/production-build clean.
+- [x] `/find-your-journey` — JourneyFinder.tsx. Real content ported in full — all 5 NLP-style questions with real weighted choices, all 6 journey archetypes (Thinker/Operator/Relationship/Body/Impact/Crusade) with real curated article lists linking to real `/blog/[slug]` posts. Built `JourneyFinder` (single client component, data + UI together, matching the `engage-audit.tsx`/`peptide-quiz.tsx` precedent). Converted legacy's plain Unicode glyph icons (◉⬡∞◈◎⚔) to lucide-react icons. Dropped the "relationship" journey's external link to `intimacyassess-tcir3hon.manus.space` — confirmed dead, same fully-decommissioned Manus host as everywhere else in this migration. **Update 2026-12-01:** the Intimacy Assessment is now ported to `/intimacy-assessment` (branch `feat/intimacy-assessment`), so this journey's link can point there once that merges (not changed in that branch). `AssessmentResultActions`'s backend save dropped; retake kept (real, client-only). Verified live: 200 OK, intro copy present, typecheck/lint/production-build clean.
 - [x] `/skippy` — SkippyMap.tsx. Ported 2026-09-29 from the legacy source, full destination list and copy unchanged. It was unblocked because 34 of its 38 destinations now exist. The other 4 (`/friend-gate`, `/post-intervention`, `/pri-research`, `/thought-cloud`) show "Coming Soon" instead of a broken link. `/the-index`, `/cheshire-grin` and `/life-assessment` now link straight to their redirect targets. Progress is kept in localStorage under legacy's key, read hydration-safely. Emoji are replaced with Lucide icons. `noindex` because it's a personal page for one named person, and legacy had no SEO tags on it. A Manus branch had its own version with a trimmed list and rewritten copy, not used (see `docs/ai/project_production_restoration_branch.md`). Verified with a production build: 200, noindex, and every non-null link resolves to a real route.
 - [x] `/ecosystem-map` — EcosystemMap.tsx. Ported 2026-09-29 with legacy copy (6 phases, 18 experience descriptions, closing CTA). URLs and completion come from the shared `JOURNEY_MAP`/`useJourneyProgress` in `components/assessments/journey-tracker.tsx`. All 18 IDs resolve. Collapsed phases are hidden with CSS rather than unmounted, so all descriptions are in the server HTML. 6 experiences still link to Tony's own `*.manus.space` apps, same as /my-journey; that's an owner decision. Verified with a production build: 200, all copy in the server HTML.
 - [x] `/my-highlights` — MyHighlights.tsx. **Built 2026-10-06**: select 10-2,000 characters in any essay and a "Save Highlight" button appears (no login code on essay pages; signed-out readers get a sign-in link; essays stay statically built); "Your Commonplace Book" lists saved passages by essay with real titles, remove button per passage; RLS keeps each member to their own rows. Saving works once the database script is run. Was: **Deferred, not skipped.** Entirely an authenticated account feature — gated behind `useAuth()`, reads/deletes saved text highlights via `trpc.highlights.list`/`highlights.delete`. No real content exists to show a signed-out visitor beyond a "Sign In" prompt; the underlying "select text in an essay to save it" feature isn't built anywhere else in this migration either. Blocked on real auth + a highlights backend (Phase 5+), not a content-porting task.

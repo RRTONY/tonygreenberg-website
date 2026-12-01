@@ -51,6 +51,11 @@ how to handle a request is in [`TASK_GUIDE.md`](TASK_GUIDE.md). Last checked 202
   (`src/app/sake/layout.tsx`, `sake.css`, Kintsugi and Austere looks, EN/JP), server actions `src/app/sake/actions.ts`,
   checkout on Stripe (off until `SAKE_CHECKOUT_ENABLED`), Claude label scanner under `src/app/api/sake/`, tables
   `0011_sake.sql`. Notes: `docs/ai/project_sake_port.md`.
+- **Unified Intimacy Intelligence Assessment (`/intimacy-assessment/*`, 2026-12-01):** client-only quiz, no server
+  parts. Pages in `src/components/intimacy-assessment/pages/`, the assessment as a step registry in
+  `src/components/intimacy-assessment/assessment/`, questions/scoring/personas in `src/lib/content/intimacy-assessment/`.
+  Own header and styles (`src/app/intimacy-assessment/layout.tsx`, `uiia.css`); answers stay in the visitor's tab
+  (sessionStorage). Notes: `docs/ai/project_intimacy_assessment_port.md`.
   See `docs/ai/project_liquidsun_port.md`.
 - **Marketing, assessment, BrewSoul, PRI, Kava, peptide pages:** in code, in the route's
   `page.tsx`, its component under `src/components/`, and/or a data module in `src/lib/content/`.

@@ -120,9 +120,12 @@ const PROJECTS: Project[] = [
     icon: Heart,
   },
   {
-    title: "Vancefolio",
+    // The Brockfolio app (its card said "Vancefolio"), rebuilt at /brockfolio (2026-12-01): private,
+    // sign-in only (owner and partner accounts), so the link leads to the sign-in page.
+    title: "Brockfolio",
     tagline: "Family office intelligence, enforced.",
-    description: "A password-protected portfolio enforcement dashboard built for a family office. Tiered access controls, session management, and confidential analytics.",
+    url: "/brockfolio",
+    description: "A sign-in-protected portfolio enforcement dashboard built for a family office. Tiered access controls, session management, and confidential analytics.",
     category: "Family Office / DD",
     accent: "#7C3AED",
     icon: Briefcase,
@@ -130,7 +133,11 @@ const PROJECTS: Project[] = [
   {
     title: "Intimacy Intelligence (UIIA)",
     tagline: "The science of sacred partnership.",
-    description: "A 15-question assessment mapping your intimacy intelligence across five dimensions — presence, vulnerability, attunement, repair, and sacred play. Built from the research behind Love as Dharma.",
+    // Rebuilt from its Manus app at /intimacy-assessment (2026-12-01). The old description named five
+    // dimensions the app doesn't measure (presence, vulnerability, attunement, repair, sacred play) and a
+    // "Love as Dharma" basis it never mentions; now it names the app's real five domains (assessment-data.ts).
+    url: "/intimacy-assessment",
+    description: "A 15-question assessment mapping your intimacy intelligence across five research domains — attachment, communication, sexual and erotic alignment, values, and emotional intelligence. Built on 40+ years of relationship research.",
     category: "Relationship Assessment",
     accent: "#C04860",
     icon: Heart,

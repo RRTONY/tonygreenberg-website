@@ -33,7 +33,7 @@ export default function PrivacyPage() {
     >
       <LegalSection title="Who we are">
         <p>
-          The site is run by Tony Greenberg and RampRate, Inc., based in Santa Monica, California. Questions about
+          The site is run by Tony Greenberg and RampRate A Team Inc., 1712 Pioneer Ave Ste 135, Cheyenne, WY 82001. Questions about
           this policy or your information go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </LegalSection>

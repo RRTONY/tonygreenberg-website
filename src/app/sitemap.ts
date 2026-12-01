@@ -10,6 +10,8 @@ import { soulsmokeRoutes, ss } from "@/lib/content/soulsmoke/nav";
 import { liquidsunRoutes, liquidsunUnlistedRoutes, ls } from "@/lib/content/liquidsun/nav";
 import { aq, aqueousRoutes, aqueousUnlistedRoutes } from "@/lib/content/aqueous/nav";
 import { bottledWaters } from "@/lib/content/aqueous/water-data";
+import { ia, uiiaRoutes, uiiaUnlistedRoutes } from "@/lib/content/intimacy-assessment/nav";
+import { personas as uiiaPersonas } from "@/lib/content/intimacy-assessment/personas";
 import { sakeDetailPath, sakeRoutes, sakeUnlistedRoutes, sk } from "@/lib/content/sake/nav";
 import { qprSakeDatabase } from "@/lib/content/sake/qpr-data";
 
@@ -219,6 +221,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ...qprSakeDatabase.map((sake) => ({
       url: `${siteUrl}${sakeDetailPath(sake.id)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
+    // The Unified Intimacy Intelligence Assessment (app/intimacy-assessment, 2026-12-01), one entry per page
+    // of its router plus each example profile, minus /results (the visitor's own answers, noindex).
+    ...uiiaRoutes
+      .filter((path) => !(uiiaUnlistedRoutes as readonly string[]).includes(path))
+      .map((path) => ({
+        url: `${siteUrl}${ia(path)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+    ...uiiaPersonas.map((p) => ({
+      url: `${siteUrl}${ia(`/personas/${p.id}`)}`,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
