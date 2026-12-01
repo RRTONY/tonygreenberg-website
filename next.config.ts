@@ -60,6 +60,25 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
         ],
       },
+      // Brockfolio is a private dashboard (src/app/brockfolio): never indexed or cached by a
+      // shared cache, on any host. The pages are per-request already (they read the sign-in
+      // cookie); this makes the header explicit for the CDN too.
+      {
+        source: "/brockfolio/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet, noimageindex" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/brockfolio",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet, noimageindex" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?<host>.+)\\.netlify\\.app" }],

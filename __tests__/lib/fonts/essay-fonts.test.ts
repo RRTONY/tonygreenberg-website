@@ -1,18 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 
-const calls = vi.hoisted(() => ({}) as Record<string, unknown>);
-vi.mock("next/font/google", () => {
-  const make = (name: string) => (opts: { variable: string }) => {
-    calls[name] = opts;
-    return { className: name, variable: opts.variable };
-  };
-  return {
-    Libre_Baskerville: make("Libre_Baskerville"),
-    Cormorant_Garamond: make("Cormorant_Garamond"),
-    IM_Fell_English: make("IM_Fell_English"),
-    Fraunces: make("Fraunces"),
-  };
-});
+type Opts = { variable: string; preload?: boolean; display?: string; src: { style: string }[] };
+// The four essay faces are self-hosted with next/font/local, called in this order:
+// Libre Baskerville, Cormorant Garamond, IM Fell English, Fraunces.
+const calls = vi.hoisted(() => [] as Opts[]);
+vi.mock("next/font/local", () => ({
+  __esModule: true,
+  default: (opts: Opts) => {
+    calls.push(opts);
+    return { className: "x", variable: opts.variable };
+  },
+}));
 
 import { essayFontVariables } from "@/lib/fonts/essay-fonts";
 
@@ -22,9 +20,11 @@ describe("essayFontVariables", () => {
   });
 
   it("only the body and hero faces are preloaded", () => {
-    expect(calls.Libre_Baskerville).not.toHaveProperty("preload");
-    expect(calls.Fraunces).not.toHaveProperty("preload");
-    expect(calls.Cormorant_Garamond).toMatchObject({ preload: false, style: ["italic"] });
-    expect(calls.IM_Fell_English).toMatchObject({ preload: false, display: "swap" });
+    const [libre, cormorant, fell, fraunces] = calls;
+    expect(libre).not.toHaveProperty("preload");
+    expect(fraunces).not.toHaveProperty("preload");
+    expect(cormorant).toMatchObject({ preload: false });
+    expect(cormorant.src.map((s) => s.style)).toEqual(["italic"]);
+    expect(fell).toMatchObject({ preload: false, display: "swap" });
   });
 });
