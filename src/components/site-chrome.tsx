@@ -22,7 +22,8 @@ import { usePathname } from "next/navigation";
 // /aqueous is the Aqueous water guide (app/aqueous/layout.tsx), its own sub-site (2026-11-24).
 // /sake is Sake for Sake's Sake (app/sake/layout.tsx), its own sub-site (2026-11-26).
 // /brockfolio is the private Brockfolio dashboard (app/brockfolio/layout.tsx), its own sub-site (2026-12-01).
-const SUPPRESSED_PREFIXES = ["/brewsoul", "/attention-theft", "/kava", "/humanos", "/oauth", "/soul-smoke", "/gem-spark", "/liquid-sun", "/aqueous", "/sake", "/brockfolio"];
+// /intimacy-assessment is the Unified Intimacy Intelligence Assessment (app/intimacy-assessment/layout.tsx), its own sub-site (2026-12-01).
+const SUPPRESSED_PREFIXES = ["/brewsoul", "/attention-theft", "/kava", "/humanos", "/oauth", "/soul-smoke", "/gem-spark", "/liquid-sun", "/aqueous", "/sake", "/intimacy-assessment", "/brockfolio"];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

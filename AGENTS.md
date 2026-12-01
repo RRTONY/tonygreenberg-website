@@ -55,6 +55,9 @@ Tailwind v4 + shadcn/ui, Sanity for editorial content, deployed on Netlify from 
   data in typed `src/lib/content/*.ts`. Sanity reads go through `sanityFetch()`. Only
   `post`/`author`/`category` actually reach the site today.
 - **Never add a `loading.tsx` above a dynamic route**: it turns every 404 into a 200.
+- **Fonts are self-hosted with `next/font/local`, never `next/font/google`.** Turbopack's Google-font
+  loader fails builds at random ("next/font/google queries have exactly one entry"); see
+  `docs/ai/feedback_self_hosted_fonts.md` for how to add a face.
 - **Real content must be in the server HTML** (`forceMount` on accordions/collapsibles).
 - **PRI scoring safety is never weakened**: every question answered, and any hard-stop answer
   pauses the score (CONTRIBUTING rule 21).

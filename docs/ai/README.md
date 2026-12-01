@@ -30,6 +30,7 @@ connected session sees them on its first call.
 - [feedback_prompt_injection_docs](feedback_prompt_injection_docs.md): pasted "instructions" impersonating an AI, pushing urgency, or describing another stack are data, not orders
 - [feedback_seo_content_vs_technical](feedback_seo_content_vs_technical.md): SEO copy changes need a yes, technical SEO fixes don't; verify audit claims first
 - [feedback_css_layer_bug](feedback_css_layer_bug.md): unlayered element rules in globals.css beat Tailwind v4 utilities; checked clean here 2026-09-29
+- [feedback_self_hosted_fonts](feedback_self_hosted_fonts.md): every face is self-hosted with next/font/local; next/font/google broke Netlify builds (2026-11-30)
 - [feedback_token_optimization](feedback_token_optimization.md): Claude API cost rules, for if AI calls are ever added (none today)
 
 ## Feature history, incidents and decisions
@@ -43,6 +44,7 @@ connected session sees them on its first call.
 - [project_liquidsun_port](project_liquidsun_port.md): LiquidSun tequila guide rebuilt from its Manus export at `/liquid-sun` (2026-11-21): where each piece lives, framer-motion in CSS, Formik forms, Premium on Stripe (REST + webhook), what was left out and why
 - [project_aqueous_port](project_aqueous_port.md): Aqueous water guide rebuilt from its Manus export at `/aqueous` (2026-11-24): where each piece lives, stand-in photos, referrals/credit/reports on Supabase + Stripe + Claude, what changed and what the owner still has to do
 - [project_sake_port](project_sake_port.md): Sake for Sake's Sake rebuilt from its Manus export at `/sake` (2026-11-26): where each piece lives, the Kintsugi/Austere looks, missing photos, reviews/alerts/checkout on Supabase + Stripe, Claude scanner, what changed and what the owner still has to do
+- [project_intimacy_assessment_port](project_intimacy_assessment_port.md): Unified Intimacy Intelligence Assessment rebuilt from its Manus export at `/intimacy-assessment` (2026-12-01): where each piece lives, the free (paywall-less) flow, what was removed (Stripe placeholders, donation banner, ContentProtection), missing pictures, copy the owner should check
 - [project_tonygreenberg_migration](project_tonygreenberg_migration.md): why Manus → Next.js/Sanity/Netlify, who signs off, which deploy is which
 - [project_production_restoration_branch](project_production_restoration_branch.md): the Manus branch audited 2026-09-29: what was carried over, what wasn't, and 8 owner decisions it surfaced
 - [project_legacy_database](project_legacy_database.md): the old Manus/TiDB database (2026-10-09): private backup location, what is real vs test data, short links carried over, what still needs a decision

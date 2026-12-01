@@ -53,6 +53,14 @@
   --color-neon-violet: #8b5cf6;
   --color-neon-coral: #ff6b6b;
   --color-soft-blush: #f0e1dc;
+  /* Unified Intimacy Intelligence Assessment (/intimacy-assessment) "Neural Cartography" signal colors,
+     from the UIIA app's index.css (2026-12-01). Prefixed: the app called them cyan/coral/violet/..., and
+     `coral` above is SoulSmoke's (a different shade). */
+  --color-uiia-cyan: oklch(0.82 0.15 192);
+  --color-uiia-coral: oklch(0.72 0.18 25);
+  --color-uiia-violet: oklch(0.60 0.22 285);
+  --color-uiia-phosphor: oklch(0.78 0.15 165);
+  --color-uiia-amber: oklch(0.78 0.15 80);
   --color-pri-cream: var(--pri-cream);
   --color-pri-parchment: var(--pri-parchment);
   --color-pri-ink: var(--pri-ink);
