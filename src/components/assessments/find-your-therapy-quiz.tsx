@@ -493,7 +493,7 @@ export function FindYourTherapyQuiz() {
         <p className="mx-auto mb-12 max-w-125 text-center font-heading text-[1.15rem] text-[#5C4A3A] italic">{modality.tagline}</p>
 
         <div className="mb-8 grid gap-8 md:grid-cols-2">
-          <GlassPanel className="flex items-center justify-center p-8">
+          <GlassPanel className="flex items-center justify-center p-8 text-[#F5F0E0]/85">
             <AssessmentRadarChart scores={displayScores} max={10} accentColor={ACCENT} />
           </GlassPanel>
 
