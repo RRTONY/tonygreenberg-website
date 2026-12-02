@@ -414,7 +414,7 @@ export function FindYourSakeQuiz() {
         </div>
 
         <div className="mb-12 grid gap-8 md:grid-cols-2">
-          <GlassPanel className="flex flex-col items-center justify-center p-8">
+          <GlassPanel className="flex flex-col items-center justify-center p-8 text-[#F5F0E0]/85">
             <AssessmentRadarChart scores={displayScores} max={10} accentColor="#D4B96A" />
             <div className="mt-4 grid w-full grid-cols-5 gap-2">
               {DIMENSIONS.map((dim) => (

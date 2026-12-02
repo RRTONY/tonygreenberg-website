@@ -13,7 +13,20 @@
 - UI: Tailwind CSS v4 + shadcn/ui (Radix base) — same design-system convention the team already uses elsewhere. `next/image` for all images. No framer-motion — CSS transitions / `tailwindcss-animate` only.
 
 
-## Current status — 2026-12-01
+## Current status — 2026-12-02
+
+**iPhone check + readable result charts (2026-12-02, branch `fix/find-your-me-chart-labels`, not merged):**
+iPhone 15 emulation with the Safari engine (WebKit) on live: home + menu, 3 essays + share, share images,
+/thanksdoing video + MP4 byte ranges (206), Find Your Me and Intimacy Assessment start to finish, search,
+landscape essay, /go → Readiness all pass. Results in `../tonyg-site-host-cms-note.md`.
+- [x] Find Your Me result: the radar chart labels were dark on a dark card (labels use `currentColor`, the
+  GlassPanel set no text colour). Fixed with the description card's light text; re-checked in WebKit.
+- [x] Same pattern fixed in Find Your Therapy and Find Your Sake (checked in code; the other 15 radar charts sit
+  on the page background). Typecheck, lint, 45 tests, build pass.
+- [ ] Real phone only: share to Messages/WhatsApp, forward the ThanksDOING video, sign in/out, contact form,
+  drag a slider on the Intimacy Assessment (Next stays faded until the slider moves).
+
+## Earlier status — 2026-12-01
 
 **Brockfolio private dashboard at /brockfolio (2026-12-01, branch `feat/brockfolio`, all pages ported, not merged):**
 ported from its Manus app with a real server-side login (Supabase sign-in + owner/partner email allow-list,
