@@ -151,6 +151,44 @@ export const portableTextComponents: PortableTextComponents = {
         </figure>
       );
     },
+    // Galleries (schemas/imageGallery.ts): square tiles, 2 across on phones and
+    // 3 from sm up. Each tile is cropped around its hotspot by urlFor and opens
+    // the full picture in a new tab.
+    imageGallery: ({ value }) => {
+      type GalleryImage = Parameters<typeof urlFor>[0] & { _key?: string; alt?: string; caption?: string };
+      const images = ((value?.images ?? []) as GalleryImage[]).filter((img) => img?.asset?._ref);
+      if (images.length === 0) return null;
+      return (
+        <figure className="my-10">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="list">
+            {images.map((img, i) => (
+              <li key={img._key ?? i}>
+                <a
+                  href={urlFor(img).width(2000).url()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open full picture: ${img.alt || `picture ${i + 1}`} (opens in a new tab)`}
+                  className="block overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <Image
+                    src={urlFor(img).width(600).height(600).url()}
+                    alt={img.alt || ""}
+                    width={600}
+                    height={600}
+                    sizes="(max-width: 640px) 50vw, 260px"
+                    className="aspect-square h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                  />
+                </a>
+                {img.caption && <p className="mt-2 text-xs leading-snug text-muted-foreground">{img.caption}</p>}
+              </li>
+            ))}
+          </ul>
+          {value?.caption && (
+            <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">{value.caption}</figcaption>
+          )}
+        </figure>
+      );
+    },
     // Legacy markdown tables (schemas/dataTable.ts). Scrolls sideways inside
     // its own box on phones so the page itself never does.
     dataTable: ({ value }) => {

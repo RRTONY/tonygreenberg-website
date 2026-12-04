@@ -7,6 +7,7 @@ import pageSeo from "./pageSeo";
 import siteSettings from "./siteSettings";
 import redirect from "./redirect";
 import dataTable from "./dataTable";
+import imageGallery from "./imageGallery";
 import adminChange from "./adminChange";
 
 export const schemaTypes = [
@@ -18,6 +19,7 @@ export const schemaTypes = [
   author,
   category,
   dataTable,
+  imageGallery,
   post,
   adminChange,
 ];

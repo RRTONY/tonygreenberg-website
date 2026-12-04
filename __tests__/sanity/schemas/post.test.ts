@@ -45,7 +45,7 @@ describe("post schema", () => {
   });
 
   it("both bodies allow blocks, images and tables", () => {
-    for (const name of ["body", "updatedBody"]) expect(field(post, name)?.of?.map((o) => o.type)).toEqual(["block", "image", "dataTable"]);
+    for (const name of ["body", "updatedBody"]) expect(field(post, name)?.of?.map((o) => o.type)).toEqual(["block", "image", "dataTable", "imageGallery"]);
   });
 
   it("readNext is capped at three and each item needs a post", () => {

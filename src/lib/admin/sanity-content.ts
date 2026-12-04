@@ -292,3 +292,59 @@ export async function cropImageInDraft(
     .url();
   return { previewUrl, path };
 }
+
+// A gallery block inside an essay's text (schemas/imageGallery.ts). The
+// pictures must already be in Sanity (sanity_upload_image without attach_to);
+// each is checked to be a real image asset first, so a gallery never ships
+// with a broken picture. Written to the DRAFT only.
+export interface GalleryImageInput {
+  assetId: string;
+  alt: string;
+  caption?: string;
+}
+
+export async function addGalleryToDraft(
+  id: string,
+  field: "body" | "updatedBody",
+  images: GalleryImageInput[],
+  options: { afterBlockKey?: string; caption?: string } = {},
+): Promise<{ key: string }> {
+  const current = (await getDocumentForEditing(id)) as Record<string, unknown> | null;
+  if (!current) throw new Error(`No document found for ${id}`);
+  const { afterBlockKey, caption } = options;
+  if (afterBlockKey !== undefined) {
+    const blocks = Array.isArray(current[field]) ? (current[field] as Array<{ _key?: string }>) : [];
+    if (!BLOCK_KEY.test(afterBlockKey) || !blocks.some((b) => b._key === afterBlockKey)) {
+      throw new Error(
+        `No paragraph with _key "${afterBlockKey}" in ${field}. Read the document with sanity_get_document and use a real _key, or leave afterBlockKey out to add the gallery at the end.`,
+      );
+    }
+  }
+  for (const img of images) {
+    const asset = (await writeClient.getDocument(img.assetId)) as { _type?: string } | undefined;
+    if (asset?._type !== "sanity.imageAsset") {
+      throw new Error(`${img.assetId} is not a picture in Sanity. Upload it first with sanity_upload_image and use the assetId it returns.`);
+    }
+  }
+  const key = randomUUID().replace(/-/g, "").slice(0, 12);
+  const block = {
+    _type: "imageGallery",
+    _key: key,
+    images: images.map((img) => ({
+      _type: "image",
+      _key: randomUUID().replace(/-/g, "").slice(0, 12),
+      asset: { _type: "reference", _ref: img.assetId },
+      alt: img.alt,
+      ...(img.caption ? { caption: img.caption } : {}),
+    })),
+    ...(caption ? { caption } : {}),
+  };
+  const draftId = await ensureDraft(id);
+  const patch = writeClient.patch(draftId).setIfMissing({ [field]: [] });
+  await (
+    afterBlockKey
+      ? patch.insert("after", `${field}[_key=="${afterBlockKey}"]`, [block])
+      : patch.append(field, [block])
+  ).commit();
+  return { key };
+}
