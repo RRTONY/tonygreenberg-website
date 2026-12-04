@@ -24,7 +24,7 @@ export function HumanosFooter() {
         <p className="mt-2 text-xs text-white/55">
           Supported by{" "}
           <a
-            href="https://impactsoul.com"
+            href="https://impactsoul.is"
             target="_blank"
             rel="noopener"
             className="text-white/75 underline underline-offset-2 hover:text-white"
