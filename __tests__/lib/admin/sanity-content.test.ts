@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { writeClient } from "@/lib/sanity/write-client";
-import { attachImageToDraft, createDraft, deleteDraft, getDocumentForEditing, isImageField, listPendingDrafts, patchDraft, publishDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
+import { attachImageToDraft, checkCrop, checkFocus, createDraft, cropImageInDraft, deleteDraft, getDocumentForEditing, isImageField, listPendingDrafts, patchDraft, publishDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
 
 // The shared write-client fake has no getDocument/createIfNotExists/transaction,
 // so this file brings its own.
@@ -142,6 +142,57 @@ describe("isImageField", () => {
     expect(isImageField("updatedBody")).toBe(true);
     expect(isImageField("seo")).toBe(false);
     expect(isImageField("toString")).toBe(false);
+  });
+});
+
+describe("checkCrop / checkFocus", () => {
+  it("accepts fractions per side and fills missing sides with 0", () => {
+    expect(checkCrop({ top: 0.1, left: 0.2 })).toEqual({ top: 0.1, bottom: 0, left: 0.2, right: 0 });
+    expect(checkCrop(undefined)).toEqual({ top: 0, bottom: 0, left: 0, right: 0 });
+  });
+  it("refuses out-of-range sides or a crop that leaves almost nothing", () => {
+    expect(checkCrop({ top: -0.1 })).toMatch(/crop.top/);
+    expect(checkCrop({ left: "x" })).toMatch(/crop.left/);
+    expect(checkCrop({ top: 0.5, bottom: 0.45 })).toMatch(/less than 10%/);
+  });
+  it("checks the focus point", () => {
+    expect(checkFocus(undefined)).toBeNull();
+    expect(checkFocus({ x: 0.5, y: 0.3 })).toEqual({ x: 0.5, y: 0.3 });
+    expect(checkFocus({ x: 2, y: 0 })).toMatch(/between 0 and 1/);
+  });
+});
+
+describe("cropImageInDraft", () => {
+  const asset = { _type: "reference", _ref: "image-abc-1000x800-jpg" };
+  const crop = { top: 0.1, bottom: 0.1, left: 0, right: 0.2 };
+
+  it("writes crop and a centred hotspot to the hero image on the draft, and returns a cropped preview", async () => {
+    docs["p1"] = { _id: "p1", _type: "post", heroImage: { _type: "image", asset } };
+    const r = await cropImageInDraft("p1", "heroImage", undefined, crop, null);
+    expect(writeClient.patch).toHaveBeenCalledWith("drafts.p1");
+    const set = patch.set.mock.calls.at(-1)![0];
+    expect(set["heroImage.crop"]).toEqual({ _type: "sanity.imageCrop", ...crop });
+    expect(set["heroImage.hotspot"].x).toBeCloseTo(0.4);
+    expect(set["heroImage.hotspot"].y).toBeCloseTo(0.5);
+    expect(set["heroImage.hotspot"].width).toBeCloseTo(0.8);
+    expect(r.previewUrl).toMatch(/^https:\/\/cdn\.sanity\.io\/images\/.+abc-1000x800\.jpg\?.*rect=0,80,800,640/);
+  });
+
+  it("targets an inline picture by its key and keeps the given focus", async () => {
+    docs["p1"] = { _id: "p1", _type: "post", body: [{ _key: "t1", _type: "block" }, { _key: "img7", _type: "image", asset }] };
+    const r = await cropImageInDraft("p1", "body", "img7", crop, { x: 0.3, y: 0.2 });
+    expect(r.path).toBe('body[_key=="img7"]');
+    const set = patch.set.mock.calls.at(-1)![0];
+    expect(set['body[_key=="img7"].hotspot']).toMatchObject({ x: 0.3, y: 0.2 });
+  });
+
+  it("refuses a missing key, a non-picture block or an empty hero", async () => {
+    docs["p1"] = { _id: "p1", _type: "post", body: [{ _key: "t1", _type: "block" }] };
+    await expect(cropImageInDraft("p1", "body", undefined, crop, null)).rejects.toThrow(/imageKey is required/);
+    await expect(cropImageInDraft("p1", "body", "t1", crop, null)).rejects.toThrow(/No picture with _key "t1"/);
+    await expect(cropImageInDraft("p1", "heroImage", undefined, crop, null)).rejects.toThrow(/no picture in heroImage/);
+    await expect(cropImageInDraft("nope", "heroImage", undefined, crop, null)).rejects.toThrow(/No document/);
+    expect(patch.set).not.toHaveBeenCalled();
   });
 });
 
