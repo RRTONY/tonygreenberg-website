@@ -298,13 +298,13 @@ export function UiiaAbout() {
             15 questions. 10 minutes. Decades of science distilled into actionable self-knowledge.
           </p>
           <p className="mx-auto mb-10 max-w-md text-sm text-muted-foreground/60">
-            Preview the first 3 questions free. Full assessment &amp; personalized profile: $20.
+            Free: the full assessment and your personalized profile.
           </p>
           <Link
             href={ia("/assessment")}
             className="group glow-cyan inline-flex items-center gap-2 rounded-md bg-uiia-cyan px-10 py-5 font-display text-lg font-semibold text-background transition-all duration-300 hover:bg-[oklch(0.88_0.15_192)]"
           >
-            Start Free Preview
+            Start the Free Assessment
             <ArrowRight aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

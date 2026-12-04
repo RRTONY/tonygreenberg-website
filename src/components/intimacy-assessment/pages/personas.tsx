@@ -258,13 +258,13 @@ export function UiiaPersonas({ initialId = "sarah" }: { initialId?: string }) {
         <div className="mt-16 text-center">
           <h3 className="mb-3 font-display text-2xl font-bold text-foreground">Ready to discover your own profile?</h3>
           <p className="mb-6 text-sm text-muted-foreground/60">
-            Preview the first 3 questions free. Full assessment &amp; personalized profile: $20.
+            Free: the full assessment and your personalized profile.
           </p>
           <Link
             href={ia("/assessment")}
             className="group glow-cyan inline-flex items-center gap-2 rounded-md bg-uiia-cyan px-8 py-4 font-display font-semibold text-background transition-all duration-300 hover:bg-[oklch(0.88_0.15_192)]"
           >
-            Start Free Preview
+            Start the Free Assessment
             <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

@@ -13,7 +13,7 @@ import { signal, type SignalHex } from "@/lib/content/intimacy-assessment/palett
 // framer-motion -> tw-animate classes and <Reveal> (same distances, durations and staggers), inline hex
 // colors -> the literal classes in palette.ts, the signal colors -> the uiia-* tokens. The hero and
 // personas pictures are gone from Manus (images.ts), so those sections show their gradients, as live does.
-// The "$20" and "Start Free Preview" wording is the app's own; the assessment itself is free here as it is
+// The "$20" and "Start the Free Assessment" wording is the app's own; the assessment itself is free here as it is
 // on live (no payment step), see the port notes. The H1 has a space before each line break so its text
 // reads "invisible architecture", not "invisiblearchitecture" (search engines, screen readers, link previews).
 
@@ -51,7 +51,7 @@ const steps: { step: string; title: string; desc: string; color: SignalHex }[] =
 ];
 
 const comparisons = [
-  { name: "UIIA (This Framework)", cost: "$20", time: "10 min", coverage: "5 research-backed domains", score: "100/100", highlight: true },
+  { name: "UIIA (This Framework)", cost: "Free", time: "10 min", coverage: "5 research-backed domains", score: "100/100", highlight: true },
   { name: "PREPARE/ENRICH", cost: "$35", time: "45 min", coverage: "Couples only", score: "65/100", highlight: false },
   { name: "Gottman Assessment", cost: "$29", time: "30 min", coverage: "Relationship health", score: "70/100", highlight: false },
   { name: "BDSM Test", cost: "Free", time: "15 min", coverage: "Kinks only", score: "45/100", highlight: false },
@@ -113,7 +113,7 @@ export function UiiaHome() {
                 href={ia("/assessment")}
                 className="group glow-cyan inline-flex items-center justify-center gap-2 rounded-md bg-uiia-cyan px-8 py-4 font-display text-base font-semibold text-background transition-all duration-300 hover:bg-[oklch(0.88_0.15_192)]"
               >
-                Start Free Preview
+                Start the Free Assessment
                 <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
@@ -310,13 +310,13 @@ export function UiiaHome() {
             <h2 className="mb-6 font-display text-3xl font-bold text-foreground md:text-5xl">Ready to chart your territory?</h2>
             <p className="mx-auto mb-6 max-w-xl text-lg text-muted-foreground">15 questions. 10 minutes. A lifetime of insight.</p>
             <p className="mx-auto mb-10 max-w-md text-sm text-muted-foreground/60">
-              Preview the first 3 questions free. Full assessment &amp; personalized profile: $20.
+              Free: the full assessment and your personalized profile.
             </p>
             <Link
               href={ia("/assessment")}
               className="group glow-cyan inline-flex items-center gap-2 rounded-md bg-uiia-cyan px-10 py-5 font-display text-lg font-semibold text-background transition-all duration-300 hover:bg-[oklch(0.88_0.15_192)]"
             >
-              Start Free Preview
+              Start the Free Assessment
               <ArrowRight aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
