@@ -118,6 +118,27 @@ describe("portableTextComponents: blocks", () => {
     expect(container.querySelector("table")).toBeNull();
   });
 
+  it("renders a gallery as linked square tiles with alt text and captions, skipping pictures without an asset", () => {
+    const ref = (n: number) => ({ _type: "reference", _ref: `image-g${n}-1600x900-jpg` });
+    show([{ _key: k(), _type: "imageGallery", caption: "YOTTA 2026", images: [
+      { _key: "a", _type: "image", asset: ref(1), alt: "Stage", caption: "Opening night" },
+      { _key: "b", _type: "image", asset: ref(2), alt: "Crowd" },
+      { _key: "c", _type: "image", alt: "No asset" },
+    ] }]);
+    const imgs = screen.getAllByRole("img");
+    expect(imgs.map((i) => i.getAttribute("alt"))).toEqual(["Stage", "Crowd"]);
+    expect(imgs[0].getAttribute("src")).toMatch(/g1-1600x900\.jpg.*w=600.*h=600|h=600.*w=600/);
+    const links = screen.getAllByRole("link", { name: /Open full picture/ });
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute("target", "_blank");
+    expect(links[0].getAttribute("href")).toMatch(/w=2000/);
+    expect(screen.getByText("Opening night")).toBeInTheDocument();
+    expect(screen.getByText("YOTTA 2026").tagName).toBe("FIGCAPTION");
+
+    const { container } = show([{ _key: k(), _type: "imageGallery", images: [{ _key: "x", alt: "none" }] }]);
+    expect(container.querySelector("figure")).toBeNull();
+  });
+
   it("renders bullet lists", () => {
     show([para("One", { listItem: "bullet" }), para("Two", { listItem: "bullet" })]);
     expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["One", "Two"]);

@@ -15,9 +15,11 @@ import {
   checkCrop,
   checkFocus,
   cropImageInDraft,
+  addGalleryToDraft,
   type ImageField,
 } from "@/lib/admin/sanity-content";
 import { checkPageSeo } from "@/lib/admin/seo-check";
+import { GALLERY_MAX, GALLERY_MIN } from "@/lib/content/gallery-limits";
 import { checkQrTarget, clampQrSize, makeQrPng, QR_DEFAULT_PX, QR_MAX_PX, QR_MIN_PX } from "@/lib/admin/qr-code";
 import { checkPageLinks, MAX_LINKS } from "@/lib/admin/link-check";
 import { checkCode } from "@/lib/admin/code-check";
@@ -510,6 +512,38 @@ export const ADMIN_TOOLS = [
         },
       },
       required: ["filename", "alt"],
+    },
+  },
+  {
+    name: "sanity_add_gallery",
+    description:
+      `Put a gallery (a grid of ${GALLERY_MIN}-${GALLERY_MAX} pictures: 2 across on phones, 3 on wider screens, each opens full size when tapped) into an essay's text, on the post's DRAFT. Upload each picture first with sanity_upload_image WITHOUT attach_to and pass the assetIds it returns, in the order they should appear, each with real alt text. afterBlockKey = the _key of the paragraph to put it after (from sanity_get_document); leave it out to add it at the end. Each picture's focus point (sanity_crop_image) decides what its square tile shows.`,
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        documentId: { type: "string", description: "The post's _id." },
+        field: {
+          type: "string",
+          enum: ["body", "updatedBody"],
+          description: "body = the original essay text; updatedBody = the 'Updated for today' version.",
+        },
+        images: {
+          type: "array",
+          description: `${GALLERY_MIN}-${GALLERY_MAX} pictures, in order.`,
+          items: {
+            type: "object",
+            properties: {
+              assetId: { type: "string", description: "From sanity_upload_image, e.g. image-abc123-1600x900-jpg" },
+              alt: { type: "string", description: "What the picture shows, in plain words." },
+              caption: { type: "string", description: "Optional short line under this picture." },
+            },
+            required: ["assetId", "alt"],
+          },
+        },
+        afterBlockKey: { type: "string", description: "Optional: the _key of the paragraph to put the gallery after." },
+        caption: { type: "string", description: "Optional line under the whole gallery." },
+      },
+      required: ["documentId", "field", "images"],
     },
   },
   {
@@ -1404,6 +1438,60 @@ export async function runAdminTool(
         };
       } catch (err) {
         return fail(err instanceof Error ? err.message : "Crop failed");
+      }
+    }
+
+    case "sanity_add_gallery": {
+      const fail = (error: string): ToolCallResult => ({ output: { error }, isError: true });
+      const id = String(input.documentId ?? "").trim();
+      const field = String(input.field ?? "");
+      if (field !== "body" && field !== "updatedBody") {
+        return fail('field must be "body" or "updatedBody" (galleries go inside the essay text).');
+      }
+      const raw = Array.isArray(input.images) ? (input.images as Array<Record<string, unknown>>) : [];
+      if (raw.length < GALLERY_MIN || raw.length > GALLERY_MAX) {
+        return fail(`A gallery needs ${GALLERY_MIN} to ${GALLERY_MAX} pictures; got ${raw.length}.`);
+      }
+      const images = raw.map((img) => ({
+        assetId: String(img?.assetId ?? "").trim(),
+        alt: String(img?.alt ?? "").trim(),
+        caption: String(img?.caption ?? "").trim() || undefined,
+      }));
+      const badId = images.findIndex((img) => !/^image-[A-Za-z0-9]+-\d+x\d+-[a-z]+$/.test(img.assetId));
+      if (badId >= 0) {
+        return fail(`Picture ${badId + 1}: assetId must look like image-abc123-1600x900-jpg (from sanity_upload_image).`);
+      }
+      const noAlt = images.findIndex((img) => !img.alt);
+      if (noAlt >= 0) return fail(`Picture ${noAlt + 1}: alt is required (what the picture shows).`);
+
+      const current = (await getDocumentForEditing(id)) as { _id: string; _type?: string; title?: string } | null;
+      if (!current) return fail(`No document found for ${id}`);
+      if (current._type !== "post") {
+        return fail(`Galleries can only go in essays (post documents), not "${current._type}".`);
+      }
+      const refused = await ctx.claimContent({
+        id: current._id.replace(/^drafts\./, ""),
+        type: "post",
+        title: current.title || id,
+        isNew: false,
+      });
+      if (refused) return fail(refused);
+      try {
+        const afterBlockKey =
+          input.afterBlockKey === undefined || input.afterBlockKey === "" ? undefined : String(input.afterBlockKey);
+        const caption = String(input.caption ?? "").trim() || undefined;
+        const { key } = await addGalleryToDraft(id, field, images, { afterBlockKey, caption });
+        ctx.log(`Added a ${images.length}-picture gallery to ${field} of the draft of ${id}`);
+        return {
+          output: {
+            ok: true,
+            key,
+            pictures: images.length,
+            note: "Saved to the draft only. Preview it with submit_for_review; it goes live when the change is published.",
+          },
+        };
+      } catch (err) {
+        return fail(err instanceof Error ? err.message : "Adding the gallery failed");
       }
     }
 
