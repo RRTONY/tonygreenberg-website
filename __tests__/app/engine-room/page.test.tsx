@@ -23,7 +23,9 @@ describe("/engine-room", () => {
     render(<EngineRoomPage />);
     expect(screen.getByRole("link", { name: "RampRate" })).toHaveAttribute("href", "https://ramprate.com");
     expect(screen.getByRole("link", { name: "ImpactSoul" })).toHaveAttribute("href", "https://impactsoul.is");
-    expect(screen.getByRole("link", { name: "Homeaglow Exposed" })).toHaveAttribute("href", "https://homeaglowexposed.com");
+    // homeaglowexposed.com is unregistered (2026-12-05): name shown, no link.
+    expect(screen.getByText("Homeaglow Exposed")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Homeaglow Exposed" })).toBeNull();
   });
 
   it("continues to Under NDA and the related pages", () => {
