@@ -52,6 +52,8 @@ export const LEGACY_POST_REDIRECTS: [path: string, slug: string][] = [
   ["/jumping-through-hoops-with-hulu-will-hollywood-kill-their-offspring-again", "jumping-through-hoops-with-hulu-will-hollywood-kill-their-offspring-again"],
   ["/key-cloud-migration-decisions", "key-cloud-migration-decisions"],
   ["/luz-lounge-where-loyalty-goes-to-die-groupon", "luz-lounge-where-loyalty-goes-to-die-groupon"],
+  // ramprate.com /how-we-work still links this older address (link check 2026-12-05).
+  ["/making-fit-like-good-shoe-10-years-later-ramprate-long", "it-services-good-shoe-10-years-later-ramprate"],
   ["/marc-andreessen-rebuttal-2020", "marc-andreessen-rebuttal-2020"],
   ["/mastering-bd-the-art-of-the-no-that-opens-the-real-door", "mastering-bd-the-art-of-the-no-that-opens-the-real-door"],
   ["/mastering-human-and-business-development", "mastering-human-and-business-development"],
