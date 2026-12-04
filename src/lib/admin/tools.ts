@@ -14,6 +14,7 @@ import {
   type ImageField,
 } from "@/lib/admin/sanity-content";
 import { checkPageSeo } from "@/lib/admin/seo-check";
+import { checkPageLinks, MAX_LINKS } from "@/lib/admin/link-check";
 import { checkCode } from "@/lib/admin/code-check";
 import { checkLighthouse } from "@/lib/admin/lighthouse-check";
 import { getAnalyticsSummary } from "@/lib/admin/ga4-client";
@@ -202,6 +203,18 @@ export const ADMIN_TOOLS = [
       type: "object" as const,
       properties: {
         path: { type: "string", description: "Site route, e.g. /growth or /" },
+      },
+      required: ["path"],
+    },
+  },
+  {
+    name: "check_links",
+    description:
+      `Check every link, picture and video on one LIVE page and report which are broken (404, 500, no answer). "blocked" means an outside site refused the robot check (401/403/429): open those by hand before calling them broken. Checks up to ${MAX_LINKS} addresses per page. Use it after publishing, or when someone reports a dead link.`,
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        path: { type: "string", description: "Site route, e.g. /blog/my-post or /" },
       },
       required: ["path"],
     },
@@ -1014,6 +1027,20 @@ export async function runAdminTool(
         return {
           output: {
             error: err instanceof Error ? err.message : "Fetch failed",
+          },
+          isError: true,
+        };
+      }
+    }
+
+    case "check_links": {
+      const path = String(input.path ?? "/");
+      try {
+        return { output: await checkPageLinks(path) };
+      } catch (err) {
+        return {
+          output: {
+            error: err instanceof Error ? err.message : "Link check failed",
           },
           isError: true,
         };
