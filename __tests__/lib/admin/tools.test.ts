@@ -89,7 +89,7 @@ describe("tool list", () => {
   });
 
   it("every tool that writes is rules-gated and not read-only", () => {
-    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file"]) {
+    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file", "make_qr_code"]) {
       expect(ADMIN_TOOLS.some((t) => t.name === name), name).toBe(true);
       expect(RULES_GATED_TOOLS.has(name), name).toBe(true);
       expect(READ_ONLY_TOOLS.has(name), name).toBe(false);
@@ -726,6 +726,26 @@ describe("github_edit_file", () => {
     const r = await edit({ message: undefined, edits: [{ old_text: "file body", new_text: "file body" }] });
     expect(r.output).toEqual({ ok: true, path: "src/app/page.tsx", branch: "admin/mcp-20261016-abc123", unchanged: true });
     expect(gh.putFile).not.toHaveBeenCalled();
+  });
+});
+
+describe("make_qr_code", () => {
+  it("refuses a non-https link or a missing label without uploading", async () => {
+    const r1 = await runAdminTool("make_qr_code", { url: "http://x.com", label: "x" }, ctx);
+    expect((r1.output as { error: string }).error).toMatch(/https/);
+    const r2 = await runAdminTool("make_qr_code", { url: "https://x.com", label: " " }, ctx);
+    expect((r2.output as { error: string }).error).toMatch(/label is required/);
+    expect(uploadImageAsset).not.toHaveBeenCalled();
+  });
+
+  it("makes a PNG, stores it in Sanity and returns the permanent link and a ready image value", async () => {
+    const r = await runAdminTool("make_qr_code", { url: "https://tonygreenberg.com/thanksdoing", label: "ThanksDOING video!", size: 50 }, ctx);
+    expect(r.isError).toBeFalsy();
+    const [bytes, name] = vi.mocked(uploadImageAsset).mock.calls[0];
+    expect(name).toBe("qr-thanksdoing-video.png");
+    expect((bytes as Buffer).subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect((bytes as Buffer).readUInt32BE(16)).toBe(300);
+    expect(r.output).toMatchObject({ ok: true, opens: "https://tonygreenberg.com/thanksdoing", size: 300, permanentLink: "https://cdn.sanity.io/x.png", alt: "QR code: ThanksDOING video!" });
   });
 });
 

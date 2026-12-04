@@ -495,6 +495,16 @@ describe("edits through a change", () => {
     expect(runAdminTool).toHaveBeenCalledWith("sanity_upload_file", { filename: "v.mp4", description: "Video", base64Content: mp4 }, {});
   });
 
+  it("make_qr_code needs a change", async () => {
+    const { call } = await connect(users.edit);
+    const r = await call("make_qr_code", { url: "https://x.com", label: "x", ...gated });
+    expect(r.isError).toBe(true);
+    expect(runAdminTool).not.toHaveBeenCalled();
+    const ok = await call("make_qr_code", { url: "https://x.com", label: "x", change_id: KEY, ...gated });
+    expect(ok.isError).toBeFalsy();
+    expect(runAdminTool).toHaveBeenCalledWith("make_qr_code", { url: "https://x.com", label: "x" }, {});
+  });
+
   it("sanity_upload_file declares ChatGPT's file parameter", async () => {
     const { client } = await connect(users.edit);
     const { tools } = await client.listTools();
