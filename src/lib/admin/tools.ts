@@ -12,6 +12,9 @@ import {
   patchDraft,
   uploadImageAsset,
   uploadFileAsset,
+  checkCrop,
+  checkFocus,
+  cropImageInDraft,
   type ImageField,
 } from "@/lib/admin/sanity-content";
 import { checkPageSeo } from "@/lib/admin/seo-check";
@@ -560,6 +563,42 @@ export const ADMIN_TOOLS = [
         },
       },
       required: ["url", "label"],
+    },
+  },
+  {
+    name: "sanity_crop_image",
+    description:
+      "Crop a picture that is already on an essay (post), or set the point to keep in frame, without uploading it again. Sanity keeps the original; the crop is written to the post's DRAFT and shows everywhere the picture appears once the change is published. `crop` = how much to cut off each side as a fraction (0.1 = 10%); `focus` = the point that must stay visible when a layout trims the picture further (e.g. a face), 0-1 from the top left. For a picture inside the text (body/updatedBody) pass its `imageKey` (_key, from sanity_get_document). Returns a preview link of the cropped picture: show it to the person before submitting. Pictures are already compressed and resized for each screen by Sanity's CDN, so there is no separate compress step.",
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        documentId: { type: "string", description: "The post's _id." },
+        field: {
+          type: "string",
+          enum: ["heroImage", "body", "updatedBody"],
+          description: "heroImage, or body / updatedBody for a picture inside the text.",
+        },
+        imageKey: {
+          type: "string",
+          description: "Only for body/updatedBody: the picture's _key.",
+        },
+        crop: {
+          type: "object",
+          description: "Fraction to cut off each side, 0-0.9. Leave a side out for 0. All 0 = no crop.",
+          properties: {
+            top: { type: "number" },
+            bottom: { type: "number" },
+            left: { type: "number" },
+            right: { type: "number" },
+          },
+        },
+        focus: {
+          type: "object",
+          description: "Optional point to keep in frame, x and y from 0 to 1 (0.5, 0.3 = centre, upper third).",
+          properties: { x: { type: "number" }, y: { type: "number" } },
+        },
+      },
+      required: ["documentId", "field"],
     },
   },
   {
@@ -1321,6 +1360,51 @@ export async function runAdminTool(
           note: "Scan it with a phone camera before sharing. Nothing on the site uses it yet.",
         },
       };
+    }
+
+    case "sanity_crop_image": {
+      const fail = (error: string): ToolCallResult => ({ output: { error }, isError: true });
+      const id = String(input.documentId ?? "").trim();
+      const field = String(input.field ?? "");
+      if (!isImageField(field)) {
+        return fail('field must be "heroImage", "body" or "updatedBody".');
+      }
+      const crop = checkCrop(input.crop);
+      if (typeof crop === "string") return fail(crop);
+      const focus = checkFocus(input.focus);
+      if (typeof focus === "string") return fail(focus);
+      const current = (await getDocumentForEditing(id)) as {
+        _id: string;
+        _type?: string;
+        title?: string;
+      } | null;
+      if (!current) return fail(`No document found for ${id}`);
+      if (current._type !== "post") {
+        return fail(`Only pictures on essays (post documents) can be cropped here, not "${current._type}".`);
+      }
+      const refused = await ctx.claimContent({
+        id: current._id.replace(/^drafts\./, ""),
+        type: "post",
+        title: current.title || id,
+        isNew: false,
+      });
+      if (refused) return fail(refused);
+      try {
+        const imageKey = input.imageKey === undefined ? undefined : String(input.imageKey);
+        const { previewUrl, path } = await cropImageInDraft(id, field, imageKey, crop, focus);
+        ctx.log(`Cropped ${path} on the draft of ${id}`);
+        return {
+          output: {
+            ok: true,
+            crop,
+            focus: focus ?? "centre of the crop",
+            previewUrl,
+            note: "Saved to the draft only. Show the person the preview; it goes live when the change is published.",
+          },
+        };
+      } catch (err) {
+        return fail(err instanceof Error ? err.message : "Crop failed");
+      }
     }
 
     case "sanity_upload_file": {

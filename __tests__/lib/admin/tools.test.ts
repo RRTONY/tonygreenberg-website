@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as gh from "@/lib/admin/github-client";
 import { client } from "@/lib/sanity/client";
-import { attachImageToDraft, createDraft, deleteDraft, getDocumentForEditing, patchDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
+import { attachImageToDraft, createDraft, cropImageInDraft, deleteDraft, getDocumentForEditing, patchDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
 import { getAnalyticsSummary } from "@/lib/admin/ga4-client";
 import { checkLighthouse } from "@/lib/admin/lighthouse-check";
 import { getSearchPerformance, inspectUrls, listSitemaps, listSites } from "@/lib/admin/gsc-client";
@@ -41,6 +41,9 @@ vi.mock("@/lib/admin/sanity-content", () => ({
   getDocumentForEditing: vi.fn(),
   patchDraft: vi.fn(async () => {}),
   uploadImageAsset: vi.fn(async () => ({ assetId: "image-abc-1600x900-png", url: "https://cdn.sanity.io/x.png", width: 1600, height: 900 })),
+  checkCrop: (c: unknown) => (c && (c as { top?: number }).top === 5 ? "crop.top must be a fraction between 0 and 0.9 (0.1 = cut 10% off that side)." : { top: 0, bottom: 0, left: 0, right: 0, ...(c as object) }),
+  checkFocus: () => null,
+  cropImageInDraft: vi.fn(async () => ({ previewUrl: "https://cdn.sanity.io/images/p/d/x.jpg?rect=0,0,1,1", path: "heroImage" })),
   uploadFileAsset: vi.fn(async () => ({ assetId: "file-abc-mp4", url: "https://cdn.sanity.io/files/p/d/abc.mp4", size: 12, mimeType: "video/mp4" })),
   attachImageToDraft: vi.fn(async () => ({ key: "k123" })),
   isImageField: (f: string) => ["heroImage", "body", "updatedBody"].includes(f),
@@ -89,7 +92,7 @@ describe("tool list", () => {
   });
 
   it("every tool that writes is rules-gated and not read-only", () => {
-    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file", "make_qr_code"]) {
+    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file", "make_qr_code", "sanity_crop_image"]) {
       expect(ADMIN_TOOLS.some((t) => t.name === name), name).toBe(true);
       expect(RULES_GATED_TOOLS.has(name), name).toBe(true);
       expect(READ_ONLY_TOOLS.has(name), name).toBe(false);
@@ -746,6 +749,27 @@ describe("make_qr_code", () => {
     expect((bytes as Buffer).subarray(1, 4).toString("latin1")).toBe("PNG");
     expect((bytes as Buffer).readUInt32BE(16)).toBe(300);
     expect(r.output).toMatchObject({ ok: true, opens: "https://tonygreenberg.com/thanksdoing", size: 300, permanentLink: "https://cdn.sanity.io/x.png", alt: "QR code: ThanksDOING video!" });
+  });
+});
+
+describe("sanity_crop_image", () => {
+  it("only crops pictures on posts, after claiming the post, and returns the preview", async () => {
+    vi.mocked(getDocumentForEditing).mockResolvedValueOnce({ _id: "page1", _type: "page" } as never);
+    const page = await runAdminTool("sanity_crop_image", { documentId: "page1", field: "heroImage" }, ctx);
+    expect((page.output as { error: string }).error).toMatch(/Only pictures on essays/);
+
+    const bad = await runAdminTool("sanity_crop_image", { documentId: "p1", field: "heroImage", crop: { top: 5 } }, ctx);
+    expect((bad.output as { error: string }).error).toMatch(/crop.top/);
+    const field = await runAdminTool("sanity_crop_image", { documentId: "p1", field: "seo" }, ctx);
+    expect(field.isError).toBe(true);
+    expect(cropImageInDraft).not.toHaveBeenCalled();
+
+    vi.mocked(getDocumentForEditing).mockResolvedValueOnce({ _id: "drafts.p1", _type: "post", title: "Gratitude" } as never);
+    const ok = await runAdminTool("sanity_crop_image", { documentId: "p1", field: "heroImage", crop: { top: 0.1 } }, ctx);
+    expect(ok.isError).toBeFalsy();
+    expect(ctx.claimContent).toHaveBeenCalledWith(expect.objectContaining({ id: "p1", type: "post" }));
+    expect(cropImageInDraft).toHaveBeenCalledWith("p1", "heroImage", undefined, expect.objectContaining({ top: 0.1 }), null);
+    expect(ok.output).toMatchObject({ ok: true, previewUrl: expect.stringContaining("rect=") });
   });
 });
 

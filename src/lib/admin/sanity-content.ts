@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "crypto";
 import { writeClient } from "@/lib/sanity/write-client";
 import { isSanityTypeAllowed } from "@/lib/admin/guardrails";
+import { urlFor } from "@/lib/sanity/image";
 
 const DRAFT_PREFIX = "drafts.";
 
@@ -205,4 +206,89 @@ export async function publishDraft(id: string) {
     .delete(draftId)
     .commit();
   return publishedId;
+}
+
+// Cropping a picture that is already on a post (Sam's connector list, Nov 27:
+// "crop"). Sanity keeps the original and stores the crop (fraction cut off each
+// side) and hotspot (the point to keep in frame when a layout trims further) on
+// the image itself; urlFor() then serves the cropped version everywhere. Only
+// the post's DRAFT changes, like every other edit.
+export interface CropSides {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}
+
+export function checkCrop(raw: unknown): CropSides | string {
+  const c = (raw ?? {}) as Record<string, unknown>;
+  const sides = {} as CropSides;
+  for (const k of ["top", "bottom", "left", "right"] as const) {
+    const n = c[k] === undefined ? 0 : Number(c[k]);
+    if (!Number.isFinite(n) || n < 0 || n > 0.9) {
+      return `crop.${k} must be a fraction between 0 and 0.9 (0.1 = cut 10% off that side).`;
+    }
+    sides[k] = n;
+  }
+  if (sides.top + sides.bottom > 0.9 || sides.left + sides.right > 0.9) {
+    return "That crop would leave less than 10% of the picture. Cut less.";
+  }
+  return sides;
+}
+
+export function checkFocus(raw: unknown): { x: number; y: number } | string | null {
+  if (raw === undefined || raw === null) return null;
+  const f = raw as Record<string, unknown>;
+  const x = Number(f.x);
+  const y = Number(f.y);
+  if (![x, y].every((n) => Number.isFinite(n) && n >= 0 && n <= 1)) {
+    return "focus.x and focus.y must be between 0 and 1 (0,0 = top left, 0.5,0.5 = centre).";
+  }
+  return { x, y };
+}
+
+export async function cropImageInDraft(
+  id: string,
+  field: ImageField,
+  imageKey: string | undefined,
+  crop: CropSides,
+  focus: { x: number; y: number } | null,
+): Promise<{ previewUrl: string; path: string }> {
+  const current = (await getDocumentForEditing(id)) as Record<string, unknown> | null;
+  if (!current) throw new Error(`No document found for ${id}`);
+  let image: { asset?: { _ref?: string } } | undefined;
+  let path: string;
+  if (IMAGE_FIELDS[field] === "single") {
+    image = current[field] as typeof image;
+    path = field;
+  } else {
+    if (!imageKey || !BLOCK_KEY.test(imageKey)) {
+      throw new Error(`imageKey is required for ${field}: the picture's _key (read the post with sanity_get_document).`);
+    }
+    const blocks = Array.isArray(current[field]) ? (current[field] as Array<{ _key?: string; _type?: string }>) : [];
+    const block = blocks.find((b) => b._key === imageKey);
+    if (!block || block._type !== "image") {
+      throw new Error(`No picture with _key "${imageKey}" in ${field}.`);
+    }
+    image = block as typeof image;
+    path = `${field}[_key=="${imageKey}"]`;
+  }
+  if (!image?.asset?._ref) throw new Error(`There is no picture in ${field} to crop.`);
+
+  const w = 1 - crop.left - crop.right;
+  const h = 1 - crop.top - crop.bottom;
+  const centre = { x: crop.left + w / 2, y: crop.top + h / 2 };
+  const point = focus ?? centre;
+  const sanityCrop = { _type: "sanity.imageCrop", ...crop };
+  const hotspot = { _type: "sanity.imageHotspot", x: point.x, y: point.y, width: w, height: h };
+
+  const draftId = await ensureDraft(id);
+  await writeClient
+    .patch(draftId)
+    .set({ [`${path}.crop`]: sanityCrop, [`${path}.hotspot`]: hotspot })
+    .commit();
+  const previewUrl = urlFor({ asset: { _ref: image.asset._ref }, crop: sanityCrop, hotspot } as never)
+    .width(1200)
+    .url();
+  return { previewUrl, path };
 }
