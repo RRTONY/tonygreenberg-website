@@ -46,6 +46,7 @@ vi.mock("@/lib/admin/sanity-content", () => ({
   isImageField: (f: string) => ["heroImage", "body", "updatedBody"].includes(f),
 }));
 vi.mock("@/lib/admin/seo-check", () => ({ checkPageSeo: vi.fn(async (p: string) => ({ url: p })) }));
+vi.mock("@/lib/admin/link-check", () => ({ MAX_LINKS: 120, checkPageLinks: vi.fn(async (p: string) => ({ page: p, broken: [] })) }));
 vi.mock("@/lib/admin/code-check", () => ({ checkCode: vi.fn(async () => ({ eslint: { errorCount: 0 }, patternIssues: [] })) }));
 vi.mock("@/lib/admin/lighthouse-check", () => ({ checkLighthouse: vi.fn(async () => ({ ok: 1 })) }));
 vi.mock("@/lib/admin/ga4-client", () => ({ getAnalyticsSummary: vi.fn(async () => ({ ok: 1 })) }));
@@ -316,6 +317,7 @@ describe("more repo file tools", () => {
 describe("check tools", () => {
   it("seo_check_page defaults to / and turns a failure into a tool error", async () => {
     await expect(runAdminTool("seo_check_page", {}, ctx)).resolves.toEqual({ output: { url: "/" } });
+    await expect(runAdminTool("check_links", { path: "/blog/x" }, ctx)).resolves.toEqual({ output: { page: "/blog/x", broken: [] } });
     vi.mocked(checkPageSeo).mockRejectedValueOnce(new Error("timeout"));
     expect(await runAdminTool("seo_check_page", { path: "/about" }, ctx)).toEqual({ output: { error: "timeout" }, isError: true });
     vi.mocked(checkPageSeo).mockRejectedValueOnce("weird");

@@ -117,6 +117,7 @@ export const READ_ONLY_TOOLS = new Set([
   "github_read_file",
   "github_search_code",
   "seo_check_page",
+  "check_links",
   "check_code_quality",
   "check_pr_status",
   "get_check_log_excerpt",
