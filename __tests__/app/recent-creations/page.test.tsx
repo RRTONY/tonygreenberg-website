@@ -30,10 +30,8 @@ describe("/recent-creations", () => {
     expect(screen.getByRole("link", { name: /Human OS V2\.0/ })).toHaveAttribute("href", "/humanos");
     expect(screen.getByRole("link", { name: /The Flow Circuit/ })).toHaveAttribute("href", "/flow-circuit");
     expect(screen.getByRole("link", { name: /SoulSmoke/ })).toHaveAttribute("href", "/soul-smoke");
-    const homeaglow = screen.getByRole("link", { name: /Homeaglow Exposed/ });
-    expect(homeaglow).toHaveAttribute("href", "https://homeaglowexposed.com");
-    expect(homeaglow).toHaveAttribute("target", "_blank");
-    expect(homeaglow).toHaveAttribute("rel", "noopener noreferrer");
+    // homeaglowexposed.com is unregistered (2026-12-05): the card stays, unlinked.
+    expect(screen.queryByRole("link", { name: /Homeaglow Exposed/ })).toBeNull();
     expect(container.innerHTML).not.toMatch(/manus\.space|manuscdn|\/manus-storage\//);
   });
 

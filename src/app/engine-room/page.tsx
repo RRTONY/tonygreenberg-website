@@ -51,7 +51,7 @@ const VENTURES = [
     role: "Investigator & Publisher",
     years: "2023–Present",
     desc: "Consumer advocacy investigation. Dark patterns, fake reviews, exploited workers. Filed with CA Attorney General and FTC.",
-    url: "https://homeaglowexposed.com",
+    // No url: homeaglowexposed.com expired and is unregistered (checked 2026-12-05), so anyone could buy it; the link stays off until Tony has the domain back.
   },
 ];
 

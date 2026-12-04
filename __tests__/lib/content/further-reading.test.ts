@@ -12,7 +12,7 @@ describe("getFurtherReading", () => {
   it("puts format links first, removes duplicate URLs and caps the list at 5", () => {
     const links = getFurtherReading("The Crusades", "The Crusade");
     expect(links).toHaveLength(5);
-    expect(links.slice(0, 3).map((l) => l.title)).toEqual(["Dark Patterns Tip Line", "Consumer Financial Protection Bureau", "FTC Consumer Complaint"]);
+    expect(links.slice(0, 3).map((l) => l.title)).toEqual(["Deceptive Patterns (formerly darkpatterns.org)", "Consumer Financial Protection Bureau", "FTC Consumer Complaint"]);
     expect(new Set(links.map((l) => l.url)).size).toBe(5);
   });
 

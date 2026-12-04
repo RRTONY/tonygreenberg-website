@@ -217,7 +217,6 @@ export const ARCHETYPES: MeArchetype[] = [
       "the-great-rewiring-how-to-build-systems-that-dont-extract",
     ],
     sites: [
-      { name: "Find Your Evidence", url: "https://homeaglowexposed.com", why: "What happens when someone actually follows the receipts." },
       { name: "Find Your Blueprint", url: "/living-declaration", why: "Truth as operating system." },
       { name: "Find Your Team", url: "/flow-circuit", why: "The neuroscience of team dynamics." },
     ],
@@ -335,7 +334,6 @@ export const WOUND_CARDS: WoundCard[] = [
     links: [
       { label: "Find Your Purpose", path: "/dharma-finder", type: "assessment" },
       { label: "Find Your Level", path: "/consciousness-scale", type: "assessment" },
-      { label: "Find Your Evidence", path: "https://homeaglowexposed.com", type: "reading" },
     ],
   },
   {

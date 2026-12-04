@@ -101,7 +101,7 @@ const DOORS: Door[] = [
     num: "06",
     title: "Consumer Advocacy",
     content: `Dark patterns, fake reviews, exploited workers. When a company offends my principles, I don't write a Yelp review — I build an investigative website and file regulatory complaints. Filed with the CA Attorney General and FTC. Homeaglow Exposed is the flagship example. When a satisficer finds a company that offends his principles, the crusade is the product.`,
-    entities: [{ name: "Homeaglow Exposed", role: "Investigator & Publisher", url: "https://homeaglowexposed.com", note: "Filed with CA AG and FTC" }],
+    entities: [{ name: "Homeaglow Exposed", role: "Investigator & Publisher", note: "Filed with CA AG and FTC" }],
     ask: "Consumer protection, dark pattern investigations, regulatory filings",
     deeperLink: "/engine-room",
     deeperLabel: "See the full operation",
