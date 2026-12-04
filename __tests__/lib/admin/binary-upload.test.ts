@@ -41,12 +41,22 @@ describe("checkFileMatchesPath", () => {
     expect(checkFileMatchesPath("doc.pdf", PDF)).toBeNull();
     expect(checkFileMatchesPath("i.svg", Buffer.from('<?xml?><svg xmlns="x">'))).toBeNull();
     expect(checkFileMatchesPath("notes.txt", Buffer.from("anything"))).toBeNull();
+    const ftyp = Buffer.from([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d]);
+    expect(checkFileMatchesPath("v.mp4", ftyp)).toBeNull();
+    expect(checkFileMatchesPath("v.MOV", ftyp)).toBeNull();
+    expect(checkFileMatchesPath("a.m4a", ftyp)).toBeNull();
+    expect(checkFileMatchesPath("v.webm", Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 1]))).toBeNull();
+    expect(checkFileMatchesPath("a.mp3", Buffer.from("ID3\u0004"))).toBeNull();
+    expect(checkFileMatchesPath("a.mp3", Buffer.from([0xff, 0xfb, 0x90, 0]))).toBeNull();
   });
 
   it("refuses an empty file or an HTML page saved as an image", () => {
     expect(checkFileMatchesPath("a.png", Buffer.alloc(0))).toBe("The file is empty.");
     expect(checkFileMatchesPath("a.png", Buffer.from("<html>login</html>"))).toMatch(/isn't a real \.png/);
     expect(checkFileMatchesPath("a.jpg", PNG)).toMatch(/isn't a real \.jpg/);
+    expect(checkFileMatchesPath("v.mp4", Buffer.from("<html>login</html>"))).toMatch(/isn't a real \.mp4/);
+    expect(checkFileMatchesPath("v.webm", PNG)).toMatch(/isn't a real \.webm/);
+    expect(checkFileMatchesPath("a.mp3", Buffer.from("<html>"))).toMatch(/isn't a real \.mp3/);
   });
 });
 

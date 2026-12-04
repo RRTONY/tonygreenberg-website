@@ -63,6 +63,31 @@ export async function uploadImageAsset(
   };
 }
 
+export interface UploadedFile {
+  assetId: string;
+  /** Permanent public link on Sanity's CDN. */
+  url: string;
+  size?: number;
+  mimeType?: string;
+}
+
+// Video, audio, GIF and PDF go in as Sanity *file* assets: kept as-is (no
+// re-encoding) and served from a permanent cdn.sanity.io/files/... link. Like
+// images, an asset shows nowhere until something links to it.
+export async function uploadFileAsset(
+  bytes: Buffer,
+  filename: string,
+): Promise<UploadedFile> {
+  const asset = await writeClient.assets.upload("file", bytes, { filename });
+  const a = asset as { size?: number; mimeType?: string };
+  return {
+    assetId: asset._id,
+    url: asset.url,
+    size: a.size,
+    mimeType: a.mimeType,
+  };
+}
+
 // Where an uploaded picture can be placed on a post. heroImage is a single
 // image (replaced); body / updatedBody are the essay's two text versions,
 // where the picture becomes an inline image block (alt doubles as the

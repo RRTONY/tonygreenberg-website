@@ -53,6 +53,16 @@ const SIGNATURES: Record<string, (b: Buffer) => boolean> = {
   svg: (b) => /<svg[\s>]/i.test(b.subarray(0, 2048).toString("utf8")),
 };
 SIGNATURES.jpeg = SIGNATURES.jpg;
+// ISO media (MP4, MOV, M4A): an "ftyp" box right after the 4-byte size.
+const isoMedia = (b: Buffer) => b.subarray(4, 8).toString("latin1") === "ftyp";
+SIGNATURES.mp4 = isoMedia;
+SIGNATURES.mov = isoMedia;
+SIGNATURES.m4a = isoMedia;
+SIGNATURES.webm = (b) =>
+  b.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]));
+SIGNATURES.mp3 = (b) =>
+  b.subarray(0, 3).toString("latin1") === "ID3" ||
+  (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
 
 function extensionOf(path: string): string {
   const match = /\.([a-z0-9]+)$/i.exec(path);

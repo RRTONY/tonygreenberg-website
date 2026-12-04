@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as gh from "@/lib/admin/github-client";
 import { client } from "@/lib/sanity/client";
-import { attachImageToDraft, createDraft, deleteDraft, getDocumentForEditing, patchDraft, uploadImageAsset } from "@/lib/admin/sanity-content";
+import { attachImageToDraft, createDraft, deleteDraft, getDocumentForEditing, patchDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
 import { getAnalyticsSummary } from "@/lib/admin/ga4-client";
 import { checkLighthouse } from "@/lib/admin/lighthouse-check";
 import { getSearchPerformance, inspectUrls, listSitemaps, listSites } from "@/lib/admin/gsc-client";
@@ -41,6 +41,7 @@ vi.mock("@/lib/admin/sanity-content", () => ({
   getDocumentForEditing: vi.fn(),
   patchDraft: vi.fn(async () => {}),
   uploadImageAsset: vi.fn(async () => ({ assetId: "image-abc-1600x900-png", url: "https://cdn.sanity.io/x.png", width: 1600, height: 900 })),
+  uploadFileAsset: vi.fn(async () => ({ assetId: "file-abc-mp4", url: "https://cdn.sanity.io/files/p/d/abc.mp4", size: 12, mimeType: "video/mp4" })),
   attachImageToDraft: vi.fn(async () => ({ key: "k123" })),
   isImageField: (f: string) => ["heroImage", "body", "updatedBody"].includes(f),
 }));
@@ -88,7 +89,7 @@ describe("tool list", () => {
   });
 
   it("every tool that writes is rules-gated and not read-only", () => {
-    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image"]) {
+    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file"]) {
       expect(ADMIN_TOOLS.some((t) => t.name === name), name).toBe(true);
       expect(RULES_GATED_TOOLS.has(name), name).toBe(true);
       expect(READ_ONLY_TOOLS.has(name), name).toBe(false);
@@ -725,6 +726,33 @@ describe("github_edit_file", () => {
     const r = await edit({ message: undefined, edits: [{ old_text: "file body", new_text: "file body" }] });
     expect(r.output).toEqual({ ok: true, path: "src/app/page.tsx", branch: "admin/mcp-20261016-abc123", unchanged: true });
     expect(gh.putFile).not.toHaveBeenCalled();
+  });
+});
+
+describe("sanity_upload_file", () => {
+  const mp4 = Buffer.from([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d]).toString("base64");
+
+  it("refuses an unsupported ending or a missing description, without uploading", async () => {
+    
+    const r1 = await runAdminTool("sanity_upload_file", { filename: "clip.png", description: "x", base64Content: mp4 }, ctx);
+    expect(r1.isError).toBe(true);
+    expect((r1.output as { error: string }).error).toMatch(/sanity_upload_image/);
+    const r2 = await runAdminTool("sanity_upload_file", { filename: "clip.mp4", description: " ", base64Content: mp4 }, ctx);
+    expect((r2.output as { error: string }).error).toMatch(/description is required/);
+    expect(uploadFileAsset).not.toHaveBeenCalled();
+  });
+
+  it("refuses a file whose bytes don't match its ending", async () => {
+    const r = await runAdminTool("sanity_upload_file", { filename: "clip.mp4", description: "x", base64Content: Buffer.from("<html>").toString("base64") }, ctx);
+    expect((r.output as { error: string }).error).toMatch(/isn't a real \.mp4/);
+    expect(uploadFileAsset).not.toHaveBeenCalled();
+  });
+
+  it("uploads and returns the permanent link", async () => {
+    const r = await runAdminTool("sanity_upload_file", { filename: "thanksdoing.mp4", description: "ThanksDOING video", base64Content: mp4 }, ctx);
+    expect(r.isError).toBeFalsy();
+    expect(uploadFileAsset).toHaveBeenCalledWith(expect.any(Buffer), "thanksdoing.mp4");
+    expect(r.output).toMatchObject({ ok: true, assetId: "file-abc-mp4", permanentLink: "https://cdn.sanity.io/files/p/d/abc.mp4" });
   });
 });
 
