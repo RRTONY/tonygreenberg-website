@@ -46,6 +46,7 @@ export const RULES_GATED_TOOLS = new Set([
   "sanity_patch_document",
   "sanity_create_document",
   "sanity_upload_image",
+  "sanity_upload_file",
   "start_change",
   "confirm_change",
   "submit_for_review",

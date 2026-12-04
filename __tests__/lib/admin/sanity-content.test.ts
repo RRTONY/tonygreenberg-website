@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { writeClient } from "@/lib/sanity/write-client";
-import { attachImageToDraft, createDraft, deleteDraft, getDocumentForEditing, isImageField, listPendingDrafts, patchDraft, publishDraft, uploadImageAsset } from "@/lib/admin/sanity-content";
+import { attachImageToDraft, createDraft, deleteDraft, getDocumentForEditing, isImageField, listPendingDrafts, patchDraft, publishDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
 
 // The shared write-client fake has no getDocument/createIfNotExists/transaction,
 // so this file brings its own.
@@ -112,6 +112,14 @@ describe("publishDraft", () => {
   it("throws when there's no draft", async () => {
     await expect(publishDraft("p1")).rejects.toThrow("No draft found for p1");
     expect(writeClient.transaction).not.toHaveBeenCalled();
+  });
+});
+
+describe("uploadFileAsset", () => {
+  it("uploads as a Sanity file asset and returns the permanent link", async () => {
+    vi.mocked(writeClient.assets.upload).mockResolvedValueOnce({ _id: "file-a-mp4", url: "https://cdn.sanity.io/files/a.mp4", size: 9, mimeType: "video/mp4" } as never);
+    await expect(uploadFileAsset(Buffer.from("x"), "a.mp4")).resolves.toEqual({ assetId: "file-a-mp4", url: "https://cdn.sanity.io/files/a.mp4", size: 9, mimeType: "video/mp4" });
+    expect(writeClient.assets.upload).toHaveBeenCalledWith("file", expect.any(Buffer), { filename: "a.mp4" });
   });
 });
 

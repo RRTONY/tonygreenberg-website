@@ -480,6 +480,29 @@ describe("edits through a change", () => {
     expect(runAdminTool).toHaveBeenCalledWith("sanity_upload_image", { filename: "a.png", alt: "A turkey", base64Content: png }, {});
   });
 
+  it("sanity_upload_file needs a change, checks the file first and passes it on as base64", async () => {
+    const { call } = await connect(users.edit);
+    const mp4 = Buffer.from([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d]).toString("base64");
+    const noChange = await call("sanity_upload_file", { filename: "v.mp4", description: "x", base64Content: mp4, ...gated });
+    expect(noChange.isError).toBe(true);
+    const bad = await call("sanity_upload_file", { filename: "v.mp4", description: "x", base64Content: Buffer.from("<html>").toString("base64"), change_id: KEY, ...gated });
+    expect(bad.isError).toBe(true);
+    expect(runAdminTool).not.toHaveBeenCalled();
+    expect(cs.markEdited).not.toHaveBeenCalled();
+
+    const ok = await call("sanity_upload_file", { filename: "v.mp4", description: "Video", base64Content: mp4, file: "ignored", change_id: KEY, ...gated });
+    expect(ok.isError).toBeFalsy();
+    expect(runAdminTool).toHaveBeenCalledWith("sanity_upload_file", { filename: "v.mp4", description: "Video", base64Content: mp4 }, {});
+  });
+
+  it("sanity_upload_file declares ChatGPT's file parameter", async () => {
+    const { client } = await connect(users.edit);
+    const { tools } = await client.listTools();
+    const tool = tools.find((t) => t.name === "sanity_upload_file")!;
+    expect(tool._meta).toMatchObject({ "openai/fileParams": ["file"] });
+    expect(tool.inputSchema.required).toEqual(expect.arrayContaining(["filename", "description", "change_id", "rules_version"]));
+  });
+
   it("sanity_upload_image declares ChatGPT's file parameter", async () => {
     const { client } = await connect(users.edit);
     const { tools } = await client.listTools();

@@ -11,6 +11,7 @@ import {
   isImageField,
   patchDraft,
   uploadImageAsset,
+  uploadFileAsset,
   type ImageField,
 } from "@/lib/admin/sanity-content";
 import { checkPageSeo } from "@/lib/admin/seo-check";
@@ -495,6 +496,36 @@ export const ADMIN_TOOLS = [
     },
   },
   {
+    name: "sanity_upload_file",
+    description:
+      "Upload a video, GIF, PDF or audio file into Sanity and get back a PERMANENT public link (cdn.sanity.io/files/...) to use on the site: link it from an essay, put it in a button, share it, or turn it into a QR code. For pictures that show inside an essay use sanity_upload_image instead. Send the file ONE of these ways: `file` (ChatGPT: the file the person attached), `source_url` (a public https link straight to the file), or `base64Content` (only if you truly have the bytes). MP4, WebM, MOV, GIF, PDF, MP3 or M4A, up to 8 MB (ask for a shorter or compressed video if it is bigger). The file is stored as-is; nothing on the site changes until something links to it.",
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        filename: {
+          type: "string",
+          description:
+            "A short file name with the real ending, e.g. thanksdoing-2026.mp4",
+        },
+        file: OPENAI_FILE_SCHEMA,
+        source_url: {
+          type: "string",
+          description: "A public https link straight to the file.",
+        },
+        base64Content: {
+          type: "string",
+          description: "The file's real bytes as base64. Not for attached files.",
+        },
+        description: {
+          type: "string",
+          description:
+            "What the file is, in plain words (kept with the file in Sanity so people can find it later).",
+        },
+      },
+      required: ["filename", "description"],
+    },
+  },
+  {
     name: "create_clickup_task",
     description:
       'Create a task in ClickUp. This is a REAL, immediately-visible task on the live board, not a draft, so confirm the details with the person before calling it. Defaults to the tonygreenberg.com list in the Technology & Web space; pass listId as the alias "tonygreenberg.com" or a raw ClickUp list ID to target a different list. If ClickUp access isn\'t set up on the server, it says so: tell the person to ask the webmaster.',
@@ -836,6 +867,7 @@ export function searchRepoFiles(
 }
 
 export const IMAGE_NAME = /^[\w.-]{1,120}\.(png|jpe?g|webp|gif|avif)$/i;
+export const MEDIA_FILE_NAME = /^[\w.-]{1,120}\.(mp4|webm|mov|gif|pdf|mp3|m4a)$/i;
 
 function pathRequired(): ToolCallResult {
   return {
@@ -1204,6 +1236,39 @@ export async function runAdminTool(
       }
       ctx.log(`Created Sanity draft ${created._id} (${docType})`);
       return { output: { ok: true, id: created._id } };
+    }
+
+    case "sanity_upload_file": {
+      const filename = String(input.filename ?? "").trim();
+      const description = String(input.description ?? "").trim();
+      const fail = (error: string): ToolCallResult => ({
+        output: { error },
+        isError: true,
+      });
+      if (!MEDIA_FILE_NAME.test(filename)) {
+        return fail(
+          "filename must end in .mp4, .webm, .mov, .gif, .pdf, .mp3 or .m4a (e.g. thanksdoing-2026.mp4). For essay pictures use sanity_upload_image.",
+        );
+      }
+      if (!description) {
+        return fail("description is required: say what the file is in plain words.");
+      }
+      const file = await resolveBinaryInput(input);
+      const problem = file.ok
+        ? checkFileMatchesPath(filename, file.bytes)
+        : file.error;
+      if (!file.ok || problem) return fail(problem!);
+
+      const uploaded = await uploadFileAsset(file.bytes, filename);
+      ctx.log(`Uploaded file ${uploaded.assetId} (${filename}): ${description}`);
+      return {
+        output: {
+          ok: true,
+          ...uploaded,
+          permanentLink: uploaded.url,
+          note: "This link is permanent and public. Nothing on the site uses it yet: link to it from a page or post in this change, or share it as is.",
+        },
+      };
     }
 
     case "sanity_upload_image": {
