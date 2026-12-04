@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("sanity", () => ({ defineType: <T,>(x: T) => x, defineField: <T,>(x: T) => x }));
+vi.mock("sanity", () => ({ defineType: <T,>(x: T) => x, defineField: <T,>(x: T) => x, defineArrayMember: <T,>(x: T) => x }));
 
 import { schemaTypes } from "@/sanity/schemas";
 
 describe("schemaTypes", () => {
   it("registers every schema exactly once", () => {
     const names = schemaTypes.map((s) => s.name);
-    expect(names).toEqual(["siteSettings", "seo", "page", "pageSeo", "redirect", "author", "category", "dataTable", "post", "adminChange"]);
+    expect(names).toEqual(["siteSettings", "seo", "page", "pageSeo", "redirect", "author", "category", "dataTable", "imageGallery", "post", "adminChange"]);
     expect(new Set(names).size).toBe(names.length);
   });
 

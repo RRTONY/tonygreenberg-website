@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as gh from "@/lib/admin/github-client";
 import { client } from "@/lib/sanity/client";
-import { attachImageToDraft, createDraft, cropImageInDraft, deleteDraft, getDocumentForEditing, patchDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
+import { addGalleryToDraft, attachImageToDraft, createDraft, cropImageInDraft, deleteDraft, getDocumentForEditing, patchDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
 import { getAnalyticsSummary } from "@/lib/admin/ga4-client";
 import { checkLighthouse } from "@/lib/admin/lighthouse-check";
 import { getSearchPerformance, inspectUrls, listSitemaps, listSites } from "@/lib/admin/gsc-client";
@@ -44,6 +44,7 @@ vi.mock("@/lib/admin/sanity-content", () => ({
   checkCrop: (c: unknown) => (c && (c as { top?: number }).top === 5 ? "crop.top must be a fraction between 0 and 0.9 (0.1 = cut 10% off that side)." : { top: 0, bottom: 0, left: 0, right: 0, ...(c as object) }),
   checkFocus: () => null,
   cropImageInDraft: vi.fn(async () => ({ previewUrl: "https://cdn.sanity.io/images/p/d/x.jpg?rect=0,0,1,1", path: "heroImage" })),
+  addGalleryToDraft: vi.fn(async () => ({ key: "gal123" })),
   uploadFileAsset: vi.fn(async () => ({ assetId: "file-abc-mp4", url: "https://cdn.sanity.io/files/p/d/abc.mp4", size: 12, mimeType: "video/mp4" })),
   attachImageToDraft: vi.fn(async () => ({ key: "k123" })),
   isImageField: (f: string) => ["heroImage", "body", "updatedBody"].includes(f),
@@ -92,7 +93,7 @@ describe("tool list", () => {
   });
 
   it("every tool that writes is rules-gated and not read-only", () => {
-    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file", "make_qr_code", "sanity_crop_image"]) {
+    for (const name of ["github_write_file", "github_delete_file", "github_write_binary_file", "sanity_patch_document", "sanity_create_document", "sanity_upload_image", "sanity_upload_file", "make_qr_code", "sanity_crop_image", "sanity_add_gallery"]) {
       expect(ADMIN_TOOLS.some((t) => t.name === name), name).toBe(true);
       expect(RULES_GATED_TOOLS.has(name), name).toBe(true);
       expect(READ_ONLY_TOOLS.has(name), name).toBe(false);
@@ -729,6 +730,39 @@ describe("github_edit_file", () => {
     const r = await edit({ message: undefined, edits: [{ old_text: "file body", new_text: "file body" }] });
     expect(r.output).toEqual({ ok: true, path: "src/app/page.tsx", branch: "admin/mcp-20261016-abc123", unchanged: true });
     expect(gh.putFile).not.toHaveBeenCalled();
+  });
+});
+
+describe("sanity_add_gallery", () => {
+  const two = [{ assetId: "image-a-10x10-jpg", alt: "A" }, { assetId: "image-b-10x10-jpg", alt: "B", caption: "b" }];
+
+  it("checks field, count, asset ids and alt text before touching the post", async () => {
+    const f = await runAdminTool("sanity_add_gallery", { documentId: "p1", field: "heroImage", images: two }, ctx);
+    expect((f.output as { error: string }).error).toMatch(/body" or "updatedBody/);
+    const one = await runAdminTool("sanity_add_gallery", { documentId: "p1", field: "body", images: [two[0]] }, ctx);
+    expect((one.output as { error: string }).error).toMatch(/needs 2 to 24 pictures; got 1/);
+    const id = await runAdminTool("sanity_add_gallery", { documentId: "p1", field: "body", images: [two[0], { assetId: "photo.jpg", alt: "x" }] }, ctx);
+    expect((id.output as { error: string }).error).toMatch(/Picture 2: assetId/);
+    const alt = await runAdminTool("sanity_add_gallery", { documentId: "p1", field: "body", images: [two[0], { assetId: "image-c-1x1-png", alt: " " }] }, ctx);
+    expect((alt.output as { error: string }).error).toMatch(/Picture 2: alt is required/);
+    expect(getDocumentForEditing).not.toHaveBeenCalled();
+    expect(addGalleryToDraft).not.toHaveBeenCalled();
+  });
+
+  it("only goes in essays, claims the post, then adds the gallery to the draft", async () => {
+    vi.mocked(getDocumentForEditing).mockResolvedValueOnce({ _id: "pg", _type: "page" } as never);
+    const page = await runAdminTool("sanity_add_gallery", { documentId: "pg", field: "body", images: two }, ctx);
+    expect((page.output as { error: string }).error).toMatch(/only go in essays/);
+
+    vi.mocked(getDocumentForEditing).mockResolvedValueOnce({ _id: "p1", _type: "post", title: "Yotta" } as never);
+    const ok = await runAdminTool("sanity_add_gallery", { documentId: "p1", field: "body", images: two, afterBlockKey: "t1", caption: " Trip " }, ctx);
+    expect(ok.isError).toBeFalsy();
+    expect(ctx.claimContent).toHaveBeenCalledWith(expect.objectContaining({ id: "p1", type: "post", title: "Yotta" }));
+    expect(addGalleryToDraft).toHaveBeenCalledWith("p1", "body", [
+      { assetId: "image-a-10x10-jpg", alt: "A", caption: undefined },
+      { assetId: "image-b-10x10-jpg", alt: "B", caption: "b" },
+    ], { afterBlockKey: "t1", caption: "Trip" });
+    expect(ok.output).toMatchObject({ ok: true, key: "gal123", pictures: 2 });
   });
 });
 

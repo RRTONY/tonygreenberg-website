@@ -53,6 +53,7 @@ export default defineType({
         { type: "block" },
         { type: "image", options: { hotspot: true } },
         { type: "dataTable" },
+        { type: "imageGallery" },
       ],
       validation: (r) => r.required(),
     }),
@@ -62,7 +63,7 @@ export default defineType({
       type: "array",
       description:
         'Live\'s "Updated for today" rewrite. When filled, the essay shows an "Original post / Updated for today" switch; the original (Body) shows first.',
-      of: [{ type: "block" }, { type: "image", options: { hotspot: true } }, { type: "dataTable" }],
+      of: [{ type: "block" }, { type: "image", options: { hotspot: true } }, { type: "dataTable" }, { type: "imageGallery" }],
     }),
     defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" }),
     defineField({

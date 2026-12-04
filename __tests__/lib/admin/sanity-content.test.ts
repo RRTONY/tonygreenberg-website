@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { writeClient } from "@/lib/sanity/write-client";
-import { attachImageToDraft, checkCrop, checkFocus, createDraft, cropImageInDraft, deleteDraft, getDocumentForEditing, isImageField, listPendingDrafts, patchDraft, publishDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
+import { addGalleryToDraft, attachImageToDraft, checkCrop, checkFocus, createDraft, cropImageInDraft, deleteDraft, getDocumentForEditing, isImageField, listPendingDrafts, patchDraft, publishDraft, uploadFileAsset, uploadImageAsset } from "@/lib/admin/sanity-content";
 
 // The shared write-client fake has no getDocument/createIfNotExists/transaction,
 // so this file brings its own.
@@ -193,6 +193,45 @@ describe("cropImageInDraft", () => {
     await expect(cropImageInDraft("p1", "heroImage", undefined, crop, null)).rejects.toThrow(/no picture in heroImage/);
     await expect(cropImageInDraft("nope", "heroImage", undefined, crop, null)).rejects.toThrow(/No document/);
     expect(patch.set).not.toHaveBeenCalled();
+  });
+});
+
+describe("addGalleryToDraft", () => {
+  const imgs = [{ assetId: "image-a-10x10-jpg", alt: "A", caption: "one" }, { assetId: "image-b-10x10-jpg", alt: "B" }];
+
+  it("checks every picture exists, then inserts a gallery block after the given paragraph on the draft", async () => {
+    docs["p1"] = { _id: "p1", _type: "post", body: [{ _key: "t1", _type: "block" }] };
+    docs["image-a-10x10-jpg"] = { _id: "image-a-10x10-jpg", _type: "sanity.imageAsset" };
+    docs["image-b-10x10-jpg"] = { _id: "image-b-10x10-jpg", _type: "sanity.imageAsset" };
+    const { key } = await addGalleryToDraft("p1", "body", imgs, { afterBlockKey: "t1", caption: "Trip" });
+    expect(key).toMatch(/^[a-f0-9]{12}$/);
+    expect(writeClient.patch).toHaveBeenCalledWith("drafts.p1");
+    const [where, at, blocks] = patch.insert.mock.calls.at(-1)!;
+    expect([where, at]).toEqual(["after", 'body[_key=="t1"]']);
+    expect(blocks[0]).toMatchObject({ _type: "imageGallery", caption: "Trip", images: [
+      { _type: "image", asset: { _ref: "image-a-10x10-jpg" }, alt: "A", caption: "one" },
+      { _type: "image", asset: { _ref: "image-b-10x10-jpg" }, alt: "B" },
+    ] });
+    expect(blocks[0].images[1].caption).toBeUndefined();
+  });
+
+  it("appends at the end without afterBlockKey", async () => {
+    docs["p1"] = { _id: "p1", _type: "post" };
+    docs["image-a-10x10-jpg"] = { _type: "sanity.imageAsset" };
+    docs["image-b-10x10-jpg"] = { _type: "sanity.imageAsset" };
+    await addGalleryToDraft("p1", "updatedBody", imgs);
+    expect(patch.setIfMissing).toHaveBeenCalledWith({ updatedBody: [] });
+    expect(patch.append.mock.calls.at(-1)![0]).toBe("updatedBody");
+  });
+
+  it("refuses an unknown paragraph or a picture that isn't in Sanity, writing nothing", async () => {
+    docs["p1"] = { _id: "p1", _type: "post", body: [] };
+    docs["image-a-10x10-jpg"] = { _type: "sanity.imageAsset" };
+    await expect(addGalleryToDraft("p1", "body", imgs, { afterBlockKey: "zz" })).rejects.toThrow(/No paragraph with _key "zz"/);
+    await expect(addGalleryToDraft("p1", "body", imgs)).rejects.toThrow(/image-b-10x10-jpg is not a picture in Sanity/);
+    await expect(addGalleryToDraft("nope", "body", imgs)).rejects.toThrow(/No document/);
+    expect(patch.insert).not.toHaveBeenCalled();
+    expect(patch.append).not.toHaveBeenCalled();
   });
 });
 
