@@ -15,6 +15,7 @@ import {
   type ImageField,
 } from "@/lib/admin/sanity-content";
 import { checkPageSeo } from "@/lib/admin/seo-check";
+import { checkQrTarget, clampQrSize, makeQrPng, QR_DEFAULT_PX, QR_MAX_PX, QR_MIN_PX } from "@/lib/admin/qr-code";
 import { checkPageLinks, MAX_LINKS } from "@/lib/admin/link-check";
 import { checkCode } from "@/lib/admin/code-check";
 import { checkLighthouse } from "@/lib/admin/lighthouse-check";
@@ -536,6 +537,29 @@ export const ADMIN_TOOLS = [
         },
       },
       required: ["filename", "description"],
+    },
+  },
+  {
+    name: "make_qr_code",
+    description:
+      `Make a QR code for any https link (a page, a video, a PDF) and store it in Sanity as a picture with a PERMANENT public link, ready to print, put in slides, or place on a post with sanity_patch_document. Black on white, scannable from a phone. Size ${QR_MIN_PX}-${QR_MAX_PX} px (default ${QR_DEFAULT_PX}). Nothing on the site changes until something uses the picture.`,
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        url: {
+          type: "string",
+          description: "The https link the QR code should open, e.g. https://tonygreenberg.com/thanksdoing",
+        },
+        label: {
+          type: "string",
+          description: "What the code is for, in plain words (used for the file name and the picture's alt text).",
+        },
+        size: {
+          type: "number",
+          description: `Width and height in pixels, ${QR_MIN_PX}-${QR_MAX_PX}. Default ${QR_DEFAULT_PX} (fine for print up to about 10 cm).`,
+        },
+      },
+      required: ["url", "label"],
     },
   },
   {
@@ -1263,6 +1287,40 @@ export async function runAdminTool(
       }
       ctx.log(`Created Sanity draft ${created._id} (${docType})`);
       return { output: { ok: true, id: created._id } };
+    }
+
+    case "make_qr_code": {
+      const target = checkQrTarget(input.url);
+      if (!target.ok) return { output: { error: target.error }, isError: true };
+      const label = String(input.label ?? "").trim();
+      if (!label) {
+        return {
+          output: { error: "label is required: say what the QR code is for, e.g. ThanksDOING video." },
+          isError: true,
+        };
+      }
+      const size = clampQrSize(input.size);
+      const slug =
+        label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "link";
+      const png = await makeQrPng(target.url, size);
+      const uploaded = await uploadImageAsset(png, `qr-${slug}.png`);
+      ctx.log(`Made QR code ${uploaded.assetId} for ${target.url}`);
+      return {
+        output: {
+          ok: true,
+          opens: target.url,
+          size,
+          ...uploaded,
+          permanentLink: uploaded.url,
+          alt: `QR code: ${label}`,
+          imageValue: {
+            _type: "image",
+            asset: { _type: "reference", _ref: uploaded.assetId },
+            alt: `QR code: ${label}`,
+          },
+          note: "Scan it with a phone camera before sharing. Nothing on the site uses it yet.",
+        },
+      };
     }
 
     case "sanity_upload_file": {
