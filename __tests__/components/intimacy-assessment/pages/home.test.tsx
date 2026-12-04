@@ -13,7 +13,7 @@ describe("UiiaHome", () => {
     expect(screen.getByText("Professional Sexologist")).toBeInTheDocument();
     expect(screen.getByText("Dr. Helen Fisher")).toBeInTheDocument();
     expect(screen.getByText("Ready to chart your territory?")).toBeInTheDocument();
-    for (const link of screen.getAllByRole("link", { name: /Start Free Preview/ })) {
+    for (const link of screen.getAllByRole("link", { name: /Start the Free Assessment/ })) {
       expect(link).toHaveAttribute("href", "/intimacy-assessment/assessment");
     }
     expect(screen.getByRole("link", { name: /Explore Example Profiles/ })).toHaveAttribute("href", "/intimacy-assessment/personas");

@@ -15,6 +15,6 @@ describe("UiiaAbout", () => {
     expect(screen.getByText("Is my data stored or shared?")).toBeInTheDocument();
     expect(container.textContent).toContain("intimacy data is sacred");
     expect(container.textContent).not.toContain("Support This Research");
-    expect(screen.getByRole("link", { name: /Start Free Preview/ })).toHaveAttribute("href", "/intimacy-assessment/assessment");
+    expect(screen.getByRole("link", { name: /Start the Free Assessment/ })).toHaveAttribute("href", "/intimacy-assessment/assessment");
   });
 });
