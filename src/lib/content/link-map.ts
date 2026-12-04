@@ -14,6 +14,9 @@
 // once each target page actually exists. No *.manus.space links (owner,
 // 2026-10-09): Clarisse Abelarde points at her own clarisseartist.com, and
 // Aqueous (a Manus-hosted app) is no longer linked.
+// Kusaki, Humanity+, Forward Health and MycoMedica: their sites are gone (no
+// DNS, certificate or 404; site-wide link check 2026-12-05), so they link to
+// the archive.org copy instead.
 export const LINK_MAP: Record<string, string> = {
   "RampRate": "https://ramprate.com",
   "ImpactSoul": "https://impactsoul.is",
@@ -21,8 +24,8 @@ export const LINK_MAP: Record<string, string> = {
   "Redivider": "https://redivider.com",
   "FusionRamp": "/living-declaration",
   "STRATUM": "/living-declaration",
-  "MycoMedica Life Sciences": "https://mycomedica.com",
-  "MycoMedica": "https://mycomedica.com",
+  "MycoMedica Life Sciences": "https://web.archive.org/web/20260715132119/https://www.mycomedica.com/",
+  "MycoMedica": "https://web.archive.org/web/20260715132119/https://www.mycomedica.com/",
   "AtaiBeckley": "https://www.atai.life",
   "atai Life Sciences": "https://www.atai.life",
   "Beckley Psytech": "https://www.beckleypsytech.com",
@@ -132,7 +135,7 @@ export const LINK_MAP: Record<string, string> = {
   "DEA": "https://www.dea.gov",
   "Oura Ring": "https://ouraring.com",
   "Oura": "https://ouraring.com",
-  "Humanity+": "https://humanityplus.org",
+  "Humanity+": "https://web.archive.org/web/20261124142929/https://www.humanityplus.org/",
   "H+ Summit": "https://en.wikipedia.org/wiki/Humanity%2B",
   "Harvard University": "https://www.harvard.edu",
   "Stanford": "https://www.stanford.edu",
@@ -155,7 +158,7 @@ export const LINK_MAP: Record<string, string> = {
   "Certified B Corp": "https://www.bcorporation.net",
   "SPY Index": "https://ramprate.com",
   "Beckley Foundation": "https://www.beckleyfoundation.org",
-  "Forward Health": "https://www.goforward.com",
+  "Forward Health": "https://web.archive.org/web/20241213053612/https://goforward.com/",
   "DMN8": "https://www.dmn8fitness.com",
   "Luz Lounge": "https://www.luzlounge.com",
   "Lodge Bread": "https://www.lodgebread.com",
@@ -176,7 +179,7 @@ export const LINK_MAP: Record<string, string> = {
   "Enter The Gate": "/engage",
   "Ethereum": "https://ethereum.org",
   "Bitcoin": "https://bitcoin.org",
-  "Kusaki": "https://www.kusakivegan.com",
+  "Kusaki": "https://web.archive.org/web/20211210075107/http://kusakivegan.com/",
   "Alchemy Orchards": "https://www.alchemyorchards.com",
   "Akbar Cuisine": "/akbar",
   "Akbar Cuisine of India": "/akbar",
