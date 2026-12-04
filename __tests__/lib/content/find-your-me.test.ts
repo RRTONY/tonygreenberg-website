@@ -97,3 +97,11 @@ describe("find-your-me archetypes and links", () => {
     expect(new Set(items.map((i) => i.url)).size).toBe(items.length);
   });
 });
+
+describe("expired domains", () => {
+  it("nothing on the site links to homeaglowexposed.com or darkpatterns.org (both dead, 2026-12-05)", async () => {
+    const { execSync } = await import("node:child_process");
+    const hits = execSync("git grep -l -E 'https?://(www\\.)?(homeaglowexposed\\.com|darkpatterns\\.org)' -- src || true", { encoding: "utf8" }).trim();
+    expect(hits).toBe("");
+  });
+});

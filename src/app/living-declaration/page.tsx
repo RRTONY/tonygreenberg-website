@@ -40,8 +40,8 @@ import { BlueprintForm } from "./blueprint-form";
 // "Add Your Voice" button jumps to it. Ecosystem chips follow live's set,
 // minus live's Manus-hosted micro-site links and its self-link for
 // FusionRamp / STRATUM; "The Index" goes to /search and "Life Assessment"
-// to /the-mirror (where those URLs redirect), "Homeaglow Exposed" keeps
-// homeaglowexposed.com (live's internal route isn't ported). The
+// to /the-mirror (where those URLs redirect), "Homeaglow Exposed" is left out
+// (homeaglowexposed.com is unregistered since 2026-12-05). The
 // assessment CTA now follows live to /assessment (a real page here).
 export const metadata: Metadata = seoMetadata({
   title: "A Living Declaration",
@@ -152,7 +152,6 @@ const ECOSYSTEM_MAP = [
     principle: "Sacred Accountability",
     proof: "Homeaglow Exposed holds corporations accountable. Vancefolio enforces portfolio intelligence. Every essay is scored, rated, and open to reaction.",
     links: [
-      { label: "Homeaglow Exposed", href: "https://homeaglowexposed.com" },
       { label: "Open Door", href: "/the-open-door" },
       { label: "Intel", href: "/intel" },
     ],

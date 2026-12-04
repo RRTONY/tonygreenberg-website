@@ -55,14 +55,14 @@ const categoryReading: Record<string, ReadingLink[]> = {
     { title: "Dark Patterns at Scale", url: "https://arxiv.org/abs/1907.07032", source: "Mathur et al.", why: "The academic framework behind deceptive UX — required reading for consumer advocates" },
     { title: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/complaint/", source: "CFPB", why: "File complaints that actually get investigated" },
     { title: "FTC Consumer Complaint", url: "https://reportfraud.ftc.gov", source: "FTC", why: "When a company crosses the line, this is where you start" },
-    { title: "Dark Patterns Tip Line", url: "https://darkpatterns.org", source: "Harry Brignull", why: "Report and document deceptive design patterns" },
+    { title: "Deceptive Patterns (formerly darkpatterns.org)", url: "https://www.deceptive.design/", source: "Harry Brignull", why: "Types, hall of shame and enforcement cases for deceptive design" },
     { title: "Tools of Titans", url: "https://www.amazon.com/Tools-Titans-Billionaires-World-Class-Performers/dp/1328683788", source: "Tim Ferriss", why: "Distilled wisdom from people who've built things that matter" },
   ],
 };
 
 const formatReading: Record<string, ReadingLink[]> = {
   "The Crusade": [
-    { title: "Dark Patterns Tip Line", url: "https://darkpatterns.org", source: "Harry Brignull", why: "Report and document deceptive design patterns" },
+    { title: "Deceptive Patterns (formerly darkpatterns.org)", url: "https://www.deceptive.design/", source: "Harry Brignull", why: "Types, hall of shame and enforcement cases for deceptive design" },
     { title: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/complaint/", source: "CFPB", why: "File complaints that actually get investigated" },
     { title: "FTC Consumer Complaint", url: "https://reportfraud.ftc.gov", source: "FTC", why: "When a company crosses the line, this is where you start" },
   ],

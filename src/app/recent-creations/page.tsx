@@ -10,7 +10,8 @@ import { ArrowUpRight, Globe, Zap, BookOpen, Shield, Wine, Droplets, Heart, Brie
 // homepage (now "/the-letter"); "Homeaglow Exposed" pointed at a dead
 // internal route (`/homeaglow-the-anatomy-of-a-consumer-fraud`, which
 // doesn't exist anywhere) instead of the real external site already used
-// consistently elsewhere on this site (homeaglowexposed.com).
+// consistently elsewhere on this site (homeaglowexposed.com). Since 2026-12-05
+// that domain is unregistered, so the card has no link for now.
 
 export const metadata: Metadata = {
   title: "Built by Tony G",
@@ -77,7 +78,7 @@ const PROJECTS: Project[] = [
     title: "Homeaglow Exposed",
     tagline: "When the cleaning service gets dirty.",
     description: "A consumer crusade documenting deceptive practices in the home cleaning industry. Investigative journalism meets personal advocacy.",
-    url: "https://homeaglowexposed.com",
+    // No url: homeaglowexposed.com expired and is unregistered (checked 2026-12-05), so anyone could buy it; the link stays off until Tony has the domain back.
     category: "Consumer Crusade",
     accent: "#B91C1C",
     icon: Shield,

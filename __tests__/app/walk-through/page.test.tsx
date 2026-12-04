@@ -36,7 +36,7 @@ describe("/walk-through", () => {
     render(<WalkThroughPage />);
     expect(screen.getByRole("link", { name: /^RampRate/ })).toHaveAttribute("href", "https://ramprate.com");
     expect(screen.getByRole("link", { name: /^ImpactSoul/ })).toHaveAttribute("href", "https://impactsoul.is");
-    expect(screen.getByRole("link", { name: /^Homeaglow Exposed/ })).toHaveAttribute("href", "https://homeaglowexposed.com");
+    expect(screen.queryByRole("link", { name: /^Homeaglow Exposed/ })).toBeNull();
     for (const a of screen.getAllByRole("link", { name: /See the full portfolio/ })) expect(a).toHaveAttribute("href", "/invest");
     expect(screen.getByRole("link", { name: /Continue to The Territory/ })).toHaveAttribute("href", "/the-territory");
   });
