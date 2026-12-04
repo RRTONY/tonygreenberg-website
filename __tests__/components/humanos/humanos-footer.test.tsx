@@ -23,7 +23,7 @@ describe("HumanosFooter", () => {
 
   it("opens outside links in a new tab", () => {
     render(<HumanosFooter />);
-    expect(screen.getByRole("link", { name: "ImpactSoul" })).toHaveAttribute("href", "https://impactsoul.com");
+    expect(screen.getByRole("link", { name: "ImpactSoul" })).toHaveAttribute("href", "https://impactsoul.is"); // impactsoul.com is a parked domain for sale (2026-12-05)
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
     expect(screen.getByText(/The machine is perfect. Be the glitch./)).toBeInTheDocument();
   });
