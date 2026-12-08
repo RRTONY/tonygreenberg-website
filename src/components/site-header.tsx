@@ -39,14 +39,13 @@ function AskTonyButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      aria-label="Ask Tony — search the site"
       className="flex min-w-42.5 items-center gap-2.5 rounded-xl border-[1.5px] border-[#4A1D6B]/15 bg-[#4A1D6B]/6 px-4.5 py-2 text-[#7A5C10] transition-all duration-250 hover:scale-[1.02] hover:border-[#4A1D6B]/25 hover:bg-[#4A1D6B]/10 dark:border-[#7B3FA0]/25 dark:bg-[#7B3FA0]/12 dark:text-brand-gold-light dark:hover:border-[#7B3FA0]/40 dark:hover:bg-[#7B3FA0]/18"
     >
-      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-135 from-brand-gold to-brand-gold-light font-heading text-[0.85rem] font-bold text-[#0A0A10]">
+      <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-linear-135 from-brand-gold to-brand-gold-light font-heading text-[0.85rem] font-bold text-[#0A0A10]">
         T
       </span>
       <span className="font-mono text-[0.8rem] tracking-[0.06em]">Ask Tony</span>
-      <kbd className="ml-0.5 rounded-[5px] border border-[#bbb] px-1.5 py-px font-mono text-[0.65rem] text-[#5c5c5c] dark:border-[#555] dark:text-[#9a9a9a]">
+      <kbd aria-hidden="true" className="ml-0.5 rounded-[5px] border border-[#bbb] px-1.5 py-px font-mono text-[0.65rem] text-[#5c5c5c] dark:border-[#555] dark:text-[#9a9a9a]">
         ⌘K
       </kbd>
     </button>
