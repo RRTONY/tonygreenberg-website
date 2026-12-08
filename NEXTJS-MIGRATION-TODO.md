@@ -15,7 +15,7 @@
 
 ## Current status
 
-- SoulSmoke Venezuela: bilingual cocuy cultural guide, navigation and sitemap integration staged in PR #84 (2026-12-08). Pending automated checks, mobile and desktop visual QA and owner publication approval. No production change yet.
+- SoulSmoke Venezuela: bilingual cocuy cultural guide with community-led opportunities and a single visible gateway on the SoulSmoke homepage staged in PR #84 (2026-12-08). Existing navigation and Mexico experience preserved; technical sitemap includes the new route. Pending final automated checks, visual QA and owner publication approval.
 
 - Homepage audit in PR #82. Brand, contact, homepage copy, and outdated traffic claims were corrected in the review version. The homepage case-file promotion was removed pending counsel review. The Lilly consideration wording is staged in Sanity.
 - Pending: publication, mobile visual QA, editorial scheduling, and review of the existing Zuck article URL and duplicate imagery.
