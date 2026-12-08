@@ -29,7 +29,7 @@ describe("/walk-through", () => {
   it("has all seven doors in order", () => {
     render(<WalkThroughPage />);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(DOORS);
-    expect(screen.getByText(/Four live token ecosystems: BEYOND/)).toBeInTheDocument();
+    expect(screen.getByText(/working toward tokenizing data centers and cultural assets/)).toBeInTheDocument();
   });
 
   it("links each door to the company or deep dive behind it", () => {
