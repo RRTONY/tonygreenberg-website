@@ -9,12 +9,12 @@ export function SiteFooter() {
       <p className="font-heading text-lg text-foreground">
         Only time buys trust. The gold is in the cracks.
         <br />
-        <strong className="font-normal">— Tony &quot;WhyNot&quot; Greenberg</strong>
+        <strong className="font-normal">Tony &quot;WhyNot&quot; Greenberg</strong>
       </p>
 
       <p className="mt-4 font-mono text-sm text-muted-foreground">
-        <a href="mailto:t@ramprate.com" className="hover:text-foreground">
-          t@ramprate.com
+        <a href="mailto:tony@tonygreenberg.com" className="hover:text-foreground">
+          tony@tonygreenberg.com
         </a>
         <br />
         Santa Monica, CA
@@ -55,12 +55,10 @@ export function SiteFooter() {
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <a
-          href="https://linktr.ee/TonyG2"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="mailto:tony@tonygreenberg.com?subject=Meeting%20request"
           className="inline-flex min-h-11 items-center rounded-full bg-linear-to-br from-brand-gold to-[#6B3D99] px-6 py-3 font-mono text-xs uppercase tracking-wide text-white transition-transform hover:scale-105"
         >
-          Book Time with Me
+          Request a Meeting
         </a>
         <a
           href="https://impactsoul.is"
@@ -112,7 +110,7 @@ export function SiteFooter() {
         <a href="https://linkedin.com/company/impactsoul" target="_blank" rel="noopener noreferrer" className="text-brand-gold">
           ImpactSoul LinkedIn
         </a>{" "}
-        &bull; Certified B Corporation
+        &bull; RampRate is B Lab certified
       </p>
 
       <nav aria-label="Legal and contact" className="mt-6 flex justify-center gap-6 font-mono text-xs tracking-wide uppercase">
@@ -135,10 +133,6 @@ export function SiteFooter() {
         <br />
         Unauthorized reproduction, scraping, mirroring, or redistribution is strictly prohibited
         and subject to legal action under the DMCA and applicable law.
-        <br />
-        <span className="mt-1 inline-block text-muted-foreground/70">
-          Protected by automated content monitoring. Violations are logged and reported.
-        </span>
       </div>
     </footer>
   );
