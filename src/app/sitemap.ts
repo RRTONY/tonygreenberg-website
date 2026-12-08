@@ -103,6 +103,7 @@ const STATIC_ROUTES = [
   "/humanos/path-to-here",
   "/humanos/philosophy",
   "/humanos/resources",
+  "/human-uptime",
   "/impact-dashboard",
   "/impact-futurism",
   "/intel",
