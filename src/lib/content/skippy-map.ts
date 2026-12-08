@@ -161,7 +161,6 @@ export const TENTACLES: Tentacle[] = [
     stops: [
       { id: "attention-theft", label: "Attention Theft", href: "/attention-theft", description: "Who is stealing your attention and how.", time: "15 min" },
       { id: "cheshire-grin", label: "Cheshire Grin", href: "/alex-azzi", description: "The accountability project.", time: "10 min" },
-      { id: "protecting-your-business", label: "Protecting Your Business", href: "/protecting-your-business", description: "Defense against predatory vendors.", time: "15 min" },
     ],
   },
 ];
