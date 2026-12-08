@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { EditorialDivider } from "@/components/marketing/editorial-divider";
 import { EyebrowLabel } from "@/components/marketing/eyebrow-label";
 import { RelatedPages } from "@/components/marketing/related-pages";
+import { ClientProofBand } from "@/components/marketing/client-proof-band";
 
 // Ported from legacy client/src/pages/Amplifier.tsx ("The Amplifier").
 // Real content, unchanged — pricing tiers, the 2x guarantee, the Matt
@@ -119,6 +120,8 @@ export default function AmplifierPage() {
           </div>
         </div>
       </section>
+
+      <ClientProofBand tone="dark" />
 
       <section className={SECTION}>
         <EyebrowLabel className={EYEBROW}>A Personal Note on Matt Mochary</EyebrowLabel>
