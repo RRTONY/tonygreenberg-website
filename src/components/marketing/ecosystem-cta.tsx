@@ -4,15 +4,14 @@ import { ArrowRight } from "lucide-react";
 // Ported from legacy client/src/pages/Blog.tsx's "EcosystemCTA" (site-wide
 // throughline block). Essay count is fetched live rather than the
 // hardcoded "ninety-one" in legacy source, which was already stale for the
-// current corpus size. A permanent dark band, matching live's 2026-10
-// redesign (light gold on near-black in both themes).
+// current corpus size. Keep the current light band and use dark ink on it.
 export function EcosystemCTA({ essayCount }: { essayCount: number }) {
   return (
     <section className="bg-[#f5f3ee] px-4 py-10 text-center sm:px-12 sm:py-9">
       <div className="mb-4 font-mono text-base tracking-[0.2em] text-[#594624] uppercase">
         The Throughline
       </div>
-      <h2 className="mx-auto mb-4 max-w-[43.75rem] font-heading text-3xl/[1.2] font-normal text-[#F5F0E0] sm:text-[2.6rem]/[1.2]">
+      <h2 className="mx-auto mb-4 max-w-[43.75rem] font-heading text-3xl/[1.2] font-normal text-[#18243a] sm:text-[2.6rem]/[1.2]">
         The thinking doesn&apos;t stop here.
       </h2>
       <p className="mx-auto mb-8 max-w-[37.5rem] text-[1.15rem]/[1.7] text-[#18243a]">
@@ -27,7 +26,7 @@ export function EcosystemCTA({ essayCount }: { essayCount: number }) {
         </Link>
         <Link
           href="/ecosystem"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-brand-gold-light/30 px-7 py-2.5 font-mono text-base tracking-wide text-[#594624] uppercase"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-[#806336] px-7 py-2.5 font-mono text-base tracking-wide text-[#594624] uppercase"
         >
           The Ecosystem
           <ArrowRight aria-hidden="true" className="size-4" />
