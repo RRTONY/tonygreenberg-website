@@ -284,6 +284,7 @@ export const RELATED_PAGES: Record<string, [RelatedPage, RelatedPage, RelatedPag
     },
   ],
   "/alex-azzi": [
+    PAGES.framework,
     {
       href: "/attention-theft",
       title: "Attention Theft: The Manifesto",
