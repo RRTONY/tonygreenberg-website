@@ -15,6 +15,10 @@
 
 ## Current status
 
+**Cinematic homepage correction candidate (2026-12-08):**
+- [x] Retained the full-width kintsugi hero, homepage structure and existing navigation; improved contrast and made ABIT secondary.
+- [ ] Publish only after the dedicated review and build checks pass. No other change is included.
+
 - Homepage audit in PR #82. Brand, contact, homepage copy, and outdated traffic claims were corrected in the review version. The homepage case-file promotion was removed pending counsel review. The Lilly consideration wording is staged in Sanity.
 - Pending: publication, mobile visual QA, editorial scheduling, and review of the existing Zuck article URL and duplicate imagery.
 
