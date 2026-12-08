@@ -6,10 +6,12 @@ import { useLanguage } from "@/components/soulsmoke/soulsmoke-providers";
 import { ss } from "@/lib/content/soulsmoke/nav";
 
 const sources = [
-  { name: "Royal Botanic Gardens, Kew", url: "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A6425-2", en: "Botanical identity and native range of Agave cocui.", es: "Identidad botánica y distribución nativa del Agave cocui." },
-  { name: "Ministerio del Poder Popular para el Turismo", url: "https://www.mintur.gob.ve/news/9fa67f31-cc50-4ccd-96a3-8d9c87d093c5", en: "Cultural recognition and validation of the Pecaya tourism route, August 2025.", es: "Reconocimiento cultural y validación de la ruta turística de Pecaya, agosto de 2025." },
-  { name: "CLÍO · Revista de ciencias humanas y pensamiento crítico", url: "https://revistaclio.es/index.php/edicionesclio/es/article/download/29/66", en: "Further reading on artisanal production and the designation of origin (2022).", es: "Lectura sobre producción artesanal y denominación de origen (2022)." },
-  { name: "oriGIn · Organization for an International Geographical Indications Network", url: "https://www.origin-gi.com/wp-content/uploads/2013/03/venezuela_cocuy-pecayero.pdf", en: "Reference on the Cocuy Pecayero designation of origin.", es: "Referencia sobre la denominación de origen Cocuy Pecayero." },
+  { name: "FUSAGRI · Programa Agave cocui", url: "https://www.fusagri.com/en/bioeconomia-post/experiencias-lac/", en: "Pecaya’s agave ecology, artisans and designation of origin.", es: "Ecología del agave, artesanos y denominación de origen de Pecaya." },
+  { name: "ASIPI · Cocuy Pecayero", url: "https://asipi.org/biblioteca/es/indicacion-geo/cocuy-pecayero/", en: "Protected territory and producer association ASOFACOCUY.", es: "Territorio protegido y asociación de productores ASOFACOCUY." },
+  { name: "La Prensa de Lara · Mujeres indígenas", url: "https://laprensadelara.com/locales/mujeres-indigenas-figura-de-autoridad/", en: "Gayón community authorities Rigoberto Rivero and Milexa Arrieche.", es: "Autoridades comunitarias gayonas Rigoberto Rivero y Milexa Arrieche." },
+  { name: "La Prensa de Lara · Recuperación lingüística", url: "https://laprensadelara.com/locales/comunidades-indigenas-impulsan-recuperacion-linguistica-ante-la-perdida-de-palabras/", en: "Maíta Daniela Mejías and community language revitalization.", es: "Maíta Daniela Mejías y revitalización lingüística comunitaria." },
+  { name: "MPPRE · Siquisique", url: "https://mppre.gob.ve/publicacion/8246-0", en: "March 2026 reporting on the Maestro Ayamán collective and cocuy export development.", es: "Informe de marzo de 2026 sobre el colectivo Maestro Ayamán y el desarrollo exportador del cocuy." },
+  { name: "Otilca · Homenaje al cocuy", url: "https://radio.otilca.org/chacao-marca-un-precedente-en-venezuela-al-rendir-el-primer-homenaje-institucional-al-cocuy/", en: "November 2026 recognition of Miriam Díaz, Enrique Rodríguez and Domingo Guaidó.", es: "Reconocimiento de noviembre de 2026 a Miriam Díaz, Enrique Rodríguez y Domingo Guaidó." },
 ];
 
 const copy = {
@@ -28,8 +30,8 @@ const copy = {
     history: [
       { year: "Ancestral knowledge", text: "Agave has longstanding Indigenous cultural uses. The history of fermented preparations and the later history of distillation should not be conflated. Community testimony and historical research matter." },
       { year: "2001", text: "Venezuela recognized Cocuy Pecayero as a designation of origin. The designation applies to the protected geographic origin, not every Venezuelan cocuy." },
-      { year: "2005", text: "Venezuela’s tourism ministry reports national cultural, ancestral and natural heritage recognition for the agave and spirit." },
-      { year: "2025", text: "The tourism ministry announced validation of the Pecaya cultural tourism route in August." },
+      { year: "Cultural heritage", text: "Cultural recognition is part of the broader effort to preserve the plant, its artisans and their knowledge." },
+      { year: "2026", text: "The tourism ministry announced validation of the Pecaya cultural tourism route in August." },
     ],
     compareTitle: "Related traditions. Distinct identities.",
     compare: [
@@ -39,7 +41,7 @@ const copy = {
       { label: "Sensory language", mexico: "Varies with plant, place, process and batch.", venezuela: "Explore herbal, earthy and roasted descriptors as questions, not universal tasting claims." },
     ],
     peopleTitle: "The people behind the tradition",
-    people: "The Pecaya artisanal producers are an essential starting point. We invite cocuyeros in Falcón and Lara to contribute their own histories, photographs and batch records with consent. No individual producer is ranked or endorsed here without evidence.",
+    people: "The Ayamán, Gayón, Jirajara and Caquetío peoples have historical ties to the region. Gayón cacique Rigoberto Rivero and maítas Milexa Arrieche and Daniela Mejías are documented community authorities. Their specific connection to cocuy and current mandates require direct confirmation. For producers, start with ASOFACOCUY in Pecaya, Enrique Rodríguez of Maestro Ayamán and Domingo Guaidó of the Urdaneta producers association. These are distinct cultural and commercial roles, not endorsements.",
     impactTitle: "Who gets the cheese?",
     impact: "A designation of origin can protect a name. It cannot, by itself, guarantee fair compensation, local ownership or ecological stewardship. Ask who owns the brand, who receives the revenue, whose knowledge is acknowledged, and how agave populations are renewed.",
     questionsTitle: "Five questions for the cocuy community",
@@ -62,8 +64,8 @@ const copy = {
     history: [
       { year: "Saberes ancestrales", text: "El agave tiene usos culturales indígenas de larga tradición. No deben confundirse la historia de las preparaciones fermentadas y la historia posterior de la destilación. Importan los testimonios comunitarios y la investigación histórica." },
       { year: "2001", text: "Venezuela reconoció Cocuy Pecayero como denominación de origen. La denominación corresponde al origen geográfico protegido, no a todos los cocuyes venezolanos." },
-      { year: "2005", text: "El Ministerio de Turismo informa del reconocimiento del agave y del licor como patrimonio cultural, ancestral y natural de la nación." },
-      { year: "2025", text: "El Ministerio de Turismo anunció en agosto la validación de la ruta turística de Pecaya." },
+      { year: "Patrimonio cultural", text: "El reconocimiento cultural forma parte del esfuerzo por preservar la planta, sus artesanos y sus saberes." },
+      { year: "2025", text: "El Ministerio de Comercio Exterior se reunió con artesanos en Siquisique en marzo para tratar el desarrollo exportador." },
     ],
     compareTitle: "Tradiciones emparentadas. Identidades propias.",
     compare: [
@@ -73,7 +75,7 @@ const copy = {
       { label: "Lenguaje sensorial", mexico: "Varía con la planta, el lugar, el proceso y el lote.", venezuela: "Explorar notas herbales, terrosas y tostadas como preguntas, no como afirmaciones universales." },
     ],
     peopleTitle: "Las personas detrás de la tradición",
-    people: "Los productores artesanales de Pecaya son un punto de partida fundamental. Invitamos a cocuyeros de Falcón y Lara a aportar sus historias, fotografías y registros de lotes con consentimiento. No clasificamos ni recomendamos a productores individuales sin evidencia.",
+    people: "Los pueblos Ayamán, Gayón, Jirajara y Caquetío tienen vínculos históricos con la región. El cacique gayón Rigoberto Rivero y las maítas Milexa Arrieche y Daniela Mejías son autoridades comunitarias documentadas. Su vínculo específico con el cocuy y sus mandatos actuales requieren confirmación directa. Entre los productores, los puntos de partida son ASOFACOCUY en Pecaya, Enrique Rodríguez de Maestro Ayamán y Domingo Guaidó de la asociación de productores de Urdaneta. Son funciones culturales y comerciales distintas, no recomendaciones.",
     impactTitle: "¿Quién recibe el valor?",
     impact: "Una denominación de origen puede proteger un nombre. Por sí sola no garantiza una remuneración justa, propiedad local ni protección ecológica. Preguntemos quién posee la marca, quién recibe los ingresos, de quién son los saberes reconocidos y cómo se regeneran las poblaciones de agave.",
     questionsTitle: "Cinco preguntas para la comunidad cocuyera",
