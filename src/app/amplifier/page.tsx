@@ -41,7 +41,7 @@ const PILLARS = [
   {
     num: "05",
     title: "ImpactSoul Alignment",
-    desc: "If your venture intersects with cultural assets, regenerative real estate, natural resources, or conscious capital — Tony evaluates fit with ImpactSoul's ABIT program. Launching Q3 2026.",
+    desc: "If your work involves data centers or cultural assets, Tony can discuss whether it fits ImpactSoul’s tokenization plans.",
   },
 ];
 

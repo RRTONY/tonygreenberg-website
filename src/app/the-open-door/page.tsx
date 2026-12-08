@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -128,9 +129,9 @@ const GENIE_PROMPTS: GeniePrompt[] = [
     title: "CEO",
     company: "Securitize",
     whyCare:
-      "Domingo built BlackRock's tokenization infrastructure — the BUIDL fund. ImpactSoul's asset-backed impact tokens are the regenerative version of what Securitize enables. Fink publicly stated 'we're not spending enough time talking about how quickly we're going to tokenize every asset.' We're doing it — but with impact baked in.",
+      IMPACTSOUL_POSITIONING,
     outcome:
-      "ImpactSoul tokenizes your real estate assets into four impact ecosystems: BEYOND (ocean cleanup), REX (paleontology), SPACE (digital access), BEING (mental health). Each token community has a partner NGO and a pledged iconic asset. You grow wealth AND fund regeneration simultaneously.",
+      "Explore what would need to be true for a proposed asset, including ownership, structure, and how benefits would be measured.",
     link: "https://ramprate.com/impactsoul/",
   },
   {
@@ -218,9 +219,9 @@ const GENIE_PROMPTS: GeniePrompt[] = [
     title: "CEO & Co-Founder",
     company: "The GIIN (Global Impact Investing Network)",
     whyCare:
-      "Bouri runs the authority on impact investing standards globally. ImpactSoul's B Corp tokenization model — where iconic assets fund regenerative impact through community-driven token ecosystems — is the kind of innovation GIIN tracks and amplifies. We're not theorizing. We have four live token ecosystems with partner NGOs and pledged assets.",
+      IMPACTSOUL_POSITIONING,
     outcome:
-      "A working model for how tokenization transforms impact investing: lower barriers to entry, community governance, transparent impact measurement, and perpetual funding engines that don't depend on annual fundraising cycles. Four live examples, not a whitepaper.",
+      "Discuss how ownership, governance, and impact measurement could work in a proposed pilot. No live token program is implied.",
     link: "https://ramprate.com/impactsoul/",
   },
   {

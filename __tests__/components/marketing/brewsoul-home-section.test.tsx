@@ -8,7 +8,7 @@ describe("BrewSoulHomeSection", () => {
   it("shows the heading, real copy and live stats", () => {
     render(<BrewSoulHomeSection />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("BrewSoul");
-    expect(screen.getByText(/most consumed psychoactive substance on earth/)).toBeInTheDocument();
+    expect(screen.getByText(/BrewSoul reviews selected coffees and chains/)).toBeInTheDocument();
     expect(screen.getByText("Coffees Scored").previousElementSibling).toHaveTextContent(String(BREWSOUL_COFFEES.length));
     expect(screen.getByText("Chains Ranked").previousElementSibling).toHaveTextContent(String(CHAIN_RANKINGS.length));
   });

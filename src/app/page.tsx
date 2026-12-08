@@ -121,6 +121,12 @@ export default async function Home() {
 
       <EcosystemCTA essayCount={posts.length} />
 
+      <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
+        <Link href="/invest#abit-interest" className="inline-flex min-h-11 items-center text-sm text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+          Request ABIT updates
+        </Link>
+      </div>
+
       <HomeArchive archive={summarizeArchive(posts)} mostRead={mostRead} />
       <NewsletterPopupLazy />
     </div>

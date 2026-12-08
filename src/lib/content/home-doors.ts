@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import { BookOpen, Compass, Handshake, Microscope, type LucideIcon } from "lucide-react";
 import type { Door } from "@/components/marketing/four-doors";
 
@@ -68,7 +69,7 @@ export const HOME_DOORS: HomeDoor[] = [
     body: "A curated network of builders, investors, and operators who are done with the old playbook. Real capital. Real projects. The network connects partners around specific projects.",
     bullets: [
       "Active investments across psychedelic medicine, impact tokens, and payments infrastructure",
-      "ImpactSoul tokenizes cultural assets and data centers",
+      IMPACTSOUL_POSITIONING,
       "Introductions by merit, not by LinkedIn connection count",
     ],
     cta: "Explore the Ecosystem",

@@ -6,7 +6,7 @@ describe("HomeHero", () => {
   it("has exactly one H1 and the real headline", () => {
     render(<HomeHero essayCount={300} />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Tony Greenberg — Strategist, Author & Systems Thinker");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Tony Greenberg: Strategist, Author & Systems Thinker");
     expect(screen.getByText(/I expose broken systems./)).toBeInTheDocument();
     expect(screen.getByText("Then I build what comes next.")).toBeInTheDocument();
   });
@@ -14,15 +14,15 @@ describe("HomeHero", () => {
   it("shows the essay count and the main links", () => {
     render(<HomeHero essayCount={312} />);
     expect(screen.getByText(/312 ESSAYS/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Find Your Fit" })).toHaveAttribute("href", "/find-my");
+    expect(screen.getByRole("link", { name: "Explore Assessments" })).toHaveAttribute("href", "/find-my");
     expect(screen.getByRole("link", { name: "READ" })).toHaveAttribute("href", "#essays-archive");
     expect(screen.getByRole("link", { name: "DIAGNOSE" })).toHaveAttribute("href", "/find-my");
     expect(screen.getByRole("link", { name: "ENGAGE" })).toHaveAttribute("href", "/engage");
   });
 
-  it("includes the ABIT waitlist form and a Sanity hero image with alt text", () => {
+  it("keeps the original Sanity hero image and removes the waitlist from the hero", () => {
     render(<HomeHero essayCount={1} />);
-    expect(screen.getByRole("button", { name: "Join Waitlist" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /Kintsugi bowl/ }).getAttribute("src")).toMatch(/^https:\/\/cdn\.sanity\.io\//);
+    expect(screen.queryByRole("button", { name: /waitlist/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Kintsugi bowl/ }).getAttribute("src")).toContain("4b0c5b229fd4f51c9134a30943d369cadbceab70");
   });
 });

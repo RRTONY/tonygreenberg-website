@@ -63,12 +63,12 @@ export function BrewSoulHomeSection() {
       />
 
       <div className="mx-auto max-w-4xl">
-        <p className="mb-8 font-mono text-[0.7rem] tracking-[0.3em] text-[#C4841D] uppercase">The Intelligence Engine</p>
+        <p className="mb-8 font-mono text-[0.7rem] tracking-[0.3em] text-[#ffe5aa] uppercase">The Intelligence Engine</p>
         <h2 className="font-heading text-6xl leading-none text-[#F5EDE0]/95 sm:text-7xl">BrewSoul</h2>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-[1.75] text-[#F5EDE0]/55 sm:text-lg">
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-[1.75] text-[#F5EDE0]/90 sm:text-lg">
           Caffeine is the stimulant in coffee. BrewSoul reviews selected coffees and chains on value, sourcing, and the drinking experience.
         </p>
-        <p className="mt-5 font-mono text-xs tracking-wide text-[#D4B96A]/80">
+        <p className="mt-5 font-mono text-xs tracking-wide text-[#ffe5aa]">
           Take the quiz or browse the coffee ratings.
         </p>
 
@@ -81,7 +81,7 @@ export function BrewSoulHomeSection() {
               <div className="bg-linear-135 from-[#C4841D] via-[#F5EDE0] to-[#D4B96A] bg-clip-text font-mono text-4xl font-bold text-transparent sm:text-5xl">
                 {s.value}
               </div>
-              <div className="mt-3 font-mono text-[0.6rem] tracking-[0.18em] text-[#F5EDE0]/40 uppercase sm:text-[0.65rem]">
+              <div className="mt-3 font-mono text-[0.6rem] tracking-[0.18em] text-[#F5EDE0]/90 uppercase sm:text-[0.65rem]">
                 {s.label}
               </div>
             </div>
@@ -91,13 +91,13 @@ export function BrewSoulHomeSection() {
         <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
           <Link
             href="/brewsoul"
-            className="rounded-lg bg-linear-135 from-[#C4841D] via-[#6F4E37] to-[#D4B96A] px-8 py-4 font-mono text-xs tracking-[0.18em] text-[#F5EDE0] uppercase shadow-[0_8px_30px_rgba(196,132,29,0.25),0_2px_10px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_45px_rgba(196,132,29,0.35),0_4px_15px_rgba(0,0,0,0.25)]"
+            className="rounded-lg bg-linear-135 from-[#e7cd8c] to-[#d4b96a] px-8 py-4 font-mono text-xs tracking-[0.18em] text-[#21180f] uppercase shadow-[0_8px_30px_rgba(196,132,29,0.25),0_2px_10px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_45px_rgba(196,132,29,0.35),0_4px_15px_rgba(0,0,0,0.25)]"
           >
             Discover Your Identity
           </Link>
           <Link
             href="/brewsoul/browse"
-            className="rounded-lg border border-[#C4841D]/25 bg-[#F5EDE0]/4 px-8 py-4 font-mono text-xs tracking-[0.18em] text-[#D4B96A]/80 uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C4841D]/50 hover:bg-[#C4841D]/10"
+            className="rounded-lg border border-[#C4841D]/25 bg-[#F5EDE0]/4 px-8 py-4 font-mono text-xs tracking-[0.18em] text-[#ffe5aa] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C4841D]/50 hover:bg-[#C4841D]/10"
           >
             <span className="inline-flex items-center gap-1.5">
               Browse Top QPR
@@ -106,7 +106,7 @@ export function BrewSoulHomeSection() {
           </Link>
           <Link
             href="/brewsoul/chains"
-            className="rounded-lg border border-[#6F4E37]/20 bg-[#F5EDE0]/4 px-8 py-4 font-mono text-xs tracking-[0.18em] text-[#F5EDE0]/50 uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6F4E37]/40 hover:bg-[#6F4E37]/10 hover:text-[#F5EDE0]/70"
+            className="rounded-lg border border-[#6F4E37]/20 bg-[#F5EDE0]/4 px-8 py-4 font-mono text-xs tracking-[0.18em] text-[#F5EDE0]/90 uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6F4E37]/40 hover:bg-[#6F4E37]/10 hover:text-white"
           >
             <span className="inline-flex items-center gap-1.5">
               Chain Rankings

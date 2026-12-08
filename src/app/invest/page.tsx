@@ -1,3 +1,4 @@
+import { ABIT_INTEREST_URL, IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -7,14 +8,13 @@ import { seoTitle } from "@/lib/seo-defaults";
 
 // Ported from legacy client/src/pages/Invest.tsx ("Invest in the Thesis").
 // Real content, unchanged — 6 real portfolio categories, 32 real named
-// companies. The "ABIT Waitlist" section is a real outbound link to
-// impactsoul.is (a separate, live site), not an email-capture form on this
-// page — no backend dependency here at all.
+// companies. ImpactSoul has an information link and a secondary email-only
+// interest link. Neither opens an investment or submits contact data here.
 export const metadata: Metadata = {
   // Through seoTitle so a long title drops " | Tony Greenberg" (CONTRIBUTING.md SEO rules).
-  title: seoTitle("Invest in the Thesis — Portfolio & ABIT Waitlist"),
+  title: seoTitle("Investments and ImpactSoul"),
   description:
-    "35+ portfolio companies across psychedelic medicine, impact venture, Web3, blockchain, and health tech. ImpactSoul ABITs launch Q1 2027.",
+    `Explore Tony Greenberg’s investment portfolio. ${IMPACTSOUL_POSITIONING}`,
   alternates: { canonical: "/invest" },
 };
 
@@ -167,41 +167,18 @@ export default function InvestPage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-6 max-w-[39rem] px-6 py-8 sm:px-10">
-        <h2 className="mb-6 font-mono text-[0.78rem] font-normal tracking-[0.35em] text-brand-gold uppercase">
-          ImpactSoul — ABITs
-        </h2>
-        <p className="mb-3 text-[1.15rem] font-semibold text-foreground">
-          Asset-Backed Impact Tokens. Real assets. Real value. Tokenized.
-        </p>
-        <p className="mb-4 text-[1.05rem]/[1.75] text-foreground/85">
-          The assets that matter most, cultural, regenerative, and natural, are the ones
-          traditional capital markets cannot properly price. ImpactSoul is a RampRate company
-          working on that problem. Every ABIT is backed by a real asset, structured for impact,
-          and designed to compound regeneratively.
-        </p>
-        <p className="mb-4 text-[0.95rem]/[1.7] text-muted-foreground">
-          Launching Q1 2027. Waitlist open now. No solicitation. No commitment. First position
-          when the door opens.
-        </p>
-        <div className="text-center">
-          <a
-            href="https://impactsoul.is"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-brand-gold-light px-10 py-3 font-mono text-[0.82rem] tracking-[0.15em] text-[#0A0A10] uppercase transition-opacity hover:opacity-90"
-          >
-            Join the Waitlist
-            <ArrowRight aria-hidden="true" className="size-3.5" />
-            ImpactSoul.is
+      <section className="mx-auto mt-6 max-w-[43rem] px-6 py-8 sm:px-10" aria-labelledby="impactsoul-heading">
+        <h2 id="impactsoul-heading" className="font-heading text-3xl leading-tight text-foreground">ImpactSoul</h2>
+        <p className="mt-3 text-[1.0625rem] leading-[1.6] text-foreground">{IMPACTSOUL_POSITIONING}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5">
+          <a href="https://impactsoul.is" className="inline-flex min-h-11 items-center gap-2 text-[1.0625rem] font-semibold text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+            Explore ImpactSoul <ArrowRight aria-hidden="true" className="size-4" />
           </a>
-          <p className="mt-3 text-[0.85rem] text-muted-foreground">
-            <a href="mailto:tony@impactsoul.is" className="text-brand-gold underline underline-offset-2">
-              tony@impactsoul.is
-            </a>{" "}
-            for direct inquiries.
-          </p>
+          <a id="abit-interest" href={ABIT_INTEREST_URL} className="inline-flex min-h-11 items-center text-base text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+            Request ABIT updates
+          </a>
         </div>
+        <p className="mt-1 text-base text-foreground">The waitlist link opens an email. It is not an offer to invest.</p>
       </section>
 
       <RelatedPages path="/invest" tone="light" />

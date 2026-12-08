@@ -42,7 +42,7 @@ export const SECTION_THESIS_MAP: SectionThesis[] = [
     title: "Business Section",
     mapsTo: "Ethics-economics alignment — proving the ROI of doing right",
     impactSoulConnection:
-      "The ABIT model eliminates the ethical-economic tug of war by structurally aligning investor returns with community impact. Not charity. Not CSR. The engine.",
+      "The proposed ABIT model examines whether asset ownership and measurable community benefit can be aligned. It is not a live offering.",
     dataPoints: ["Grameen Bank repayment rates vs. traditional banking", "B Corp certification 2022", "XPRIZE $3M+ grant facilitated"],
     tone: "Philosophical but grounded. Personal stories that lead to structural insight.",
   },
@@ -103,7 +103,7 @@ export const LP_COMPARABLES: LPComparable[] = [
   { name: "Republic", model: "Mirror tokens for retail access", entryPoint: "~$65/share", limitation: "No asset backing or impact alignment" },
   { name: "Calvert Impact Capital", model: "Community investment notes", entryPoint: "$20 minimum", limitation: "No DAO governance or on-chain transparency" },
   { name: "Patagonia", model: '"Earth is only shareholder" structure', entryPoint: "Not investable by public", limitation: "Single-company, no portfolio diversification" },
-  { name: "ABITs (ImpactSoul)", model: "Asset backing + impact alignment + DAO governance", entryPoint: "Tokenized access", limitation: "No single comparable offers all three" },
+  { name: "ABITs (ImpactSoul)", model: "Asset backing + impact alignment + DAO governance", entryPoint: "Proposed model", limitation: "Terms, availability and outcomes are not established" },
 ];
 
 export const CONTENT_RULES = {

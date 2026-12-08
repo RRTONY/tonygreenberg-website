@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -25,7 +26,7 @@ const VENTURES = [
     name: "ImpactSoul",
     role: "Founder",
     years: "2021–Present",
-    desc: "ImpactSoul is a RampRate company tokenizing high-value cultural and real estate assets to fund regenerative impact. Four live token ecosystems: BEYOND, REX, SPACE, BEING.",
+    desc: IMPACTSOUL_POSITIONING,
     url: "https://impactsoul.is",
   },
   {

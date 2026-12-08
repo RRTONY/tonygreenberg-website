@@ -34,13 +34,13 @@ function PickCard({ post, size }: { post: Post; size: "large" | "medium" }) {
       ) : (
         <div className="absolute inset-0 bg-linear-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460]" />
       )}
-      <div className="absolute inset-0 bg-linear-to-b from-black/10 to-black/65" />
+      <div className="absolute inset-0 bg-linear-to-b from-black/10 to-black/90" />
       <span className="absolute top-3 left-3 rounded-sm bg-white/90 px-2.5 py-1 font-mono text-xs tracking-wide text-[#222] uppercase">
         Editor&apos;s Pick
       </span>
       <div className={`absolute inset-x-0 bottom-0 ${isLarge ? "p-6" : "p-3"}`}>
         {post.readTime && (
-          <div className="mb-1 font-mono text-xs text-white/70">{post.readTime} min read</div>
+          <div className="mb-1 font-mono text-xs text-white/95">{post.readTime} min read</div>
         )}
         <h3
           className={`font-heading leading-tight font-bold text-white ${
@@ -50,7 +50,7 @@ function PickCard({ post, size }: { post: Post; size: "large" | "medium" }) {
           {post.title}
         </h3>
         {isLarge && post.excerpt && (
-          <p className="line-clamp-2 text-white/80">{post.excerpt}</p>
+          <p className="line-clamp-2 text-white/95">{post.excerpt}</p>
         )}
       </div>
     </Link>
