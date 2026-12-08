@@ -57,24 +57,24 @@ export function HomeHero({ essayCount }: { essayCount: number }) {
         aria-hidden="true"
         className="absolute top-[20%] right-[14%] size-[500px] animate-rays-spin rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(123,63,160,0.06)_15deg,transparent_30deg,transparent_60deg,rgba(123,63,160,0.04)_75deg,transparent_90deg,transparent_120deg,rgba(123,63,160,0.05)_135deg,transparent_150deg,transparent_180deg,rgba(123,63,160,0.06)_195deg,transparent_210deg,transparent_240deg,rgba(123,63,160,0.04)_255deg,transparent_270deg,transparent_300deg,rgba(123,63,160,0.05)_315deg,transparent_330deg,transparent_360deg)] blur-[20px] will-change-transform motion-reduce:animate-none"
       />
-      <div className="absolute inset-0 bg-linear-to-br from-black/45 via-black/20 to-black/35" />
+      <div className="absolute inset-0 bg-[#faf8f2]/90" />
       <div className="relative z-10 mx-auto w-full max-w-225 px-5 py-10 sm:px-12">
-        <div className="mb-4 font-mono text-base tracking-[0.25em] text-brand-gold-light uppercase">
+        <div className="mb-4 font-mono text-base tracking-[0.25em] text-[#594624] uppercase">
           Tony Greenberg
         </div>
 
         {/* Live keeps the page's one H1 as a descriptive, screen-reader-only
             title; the big headline below is display text. */}
-        <h1 className="sr-only">Tony Greenberg — Strategist, Author &amp; Systems Thinker</h1>
-        <p className="mb-3 font-heading text-[2rem] leading-[1.1] font-normal text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.4)] sm:text-[3.5rem]">
+        <h1 className="sr-only">Tony Greenberg, Strategist, Author &amp; Systems Thinker</h1>
+        <p className="mb-3 font-heading text-[2rem] leading-[1.1] font-normal text-[#18243a] sm:text-[3.5rem]">
           I expose broken systems.
           <br />
-          <em className="animate-gold-shimmer bg-[length:200%_auto] motion-reduce:animate-none bg-linear-to-r from-[#836311] via-[#F5E6A3] to-[#836311] bg-clip-text not-italic text-transparent">
-            Then I build what comes next.
+          <em className="not-italic text-[#43245e]">
+            Then I build what replaces them.
           </em>
         </p>
 
-        <p className="mb-5 max-w-140 text-[0.9rem]/[1.65] text-white/92 sm:text-[1.05rem]/[1.65]">
+        <p className="mb-5 max-w-140 text-[0.9rem]/[1.65] text-[#18243a] sm:text-[1.05rem]/[1.65]">
           $10B+ in enterprise contracts priced, audited, and renegotiated
         </p>
 
@@ -82,27 +82,27 @@ export function HomeHero({ essayCount }: { essayCount: number }) {
           href="/find-my"
           className="mb-5 inline-block animate-cta-glow rounded-sm motion-reduce:animate-none bg-linear-to-br from-brand-gold to-brand-gold-light px-8 py-3 font-mono text-base font-bold tracking-wide text-white uppercase transition-shadow hover:animate-none hover:shadow-[0_4px_20px_rgba(139,105,20,0.3)]"
         >
-          Find Your Fit
+          Explore Assessments
         </Link>
 
         <div className="mb-4 max-w-120">
           <AbitWaitlistForm />
         </div>
 
-        <div className="font-mono text-xs tracking-wide text-white/70">
+        <div className="font-mono text-xs tracking-wide text-[#18243a]">
           {essayCount} ESSAYS ·{" "}
           <a
             href="#essays-archive"
-            className="border-b border-brand-gold-light/30 text-brand-gold-light"
+            className="border-b border-brand-gold-light/30 text-[#594624]"
           >
             READ
           </a>
           {" · "}
-          <Link href="/find-my" className="border-b border-brand-gold-light/30 text-brand-gold-light">
+          <Link href="/find-my" className="border-b border-brand-gold-light/30 text-[#594624]">
             DIAGNOSE
           </Link>
           {" · "}
-          <Link href="/engage" className="border-b border-brand-gold-light/30 text-brand-gold-light">
+          <Link href="/engage" className="border-b border-brand-gold-light/30 text-[#594624]">
             ENGAGE
           </Link>
         </div>
