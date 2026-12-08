@@ -160,7 +160,9 @@ const STATIC_ROUTES = [
 // Password-gated posts are noindex; listing a noindex page in the sitemap is a Search Console
 // warning, so they're left out too.
 // Posts whose address redirects elsewhere (POST_REDIRECTS) aren't listed either.
-const isUnlisted = (slug: string) => slug in POST_REDIRECTS || isGatedPost(slug);
+// The private JetBlue review post (M9) has a Sanity document but its blog address is a 404.
+const PRIVATE_POST_SLUGS = new Set(["jetblue-put-tuesday-behind-a-velvet-rope"]);
+const isUnlisted = (slug: string) => slug in POST_REDIRECTS || isGatedPost(slug) || PRIVATE_POST_SLUGS.has(slug);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([

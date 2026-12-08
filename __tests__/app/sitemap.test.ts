@@ -34,6 +34,7 @@ function withData(categories: unknown[] = []) {
       ? [
           { slug: "five-cups", _updatedAt: "2026-10-01" },
           { slug: "you-are-the-moat", _updatedAt: "2026-10-01" },
+          { slug: "jetblue-put-tuesday-behind-a-velvet-rope", _updatedAt: "2026-12-08" },
           ...(REDIRECT_PREFIX ? [{ slug: REDIRECT_PREFIX, _updatedAt: "2026-10-01" }] : []),
         ]
       : categories) as never);
