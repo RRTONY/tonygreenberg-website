@@ -348,7 +348,7 @@ export function ImpactDashboardExplorer({ charityCount }: { charityCount: number
               <GlassCard className="p-5" interactive>
                 <Gem className="mb-2 size-6 text-brand-gold" />
                 <div className="mb-1 font-heading text-base font-bold text-foreground">Invest in the Thesis</div>
-                <div className="text-sm text-muted-foreground">ABIT waitlist & portfolio</div>
+                <div className="text-sm text-muted-foreground">ImpactSoul and portfolio</div>
               </GlassCard>
             </Link>
           </div>
