@@ -128,7 +128,6 @@ const STATIC_ROUTES = [
   "/post-intervention",
   "/price-tracker",
   "/privacy",
-  "/protecting-your-business",
   "/published",
   "/quiz_25q",
   "/recent-creations",

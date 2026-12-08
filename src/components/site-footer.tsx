@@ -9,7 +9,7 @@ export function SiteFooter() {
       <p className="font-heading text-lg text-foreground">
         Only time buys trust. The gold is in the cracks.
         <br />
-        <strong className="font-normal">— Tony &quot;WhyNot&quot; Greenberg</strong>
+        <strong className="font-normal">Tony &quot;WhyNot&quot; Greenberg</strong>
       </p>
 
       <p className="mt-4 font-mono text-sm text-muted-foreground">

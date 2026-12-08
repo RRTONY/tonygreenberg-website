@@ -37,8 +37,7 @@ export function PostCtas() {
             Consciousness-Aligned Capital
           </p>
           <p className="text-[0.95rem] leading-normal text-foreground/80">
-            ImpactSoul tokenizes high-value assets to fund regenerative impact. Art, culture, and consciousness — backed by real
-            value.
+            ImpactSoul explores ways to connect cultural assets, ownership and public benefit.
           </p>
         </div>
         <a
@@ -149,7 +148,7 @@ export function PostClosing({ originalUrl, prev, next }: { originalUrl?: string;
       </div>
 
       <p className="mb-5 text-center font-fell text-lg text-essay-ink italic">
-        &ldquo;If this made you think differently — share it. If it made you angry — good.&rdquo;
+        If this changed your mind, share it. If it made you angry, good.
       </p>
       <div className="rounded-md border border-brand-gold/18 bg-linear-135 from-[#FEFCF7] to-[#F5F0E8] px-5 py-6 sm:px-8 dark:from-card dark:to-card">
         <div className="flex flex-col gap-3 text-[0.95rem] text-foreground">
@@ -177,7 +176,7 @@ export function PostClosing({ originalUrl, prev, next }: { originalUrl?: string;
           Prep doc required 48hrs before session · All sessions recorded via Fireflies · 30-day review gate before Stage 2
         </p>
         <p className="mt-3 text-center font-mono text-[0.72rem] tracking-[0.06em] text-brand-gold">
-          2× MONEY-BACK GUARANTEE — Do the work. Document it. Zero results? We refund your fee, times two.
+          Any performance commitment and applicable refund terms will be stated in your written engagement agreement.
         </p>
       </div>
       <div className="mt-4 flex flex-wrap justify-center gap-3">

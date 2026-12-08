@@ -13,7 +13,14 @@
 - UI: Tailwind CSS v4 + shadcn/ui (Radix base) — same design-system convention the team already uses elsewhere. `next/image` for all images. No framer-motion — CSS transitions / `tailwindcss-animate` only.
 
 
-## Current status — 2026-12-02
+## Current status — 2026-12-08
+
+**Credibility correction pass (draft, PR #83):**
+- Staged: article hold and removal of homepage, search, sitemap and related navigation links; original preserved in Git history.
+- Staged: About biography corrections, source links, shared article and site footer copy. Wiser testimonial and Davos claim retained.
+- Open: confirm contract volume, index counts, client count, country scope, guarantee terms, ImpactSoul dates and ownership; counsel review; remaining article and template sweep; independent scoring and preview checks. No publication authorized.
+
+## Earlier status — 2026-12-02
 
 **iPhone check + readable result charts (2026-12-02, branch `fix/find-your-me-chart-labels`, not merged):**
 iPhone 15 emulation with the Safari engine (WebKit) on live: home + menu, 3 essays + share, share images,
