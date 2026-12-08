@@ -25,6 +25,7 @@ export const soulsmokeExploreNav: SoulsmokeNavItem[] = [
   { path: "/scent-finder", label: "Find by Scent", labelEs: "Buscar por Aroma" },
   { path: "/us-hunt", label: "US Hunt", labelEs: "Cacería USA" },
   { path: "/mexico-source", label: "Mexico Source", labelEs: "Fuente México" },
+  { path: "/venezuela", label: "Venezuela · Cocuy", labelEs: "Venezuela · Cocuy" },
   { path: "/oaxaca-map", label: "Oaxaca Map", labelEs: "Mapa de Oaxaca" },
   { path: "/fane-kantsini", label: "Fane Kantsini", labelEs: "Fane Kantsini" },
 ];
@@ -65,6 +66,7 @@ export const soulsmokeRoutes = [
   "/taste-quiz",
   "/us-hunt",
   "/mexico-source",
+  "/venezuela",
   "/scent-finder",
   "/agave-encyclopedia",
   "/ancestral-process",
