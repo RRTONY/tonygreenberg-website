@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BREWSOUL_COFFEES } from "@/lib/content/brewsoul-coffees";
@@ -20,10 +21,9 @@ export function HomeEntityStatement() {
         <p className="text-[0.95rem]/[1.7] text-white/80 sm:text-base/[1.75]">
           Tony Greenberg is a strategist, author, and CEO of RampRate, a strategic advisory firm
           that has advised some of the world’s most powerful corporations and priced, audited,
-          and renegotiated more than $10 billion in enterprise technology contracts. He is the founder of ImpactSoul, which aims to tokenize
-          high-value assets to fund regenerative impact, and the creator of BrewSoul, a scored
+          and renegotiated more than $10 billion in enterprise technology contracts. He founded ImpactSoul and created BrewSoul, a scored
           database of {BREWSOUL_COFFEES.length} specialty coffees and {CHAIN_RANKINGS.length}{" "}
-          coffee chains.
+          coffee chains. {IMPACTSOUL_POSITIONING}
         </p>
         <Link
           href="/ecosystem"
