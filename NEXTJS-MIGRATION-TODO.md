@@ -13,7 +13,12 @@
 - UI: Tailwind CSS v4 + shadcn/ui (Radix base) — same design-system convention the team already uses elsewhere. `next/image` for all images. No framer-motion — CSS transitions / `tailwindcss-animate` only.
 
 
-## Current status — 2026-12-02
+## Current status
+
+- Homepage audit in PR #82. Brand, contact, homepage copy, and outdated traffic claims were corrected in the review version. The homepage case-file promotion was removed pending counsel review. The Lilly consideration wording is staged in Sanity.
+- Pending: publication, mobile visual QA, editorial scheduling, and review of the existing Zuck article URL and duplicate imagery.
+
+## Earlier status — 2026-12-02
 
 **iPhone check + readable result charts (2026-12-02, branch `fix/find-your-me-chart-labels`, not merged):**
 iPhone 15 emulation with the Safari engine (WebKit) on live: home + menu, 3 essays + share, share images,
