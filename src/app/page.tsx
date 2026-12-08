@@ -18,7 +18,6 @@ import { HomeEntityStatement } from "@/components/marketing/home-entity-statemen
 import { NewsletterPopupLazy } from "@/components/marketing/newsletter-popup-lazy";
 import { ReturningVisitorHero } from "@/components/marketing/returning-visitor-hero";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 // Title and description: the owner's yes (2026-10-10) to the "SEO and UX
 // Implementation Pack" (2026-10-05) copy. The essay count is the real number
