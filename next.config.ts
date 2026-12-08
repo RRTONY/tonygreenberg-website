@@ -79,6 +79,15 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
+      // JetBlue article taken private (M9). Until the password-locked review page ships there is no
+      // page at this address: 404, never indexed or cached.
+      {
+        source: "/jetblue-velvet-rope",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?<host>.+)\\.netlify\\.app" }],
@@ -88,6 +97,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // JetBlue article taken private (M9): the static .html file is gone.
+      { source: "/jetblue-velvet-rope.html", destination: "/jetblue-velvet-rope", permanent: true },
       // Old WordPress-era post addresses → the post (see legacy-post-redirects.ts).
       ...LEGACY_POST_REDIRECTS.map(([source, slug]) => ({
         source,

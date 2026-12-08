@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { seoDescription, seoTitle } from "@/lib/seo-defaults";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { sanityFetch, client } from "@/lib/sanity/client";
 import {
   postBySlugQuery,
@@ -214,7 +214,8 @@ function readingMinutes(body: unknown): number {
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   if (slug === "jetblue-put-tuesday-behind-a-velvet-rope") {
-    permanentRedirect("/jetblue-velvet-rope.html");
+    // Taken private (M9): the static article was removed; never serve it.
+    notFound();
   }
   const post = await getPost(slug);
   if (!post) notFound();
