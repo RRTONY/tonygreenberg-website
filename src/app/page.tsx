@@ -112,21 +112,6 @@ export default async function Home() {
 
       <EditorPicksSection />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-14">
-        <Link
-          href="/protecting-your-business"
-          className="mb-6 inline-flex items-center gap-2 rounded-md border border-red-800/20 bg-red-800/5 px-3.5 py-2"
-        >
-          <span className="font-mono text-xs font-bold tracking-wide text-red-800 uppercase">
-            Case File
-          </span>
-          <span className="text-sm text-foreground/70">
-            She Had Two Theft Convictions. I Hired Her Anyway. She Stole $46,795. — Kristi
-            Klawiter, documented.
-          </span>
-          <ArrowRight aria-hidden="true" className="size-3.5 shrink-0 text-red-800" />
-        </Link>
-      </div>
 
       <GemSparkStrip />
 
