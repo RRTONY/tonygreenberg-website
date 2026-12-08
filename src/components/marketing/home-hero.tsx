@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// Preserve the full-width Sanity photo and the original homepage copy.
+// Preserve the full-width Sanity photo and Tony’s headline.
 // The scrim is directional so the text has contrast without dimming the bowl.
 const HERO_IMAGE =
   "https://cdn.sanity.io/images/a3q1cyqs/production/4b0c5b229fd4f51c9134a30943d369cadbceab70-1200x670.webp";
@@ -39,32 +39,26 @@ export function HomeHero({ essayCount }: { essayCount: number }) {
         </p>
 
         <p className="mb-5 max-w-140 text-[1.0625rem]/[1.6] text-white">
-          $10B+ in enterprise contracts priced, audited, and renegotiated
+          A system should give people more room to think, choose, and act. Too often, it does the opposite.
         </p>
 
         <Link
-          href="/find-my"
+          href="/living-declaration"
           className="mb-3 inline-flex min-h-11 items-center rounded-sm bg-[#e7cd8c] px-8 py-2 font-mono text-base font-bold tracking-wide text-[#21180f] uppercase hover:bg-[#ffe5aa] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          Explore Assessments
+          Read the Declaration
         </Link>
 
-        <div className="font-mono text-sm tracking-wide text-white">
-          {essayCount} ESSAYS ·{" "}
+        <div className="flex flex-wrap items-center gap-x-5 font-mono text-sm tracking-wide text-white">
+          <Link href="/humanos" className="inline-flex min-h-11 items-center text-[#ffe5aa] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Human OS 2.0
+          </Link>
           <a
             href="#essays-archive"
             className="inline-flex min-h-11 items-center text-[#ffe5aa] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            READ
+            Browse {essayCount} essays
           </a>
-          {" · "}
-          <Link href="/find-my" className="inline-flex min-h-11 items-center text-[#ffe5aa] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            DIAGNOSE
-          </Link>
-          {" · "}
-          <Link href="/engage" className="inline-flex min-h-11 items-center text-[#ffe5aa] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            Tell me what you’re building
-          </Link>
         </div>
       </div>
     </section>
