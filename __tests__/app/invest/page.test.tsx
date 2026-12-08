@@ -4,9 +4,8 @@ import InvestPage, { metadata } from "@/app/invest/page";
 
 describe("/invest", () => {
   it("has its own title, description and canonical", () => {
-    // Over 60 with " | Tony Greenberg", so seoTitle drops the ending (2026-11-14).
-    expect(metadata.title).toEqual({ absolute: "Invest in the Thesis — Portfolio & ABIT Waitlist" });
-    expect(metadata.description).toMatch(/ImpactSoul ABITs launch Q1 2027/);
+    expect(metadata.title).toBe("Investments and ImpactSoul");
+    expect(metadata.description).toMatch(/working toward tokenizing data centers and cultural assets/);
     expect(metadata.alternates?.canonical).toBe("/invest");
   });
 
@@ -36,7 +35,9 @@ describe("/invest", () => {
   it("links to the gate, the ABIT waitlist and Tony's email", () => {
     render(<InvestPage />);
     expect(screen.getByRole("link", { name: /Enter the Gate/ })).toHaveAttribute("href", "/engage");
-    expect(screen.getByRole("link", { name: /Join the Waitlist/ })).toHaveAttribute("href", "https://impactsoul.is");
-    expect(screen.getByRole("link", { name: "tony@impactsoul.is" })).toHaveAttribute("href", "mailto:tony@impactsoul.is");
+    expect(screen.getByRole("link", { name: /Explore ImpactSoul/ })).toHaveAttribute("href", "https://impactsoul.is");
+    expect(screen.getByRole("link", { name: "Request ABIT updates" })).toHaveAttribute("href", "mailto:tony@impactsoul.is?subject=ABIT%20waitlist");
+    expect(screen.getByText("The waitlist link opens an email. It is not an offer to invest.")).toBeVisible();
+    expect(screen.queryByText(/Launching Q1 2027/)).not.toBeInTheDocument();
   });
 });
