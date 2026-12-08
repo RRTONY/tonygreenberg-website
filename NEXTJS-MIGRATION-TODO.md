@@ -15,9 +15,13 @@
 
 ## Current status
 
-**Cinematic homepage correction candidate (2026-12-08):**
-- [x] Retained the full-width kintsugi hero, homepage structure and existing navigation; improved contrast and made ABIT secondary.
-- [ ] Publish only after the dedicated review and build checks pass. No other change is included.
+**Business inquiry entry point (2026-12-08, separate review):**
+- [x] Updated the small homepage link to describe the next step. The hero image, headline, layout and assessment button are unchanged.
+- [x] Added a short, prefilled email introduction at `/engage` using its existing inbox. The audit remains available with its original scoring and booking rules. The shortcut adds no data collection or account settings.
+- [ ] Verify the hosted preview on phone and desktop and obtain release approval before publishing.
+
+**Cinematic homepage corrections (2026-12-08, PR #86 live):**
+- [x] Retained the full-width kintsugi hero, homepage structure and existing navigation; improved contrast and made ABIT secondary. Verified the homepage and Investments after publication.
 
 - Homepage audit in PR #82. Brand, contact, homepage copy, and outdated traffic claims were corrected in the review version. The homepage case-file promotion was removed pending counsel review. The Lilly consideration wording is staged in Sanity.
 - Pending: publication, mobile visual QA, editorial scheduling, and review of the existing Zuck article URL and duplicate imagery.
