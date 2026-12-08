@@ -110,6 +110,32 @@ export function SoulsmokeHome() {
         </div>
       </section>
 
+      {/* A single gateway to the Venezuela cultural guide; the main experience remains mezcal. */}
+      <section className="bg-[#f6f1e7] px-5 py-8 text-[#302c25] sm:py-10">
+        <Link
+          href={ss("/venezuela")}
+          className="mx-auto flex min-h-12 max-w-5xl flex-col gap-3 rounded-lg border border-[#c9bda6] bg-white p-5 hover:border-[#515b38] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div>
+            <p className="mb-1 font-mono text-sm font-semibold tracking-wide text-[#515b38]">
+              {language === "es" ? "MÁS ALLÁ DE MÉXICO" : "BEYOND MEXICO"}
+            </p>
+            <h2 className="font-display text-2xl font-semibold">
+              {language === "es" ? "Venezuela: el alma del cocuy" : "Venezuela: the soul of cocuy"}
+            </h2>
+            <p className="mt-2 text-lg leading-relaxed">
+              {language === "es"
+                ? "Descubre su tradición ancestral de agave, sus comunidades y las posibilidades de colaboración."
+                : "Explore its ancestral agave tradition, communities and possibilities for collaboration."}
+            </p>
+          </div>
+          <span className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-[#515b38]">
+            {language === "es" ? "Explorar Venezuela" : "Explore Venezuela"}
+            <ArrowRight aria-hidden="true" className="size-5" />
+          </span>
+        </Link>
+      </section>
+
       {/* Manifesto Section with Image */}
       <section className="relative overflow-hidden bg-linear-to-b from-background to-card py-32">
         <div className="absolute inset-0 opacity-10">
