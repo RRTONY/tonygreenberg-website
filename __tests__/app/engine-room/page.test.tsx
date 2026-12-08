@@ -16,7 +16,7 @@ describe("/engine-room", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Active Ventures" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Active Engagements" })).toBeInTheDocument();
     expect(container).toHaveTextContent("$10B+ in enterprise contracts priced, audited, and renegotiated.");
-    expect(container).toHaveTextContent("Four live token ecosystems: BEYOND, REX, SPACE, BEING.");
+    expect(container).toHaveTextContent("ImpactSoul is working toward tokenizing data centers and cultural assets.");
   });
 
   it("links each venture to its own site", () => {
