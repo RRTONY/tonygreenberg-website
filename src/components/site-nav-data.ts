@@ -54,7 +54,7 @@ export const navCategories: { title: string; items: (NavLink & { foundation?: st
     items: [
       { href: "/amplifier", label: "The Amplifier" },
       { href: "/diamond-cut", label: "The Diamond Cut" },
-      { href: "/invest", label: "Invest (ABIT Waitlist)" },
+      { href: "/invest", label: "Investments" },
       { href: "/subscribe", label: "Subscribe" },
       { href: "/engage", label: "Enter The Gate" },
       { href: "/pick-up-the-phone", label: "Connect" },
