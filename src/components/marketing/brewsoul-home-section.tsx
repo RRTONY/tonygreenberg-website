@@ -66,12 +66,10 @@ export function BrewSoulHomeSection() {
         <p className="mb-8 font-mono text-[0.7rem] tracking-[0.3em] text-[#C4841D] uppercase">The Intelligence Engine</p>
         <h2 className="font-heading text-6xl leading-none text-[#F5EDE0]/95 sm:text-7xl">BrewSoul</h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-[1.75] text-[#F5EDE0]/55 sm:text-lg">
-          Coffee is the most consumed psychoactive substance on earth, yet most people have no idea what they&apos;re
-          actually drinking. BrewSoul is an intelligence engine that objectively scores every coffee and chain on value,
-          sourcing ethics, and experience — then matches you to your identity through what you drink.
+          Caffeine is the stimulant in coffee. BrewSoul reviews selected coffees and chains on value, sourcing, and the drinking experience.
         </p>
         <p className="mt-5 font-mono text-xs tracking-wide text-[#D4B96A]/80">
-          Take the quiz. Browse the scores. Find your soul.
+          Take the quiz or browse the coffee ratings.
         </p>
 
         <div className="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
