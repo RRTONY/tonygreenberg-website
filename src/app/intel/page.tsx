@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IntelPortfolio, type PortCo } from "@/components/marketing/intel-portfolio";
@@ -39,12 +40,12 @@ const PORTFOLIO: PortCo[] = [
   {
     name: "ImpactSoul",
     category: "Social Impact & Tokenization",
-    description: "ImpactSoul is a RampRate company tokenizing high-value cultural and real estate assets to fund regenerative impact. Four live token ecosystems: BEYOND, REX, SPACE, BEING.",
-    investmentThesis: "Philanthropy is broken because it separates giving from owning. Asset-backed impact tokens let communities own a piece of the mission — a dinosaur skeleton, ocean cleanup infrastructure, digital access points. When you tokenize meaning, you create markets for things that matter.",
+    description: IMPACTSOUL_POSITIONING,
+    investmentThesis: "Can tokenization help fund projects while keeping ownership and public benefit clear? ImpactSoul is exploring that question.",
     hawkinsScore: 540,
     compassScores: [8, 9, 10, 9, 10, 10, 8],
     compositeScore: 9.1,
-    irr: { keyImpactIndicator: "Token holders actively funding regenerative projects", futureImpact: "40% of goal (10,000 active token holders)", impactMultiplier: 9.0, impactEfficiency: "$1 invested → $3.20 regenerative impact deployed", timeHorizon: "10 years", estimatedIRR: "8.7x (Estimated)" },
+    irr: null,
     gates: [true, true, true],
     competitors: [
       { name: "Republic", description: "Crowdfunding platform — broader but less impact-focused", type: "competitor" },
