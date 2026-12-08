@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const CONTACT_EMAIL = "t@ramprate.com";
+const CONTACT_EMAIL = "tony@tonygreenberg.com";
 
 const cardClass =
   "group flex gap-4 rounded-md border border-border bg-card p-5 transition-colors hover:border-brand-gold/50";

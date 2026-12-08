@@ -29,7 +29,7 @@ export const HOME_DOORS: HomeDoor[] = [
     imgWidth: 1200,
     imgHeight: 1607,
     headline: "Twenty-five years of thinking, unfiltered",
-    body: "Essays that challenge extractive systems and explore what comes next. Culture, capital, consciousness — written for people who are tired of being managed and ready to think for themselves.",
+    body: "Essays that challenge extractive systems and explore what comes next. Culture, capital, and consciousness, written for people who are tired of being managed and ready to think for themselves.",
     bullets: [
       "{count} essays spanning enterprise technology, psychedelic medicine, and social impact",
       "Featured in Harvard H+, Davos 2022, and independent media",
@@ -47,13 +47,13 @@ export const HOME_DOORS: HomeDoor[] = [
     imgWidth: 1200,
     imgHeight: 1607,
     headline: "Clarity is a competitive advantage",
-    body: "Short assessments — five to ten minutes — that surface decisions you've been avoiding. Who you are, what you want, and what's getting in the way. Immediate insight, no consultant required.",
+    body: "Short assessments that surface decisions you've been avoiding. Who you are, what you want, and what's getting in the way. Immediate insight, no consultant required.",
     bullets: [
       "Psychographic profiling across leadership, risk, and values",
       "Calibrated against 25 years of pattern recognition",
       "Results you can actually act on",
     ],
-    cta: "Find Your Fit",
+    cta: "Explore Assessments",
   },
   {
     num: "03",
@@ -65,10 +65,10 @@ export const HOME_DOORS: HomeDoor[] = [
     imgWidth: 1200,
     imgHeight: 1607,
     headline: "The people building what comes after extraction",
-    body: "A curated network of builders, investors, and operators who are done with the old playbook. Real capital. Real projects. No pitch decks required — just alignment on what matters.",
+    body: "A curated network of builders, investors, and operators who are done with the old playbook. Real capital. Real projects. The network connects partners around specific projects.",
     bullets: [
       "Active investments across psychedelic medicine, impact tokens, and payments infrastructure",
-      "ImpactSoul — a Certified B Corp tokenizing cultural and real estate assets",
+      "ImpactSoul tokenizes cultural assets and data centers",
       "Introductions by merit, not by LinkedIn connection count",
     ],
     cta: "Explore the Ecosystem",
@@ -83,7 +83,7 @@ export const HOME_DOORS: HomeDoor[] = [
     imgWidth: 1200,
     imgHeight: 1607,
     headline: "Trust, but verify. Actually, just verify.",
-    body: "Before you order anything from anyone — peptides, supplements, compounds — here's how to actually confirm what you're getting. COA interpretation, independent testing labs, and vendor scoring built from real sourcing experience.",
+    body: "Check what you are buying before you order peptides, supplements, or other compounds. COA interpretation, independent testing labs, and vendor scoring built from real sourcing experience.",
     bullets: [
       "Certificate of Analysis (COA) reading guide",
       "Independent third-party lab recommendations",

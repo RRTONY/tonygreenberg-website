@@ -18,7 +18,6 @@ import { HomeEntityStatement } from "@/components/marketing/home-entity-statemen
 import { NewsletterPopupLazy } from "@/components/marketing/newsletter-popup-lazy";
 import { ReturningVisitorHero } from "@/components/marketing/returning-visitor-hero";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 // Title and description: the owner's yes (2026-10-10) to the "SEO and UX
 // Implementation Pack" (2026-10-05) copy. The essay count is the real number
@@ -72,14 +71,14 @@ export default async function Home() {
       <HomeHero essayCount={posts.length} />
       <HomeEntityStatement />
 
-      <section className="bg-[#0E0C09] px-4 py-10 sm:px-6 sm:py-12">
+      <section className="bg-[#f5f3ee] px-4 py-10 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-250">
           <div className="mb-6 text-center">
-            <div className="mb-2 font-mono text-xs tracking-[0.2em] text-brand-gold-light/70 uppercase">
+            <div className="mb-2 font-mono text-xs tracking-[0.2em] text-[#594624] uppercase">
               Four Doors
             </div>
-            <h2 className="font-heading text-[1.6rem] font-normal text-white sm:text-[2.2rem]">
-              Choose how you want to <em className="text-brand-gold-light not-italic">begin</em>
+            <h2 className="font-heading text-[1.6rem] font-normal text-[#18243a] sm:text-[2.2rem]">
+              Choose how you want to <em className="text-[#594624] not-italic">begin</em>
             </h2>
           </div>
           <FourDoors
@@ -112,32 +111,9 @@ export default async function Home() {
 
       <EditorPicksSection />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-14">
-        <Link
-          href="/protecting-your-business"
-          className="mb-6 inline-flex items-center gap-2 rounded-md border border-red-800/20 bg-red-800/5 px-3.5 py-2"
-        >
-          <span className="font-mono text-xs font-bold tracking-wide text-red-800 uppercase">
-            Case File
-          </span>
-          <span className="text-sm text-foreground/70">
-            She Had Two Theft Convictions. I Hired Her Anyway. She Stole $46,795. — Kristi
-            Klawiter, documented.
-          </span>
-          <ArrowRight aria-hidden="true" className="size-3.5 shrink-0 text-red-800" />
-        </Link>
-      </div>
-
       <GemSparkStrip />
 
       <RecentUpdates posts={pickRecentUpdatePosts(posts)} />
-
-      <div className="border-y border-brand-gold/10 px-4 py-6 text-center sm:px-6">
-        <p className="mx-auto max-w-lg text-sm text-muted-foreground italic">
-          A platform for ideas and tools that help people make better decisions about identity,
-          relationships, and assets.
-        </p>
-      </div>
 
       <CoreThemes categoryCounts={categoryCounts} />
 

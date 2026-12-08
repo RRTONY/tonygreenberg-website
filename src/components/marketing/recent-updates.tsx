@@ -15,7 +15,6 @@ import {
 // so this was matched against the live page's rendered markup and styles
 // on 2026-09-29). Newest three essays, filterable by the same five topic
 // pills live shows, next to a dark "24 hour traffic snapshot" panel whose
-// numbers are hardcoded on live too (a dated observation, not a counter).
 // Replaces the older "Latest Thinking" pair, which live no longer shows.
 // The first render (All Categories) is in the server HTML; the filter is
 // the only reason this is a Client Component. The page passes only the posts
@@ -62,20 +61,7 @@ export function RecentUpdates({ posts }: { posts: RecentUpdatePost[] }) {
           })}
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(240px,0.72fr)_minmax(0,1.8fr)]">
-          <aside className="flex flex-col justify-between border-t-4 border-[#B7352C] bg-[#33243F] p-[clamp(1.5rem,3vw,2rem)] text-[#F1EBDD]">
-            <div>
-              <p className="mb-5 font-mono text-[0.68rem] tracking-[0.16em] uppercase opacity-84">
-                24 hour traffic snapshot
-              </p>
-              <p className="font-heading text-[clamp(3.2rem,6vw,4.5rem)] leading-[0.9] font-bold tracking-[-0.04em]">117</p>
-              <p className="mt-2 text-lg leading-[1.45]">human pageviews found their way here.</p>
-            </div>
-            <p className="mt-8 font-mono text-[0.72rem] leading-[1.65] text-[#F1EBDD]/84">
-              117 sessions. 5 identified search engine crawls. Observed September 16, 2026.
-            </p>
-          </aside>
-
+        <div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-px border border-[#343434]/18 bg-[#343434]/18">
             {shown.length === 0 ? (
               <p className="bg-[#F8F5EE] p-6 text-[#343434]">No essays in this topic yet.</p>

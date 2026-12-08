@@ -38,7 +38,7 @@ export const WHERE_NEXT: Record<string, WhereNextSuggestion[]> = {
   "/the-body": [
     { href: "/the-nightstand", label: "The Nightstand", teaser: "What I'm reading" },
     { href: "/the-web", label: "The Web", teaser: "Digital presence" },
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
   ],
   "/the-nightstand": [
     { href: "/the-web", label: "The Web", teaser: "Digital presence" },
@@ -57,7 +57,7 @@ export const WHERE_NEXT: Record<string, WhereNextSuggestion[]> = {
   ],
   "/": [
     { href: "/the-letter", label: "The Letter", teaser: "Start here" },
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
     { href: "/the-index", label: "The Index", teaser: "Search everything" },
   ],
   "/blog": [
@@ -91,14 +91,14 @@ export const WHERE_NEXT: Record<string, WhereNextSuggestion[]> = {
     { href: "/community", label: "Community", teaser: "Join the conversation" },
   ],
   "/ecosystem": [
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
     { href: "/community", label: "Community", teaser: "Join the conversation" },
     { href: "/invest", label: "Invest", teaser: "Impact investing" },
   ],
   "/start-here": [
     { href: "/walk-through", label: "The Walk-Through", teaser: "90-second orientation" },
     { href: "/", label: "The Essays", teaser: "Read the blog" },
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
   ],
   "/published": [
     { href: "/about", label: "About", teaser: "The full story" },
@@ -153,7 +153,7 @@ export const WHERE_NEXT: Record<string, WhereNextSuggestion[]> = {
   "/diamond-cut": [
     { href: "/", label: "The Essays", teaser: "Read the blog" },
     { href: "/engage", label: "Engage", teaser: "Work together" },
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
   ],
   "/amplifier": [
     { href: "/", label: "The Essays", teaser: "Read the blog" },
@@ -166,13 +166,13 @@ export const WHERE_NEXT: Record<string, WhereNextSuggestion[]> = {
     { href: "/series", label: "Series", teaser: "Themed collections" },
   ],
   "/journeys": [
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
     { href: "/find-your-journey", label: "Journey Finder", teaser: "Find your path" },
     { href: "/", label: "The Essays", teaser: "Read the blog" },
   ],
   "/subscribe": [
     { href: "/", label: "The Essays", teaser: "Read the blog" },
-    { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+    { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
     { href: "/the-letter", label: "The Letter", teaser: "Start here" },
   ],
   "/peptide-watch": [
@@ -305,7 +305,7 @@ export const WHERE_NEXT: Record<string, WhereNextSuggestion[]> = {
 // Any page not in the map (blog posts included), same as legacy.
 export const WHERE_NEXT_DEFAULT: WhereNextSuggestion[] = [
   { href: "/", label: "The Essays", teaser: "Read the blog" },
-  { href: "/find-my", label: "Find Your...", teaser: "Assessments hub" },
+  { href: "/find-my", label: "Explore Assessments", teaser: "Browse the assessment library" },
   { href: "/the-letter", label: "The Letter", teaser: "Start here" },
 ];
 

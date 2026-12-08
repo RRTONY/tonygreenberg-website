@@ -9,5 +9,5 @@
 // in legacy either.
 export const GEM_SPARK_SUBTITLES: Record<string, string> = {
   "five-cups": "BrewSoul Edition",
-  "you-are-the-moat": "One city at a time, starting June",
+  "you-are-the-moat": "One city at a time",
 };
