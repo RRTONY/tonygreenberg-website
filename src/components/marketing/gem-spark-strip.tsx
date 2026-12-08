@@ -25,9 +25,7 @@ export async function GemSparkStrip() {
             </span>
           </div>
           <p className="max-w-[340px] text-sm text-[#5C3A1E] dark:text-[#D9C79E]">
-            A GemSpark is a real moment — a conversation, an encounter, a collision of people and
-            ideas — that illuminates something larger. Not a theory. Not a framework. A spark.
-            Every essay Tony publishes includes one.
+            A GemSpark is a moment when an encounter or idea changes what you see. GemSpark OS is the framework for capturing those moments and putting them to work.
           </p>
         </div>
         <div className="flex w-full min-w-0 flex-2 flex-col gap-3 sm:basis-100">
