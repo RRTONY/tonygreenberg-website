@@ -285,11 +285,6 @@ export const RELATED_PAGES: Record<string, [RelatedPage, RelatedPage, RelatedPag
   ],
   "/alex-azzi": [
     {
-      href: "/protecting-your-business",
-      title: "She Had Two Theft Convictions. I Hired Her Anyway.",
-      blurb: "A documented case file: $46,795 stolen through 11 unauthorized invoices.",
-    },
-    {
       href: "/attention-theft",
       title: "Attention Theft: The Manifesto",
       blurb: "Why your inbox is a crime scene and what to do about it.",
