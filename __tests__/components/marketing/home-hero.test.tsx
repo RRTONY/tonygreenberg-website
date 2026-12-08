@@ -17,7 +17,7 @@ describe("HomeHero", () => {
     expect(screen.getByRole("link", { name: "Explore Assessments" })).toHaveAttribute("href", "/find-my");
     expect(screen.getByRole("link", { name: "READ" })).toHaveAttribute("href", "#essays-archive");
     expect(screen.getByRole("link", { name: "DIAGNOSE" })).toHaveAttribute("href", "/find-my");
-    expect(screen.getByRole("link", { name: "ENGAGE" })).toHaveAttribute("href", "/engage");
+    expect(screen.getByRole("link", { name: "Tell me what you’re building" })).toHaveAttribute("href", "/engage");
   });
 
   it("keeps the original Sanity hero image and removes the waitlist from the hero", () => {
