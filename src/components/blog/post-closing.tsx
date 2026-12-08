@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Mail, Phone } from "lucide-react";
@@ -37,8 +38,7 @@ export function PostCtas() {
             Consciousness-Aligned Capital
           </p>
           <p className="text-[0.95rem] leading-normal text-foreground/80">
-            ImpactSoul tokenizes high-value assets to fund regenerative impact. Art, culture, and consciousness — backed by real
-            value.
+            {IMPACTSOUL_POSITIONING}
           </p>
         </div>
         <a
@@ -189,9 +189,9 @@ export function PostClosing({ originalUrl, prev, next }: { originalUrl?: string;
         </Link>
         <Link
           href="/invest"
-          className="inline-flex min-h-11 items-center rounded-xs border border-brand-gold/30 px-7 font-mono text-xs tracking-widest text-brand-gold uppercase no-underline hover:bg-brand-gold/6"
+          className="inline-flex min-h-11 items-center px-2 text-base text-foreground underline underline-offset-4"
         >
-          ABIT waitlist
+          Investment portfolio
         </Link>
       </div>
 
