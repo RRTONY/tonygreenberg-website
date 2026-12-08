@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import { Brain, Flame, Orbit, Settings, Sparkles, Sprout, Zap } from "lucide-react";
 import { JourneysAccordion, type Journey } from "@/components/marketing/journeys-accordion";
@@ -60,14 +61,14 @@ const JOURNEYS: Journey[] = [
     title: "The Impact Trail",
     subtitle: "For regenerative capitalists and reluctant optimists",
     description:
-      "You believe profit and purpose shouldn't be different departments. You've heard about tokenization but you're not sure if it's real or just crypto bros in Patagonia vests. This path walks you through ImpactSoul's ABIT model, the live token ecosystems, the grants engine, and why a dinosaur skeleton might fund a school in rural India.",
+      IMPACTSOUL_POSITIONING,
     duration: "~18 min read",
     mood: "Hopeful. Structurally rigorous. Weird in the best way.",
     stops: [
-      { page: "Walk Through", href: "/walk-through", section: "Door 02: Social Impact & Tokenization", teaser: "ImpactSoul — Certified B Corp. Four live ecosystems." },
+      { page: "Walk Through", href: "/walk-through", section: "Door 02: Social Impact & Tokenization", teaser: IMPACTSOUL_POSITIONING },
       { page: "Engine Room", href: "/engine-room", section: "What ImpactSoul Is Actually Building", teaser: "Join a community. Drive impact. See & be seen." },
       { page: "Engine Room", href: "/engine-room", section: "The Grants & Capital Deployment Engine", teaser: "Not grant brokers — deployment partners." },
-      { page: "Engine Room", href: "/engine-room", section: "Live Token Ecosystems", teaser: "BEYOND, REX, SPACE, BEING — each with a partner NGO" },
+      { page: "Engine Room", href: "/engine-room", section: "Exploring tokenization", teaser: "Questions about ownership and measuring benefits." },
       { page: "Under NDA", href: "/under-nda", section: "Plot Twist: I'm Raising Money Now", teaser: "The weird stuff: dinosaurs, satellites, ocean cleanup, sacred springs" },
       { page: "The Web", href: "/the-web", section: "The Full Ecosystem", teaser: "Every site, every project, all linked" },
     ],
