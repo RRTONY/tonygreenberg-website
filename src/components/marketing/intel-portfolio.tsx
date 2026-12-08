@@ -27,7 +27,7 @@ export type PortCo = {
   hawkinsScore: number;
   compassScores: number[];
   compositeScore: number;
-  irr: IRRData;
+  irr: IRRData | null;
   gates: [boolean, boolean, boolean];
   competitors: Competitor[];
   status: "Active" | "Stealth" | "Exited";
@@ -191,47 +191,51 @@ export function IntelPortfolio({ portfolio }: { portfolio: PortCo[] }) {
               <CompassRadar scores={co.compassScores} />
             </div>
 
-            <div className="mb-5">
-              <p className="mb-2 font-mono text-xs tracking-wide text-[#3C6F9A] uppercase">
-                Impact Rate of Return (iRR) — Howard W. Buffett Framework
-              </p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    Key Impact Indicator:
-                  </span>
-                  <div className="text-foreground">{co.irr.keyImpactIndicator}</div>
+            {co.irr ? (
+              <div className="mb-5">
+                <p className="mb-2 font-mono text-xs tracking-wide text-[#3C6F9A] uppercase">
+                  Impact Rate of Return (iRR) — Howard W. Buffett Framework
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      Key Impact Indicator:
+                    </span>
+                    <div className="text-foreground">{co.irr.keyImpactIndicator}</div>
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs text-muted-foreground">Future Impact:</span>
+                    <div className="text-foreground">{co.irr.futureImpact}</div>
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      Impact Multiplier:
+                    </span>
+                    <div className="text-foreground">{co.irr.impactMultiplier}x</div>
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      Impact Efficiency:
+                    </span>
+                    <div className="text-foreground">{co.irr.impactEfficiency}</div>
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs text-muted-foreground">Time Horizon:</span>
+                    <div className="text-foreground">{co.irr.timeHorizon}</div>
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs text-muted-foreground">Estimated iRR:</span>
+                    <div className="font-bold text-brand-gold">{co.irr.estimatedIRR}</div>
+                  </div>
                 </div>
-                <div>
-                  <span className="font-mono text-xs text-muted-foreground">Future Impact:</span>
-                  <div className="text-foreground">{co.irr.futureImpact}</div>
-                </div>
-                <div>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    Impact Multiplier:
-                  </span>
-                  <div className="text-foreground">{co.irr.impactMultiplier}x</div>
-                </div>
-                <div>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    Impact Efficiency:
-                  </span>
-                  <div className="text-foreground">{co.irr.impactEfficiency}</div>
-                </div>
-                <div>
-                  <span className="font-mono text-xs text-muted-foreground">Time Horizon:</span>
-                  <div className="text-foreground">{co.irr.timeHorizon}</div>
-                </div>
-                <div>
-                  <span className="font-mono text-xs text-muted-foreground">Estimated iRR:</span>
-                  <div className="font-bold text-brand-gold">{co.irr.estimatedIRR}</div>
-                </div>
+                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                  * All iRR figures are estimated based on available data. Companies are invited to
+                  submit verified metrics.
+                </p>
               </div>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">
-                * All iRR figures are estimated based on available data. Companies are invited to
-                submit verified metrics.
-              </p>
-            </div>
+            ) : (
+              <p className="mb-5 text-foreground">No verified token performance or return figures are available.</p>
+            )}
 
             <div>
               <p className="mb-1 font-mono text-xs tracking-wide text-brand-gold uppercase">
