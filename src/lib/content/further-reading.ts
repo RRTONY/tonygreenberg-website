@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 // Ported unchanged from legacy client/src/data/furtherReading.ts: the
 // "Further Reading" list legacy BlogPost.tsx (and live) shows after every
 // essay, picked by the post's category and format tag (the Sanity post's `formatTag`).
@@ -45,7 +46,7 @@ const categoryReading: Record<string, ReadingLink[]> = {
     { title: "Punch", url: "https://punchdrink.com", source: "Punch", why: "The best writing about drinks on the internet" },
   ],
   "Impact & Purpose": [
-    { title: "ImpactSoul", url: "https://impactsoul.is", source: "Tony Greenberg", why: "Tokenizing high-value assets to fund regenerative impact" },
+    { title: "ImpactSoul", url: "https://impactsoul.is", source: "Tony Greenberg", why: IMPACTSOUL_POSITIONING },
     { title: "RampRate SPY Index", url: "https://ramprate.com", source: "RampRate", why: "1M+ data points benchmarking enterprise technology" },
     { title: "Operating Manual for Spaceship Earth", url: "https://www.amazon.com/Operating-Manual-Spaceship-Buckminster-Fuller/dp/3037781262", source: "Buckminster Fuller", why: "Build a new model that makes the existing model obsolete" },
     { title: "The Web of Life", url: "https://www.amazon.com/Web-Life-Scientific-Understanding-Systems/dp/0385476760", source: "Fritjof Capra", why: "Patterns cannot be weighed or measured. Patterns must be mapped." },
