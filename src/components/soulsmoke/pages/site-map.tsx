@@ -81,6 +81,13 @@ export const siteMapPages: PageInfo[] = [
     category: "explore",
   },
   {
+    path: "/venezuela",
+    title: "Venezuela · Cocuy",
+    description: "Explore the ancestral agave culture of Lara and Falcón.",
+    icon: Globe,
+    category: "explore",
+  },
+  {
     path: "/fane-kantsini",
     title: "Fane Kantsini",
     description: "The matriarchs of mezcal. Sósima Olivera's story and the ancestral traditions of Santa María Ixcatlán.",
@@ -124,7 +131,7 @@ export function SoulsmokeSiteMap() {
           <div className="mx-auto max-w-4xl text-center">
             <Map aria-hidden="true" className="mx-auto mb-6 size-12 text-terracotta" />
             <h1 className="mb-4 font-display text-4xl md:text-6xl">Site Map</h1>
-            <p className="font-body text-xl text-white/70">Your guide to everything within. 11 pages, one journey.</p>
+            <p className="font-body text-xl text-white/70">Your guide to everything within. 12 featured pages, one journey.</p>
           </div>
         </div>
       </section>
@@ -229,7 +236,7 @@ export function SoulsmokeSiteMap() {
             <h2 className="mb-8 text-center font-display text-2xl">By the Numbers</h2>
             <div className="grid grid-cols-2 gap-6 text-center md:grid-cols-4">
               <div>
-                <div className="font-display text-4xl text-terracotta">11</div>
+                <div className="font-display text-4xl text-terracotta">12</div>
                 <div className="font-body text-sm text-white/80">Pages</div>
               </div>
               <div>
