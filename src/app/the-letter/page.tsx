@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -127,7 +128,7 @@ const FOUR_DOORS: Door[] = [
     body: "A curated network of builders, investors, and operators who are done with the old playbook. Real capital. Real projects. No pitch decks required — just alignment on what matters.",
     bullets: [
       "Active investments across impact tokens, consciousness research, and payments infrastructure",
-      "ImpactSoul — a Certified B Corp tokenizing cultural and real estate assets",
+      IMPACTSOUL_POSITIONING,
       "Introductions by merit, not by LinkedIn connection count",
     ],
     cta: "Explore the Ecosystem",
@@ -170,7 +171,7 @@ const WHAT_I_BUILD = [
   {
     tag: "Impact Capital",
     title: "ImpactSoul",
-    body: "ImpactSoul is a RampRate company tokenizing cultural, regenerative, and natural assets. ABITs: the financial instrument that prices what markets cannot see yet.",
+    body: IMPACTSOUL_POSITIONING,
     href: "https://impactsoul.is",
     external: true,
     linkLabel: "impactsoul.is",
@@ -507,18 +508,10 @@ export default async function TheLetterPage() {
         <h2 className={EDITORIAL_EYEBROW}>The Investment Thesis</h2>
         <div className="rounded-xl border border-brand-gold-light/10 bg-muted/40 p-8">
           <p className="mb-4 text-[1.05rem]/[1.75] text-foreground/85">
-            ImpactSoul Asset-Backed Impact Tokens (ABITs) launch Q1 2027. Tokenizing cultural,
-            regenerative, and natural assets that traditional capital markets cannot price.
+            {IMPACTSOUL_POSITIONING}
           </p>
-          <a
-            href="https://impactsoul.is"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-brand-gold/30 px-5 py-2.5 font-mono text-[0.78rem] tracking-[0.12em] text-brand-gold uppercase"
-          >
-            Join the waitlist
-            <ArrowRight aria-hidden="true" className="size-3.5" />
-            impactsoul.is
+          <a href="https://impactsoul.is" className="inline-flex min-h-11 items-center gap-2 text-[1.0625rem] font-semibold text-foreground underline underline-offset-4">
+            Explore ImpactSoul <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>
       </section>
