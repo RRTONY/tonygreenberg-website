@@ -123,8 +123,7 @@ export function ArticleFooter({ data }: { data: ArticleFooterData }) {
         <div className="mb-2 font-mono text-xs tracking-widest text-brand-gold uppercase">Discover Your Pattern</div>
         <h3 className="mb-2 font-heading text-xl text-foreground">Take the TrueSelf Soul Print Assessment</h3>
         <p className="mx-auto mb-4 max-w-md text-sm text-muted-foreground">
-          A personalized map of your consciousness, values, and growth edges — built from the same frameworks that
-          inform these essays.
+          A personal map of your values and growth edges, built from the same frameworks behind these essays.
         </p>
         <Link
           href="/find-my"
