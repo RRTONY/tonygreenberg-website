@@ -1,3 +1,4 @@
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-defaults";
 import Image from "next/image";
@@ -45,7 +46,7 @@ const DOORS: Door[] = [
   {
     num: "02",
     title: "Social Impact & Tokenization",
-    content: `ImpactSoul is a Certified B Corp tokenizing high-value cultural and real estate assets to fund regenerative impact. Four live token ecosystems: BEYOND (ocean & waterway cleanup), REX (paleontology research & conservation), SPACE (digital access for remote communities), and BEING (mental health treatment for underserved). Each community has a partner NGO and a pledged iconic asset. Create impact directly, or grow the asset to unlock the next donation.`,
+    content: IMPACTSOUL_POSITIONING,
     entities: [
       { name: "ImpactSoul", role: "Founder & CEO", url: "https://impactsoul.is" },
       { name: "Capria.VC", role: "LP", note: "India's top social impact fund — 1.2M people impacted" },
@@ -56,7 +57,7 @@ const DOORS: Door[] = [
       { name: "Tacit Capital LLC", role: "Investor", note: "PE firm — post-disruption rebuilding" },
       { name: "Akerna", role: "Advisor/Shareholder", note: "Exited" },
     ],
-    ask: "Asset-backed impact tokens, community-driven philanthropy, B Corp certification, impact venture",
+    ask: "Data centers, cultural assets, and prospective tokenization partnerships",
     deeperLink: "/invest",
     deeperLabel: "See the full portfolio",
   },
