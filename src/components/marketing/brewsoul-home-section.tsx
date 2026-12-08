@@ -114,10 +114,6 @@ export function BrewSoulHomeSection() {
             </span>
           </Link>
         </div>
-
-        <p className="mt-14 text-sm text-[#F5EDE0]/60 italic">
-          &ldquo;The cup doesn&apos;t lie. It just waits for you to listen.&rdquo;
-        </p>
       </div>
 
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-28 bg-linear-to-b from-transparent to-background" />
