@@ -79,8 +79,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
-      // JetBlue article taken private (M9). Until the password-locked review page ships there is no
-      // page at this address: 404, never indexed or cached.
+      // JetBlue review page (M9): password-locked, never indexed or cached.
       {
         source: "/jetblue-velvet-rope",
         headers: [

@@ -155,4 +155,10 @@ describe("sitemap.xml", () => {
     expect(urls).not.toContain(`${SITE}/liquid-sun/premium/success`);
     expect(urls).not.toContain(`${SITE}/liquid-sun/speakeasy`);
   });
+
+  it("never lists the private JetBlue review page, under any spelling", async () => {
+    withData();
+    const urls = (await sitemap()).map((e) => e.url.toLowerCase());
+    expect(urls.some((u) => u.includes("jetblue") || u.includes("velvet-rope"))).toBe(false);
+  });
 });
