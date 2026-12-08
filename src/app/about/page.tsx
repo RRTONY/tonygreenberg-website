@@ -14,7 +14,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "The Story",
   description:
-    "Systems thinker. Impact builder. Corporate accountability crusader. This is the story of why — and what happens next.",
+    "Tony Greenberg founded RampRate in 2000. His work spans technology sourcing, capital, and the distribution of value.",
   alternates: { canonical: "/about" },
 };
 
@@ -25,12 +25,13 @@ const HERO_IMAGE =
 
 const RECEIPTS = [
   { label: "Enterprise contracts priced, audited, and renegotiated", value: "$10B+" },
-  { label: "SPY Index data points", value: "1,000,000+" },
-  { label: "Fortune 500 clients served", value: "Hundreds" },
   { label: "Years of unsolicited opinions", value: "25+" },
 ];
 
-const FEATURED_IN = ["Forbes", "Wired", "Business Week", "Huffington Post", "Ars Technica", "All Things D", "Computer World", "Psychedelic Times"];
+const FEATURED_IN = [
+  { name: "HuffPost", href: "https://www.huffpost.com/author/tony-greenberg" },
+  { name: "Business Insider", href: "https://www.businessinsider.com/author/tony-greenberg" },
+];
 
 export default function AboutPage() {
   return (
@@ -53,13 +54,10 @@ export default function AboutPage() {
             <h1 className="mb-5 font-heading text-[clamp(2rem,4.5vw,3.2rem)]/[1.15] font-normal text-white">
               The broken things
               <br />
-              <em className="text-brand-gold-light not-italic">taught me everything.</em>
+              <span className="text-brand-gold-light">taught me everything.</span>
             </h1>
             <p className="max-w-120 text-[1.15rem]/[1.8] text-white/75">
-              Wrong about the timing. Right about everything else. For 25 years. First URL on live
-              TV. First webcast. First digital record label. Cloud before AWS was trusted.
-              Blockchain before the lawyers showed up. Psychedelic medicine before it was
-              respectable.
+              I founded RampRate in 2000 after working in the early internet industry. These days I spend my time on technology infrastructure, ownership, capital and the people affected by those decisions. I still have more questions than answers.
             </p>
           </div>
         </div>
@@ -75,15 +73,12 @@ export default function AboutPage() {
         <p className="mb-6 text-foreground/80">
           It started with retail. Boutique shops, direct-response marketing, the unglamorous work
           of selling things to people who didn&apos;t know they needed them. The 1990s were a
-          masterclass in hustle — launching businesses, selling businesses, learning that the
+          masterclass in hustle: launching businesses, selling businesses, learning that the
           distance between a good idea and a dead company is about six months of cash flow and one
           honest conversation nobody wants to have.
         </p>
         <p className="mb-6 text-foreground/80">
-          Then came Exodus Communications. A $37 billion IPO. Raindance Communications — running
-          sales and marketing for a company that was scaling faster than anyone could steer. The
-          lesson wasn&apos;t about scale. It was about what happens when growth outpaces wisdom.
-          The answer: spectacular, instructive wreckage.
+          I joined Exodus Communications in 1997, worked in marketing and sales, and was there for its 1998 IPO. Then came VStream, later renamed Raindance Communications, where I ran sales and marketing. Exodus taught me what happens when a company grows faster than its judgment.
         </p>
         <blockquote className="my-8 border-l-2 border-brand-gold-light pl-6 font-heading text-xl text-foreground/70">
           &ldquo;The infrastructure that actually matters? Meaning itself.&rdquo;
@@ -98,15 +93,11 @@ export default function AboutPage() {
           $10 billion in truth-telling.
         </h2>
         <p className="mb-6 text-foreground/80">
-          RampRate was born from a simple observation: enterprise technology vendors lie about
-          what things cost, and their customers don&apos;t know enough to call them on it. So we
-          put $10B+ in tech spend under a microscope. The SPY Index shows what infrastructure
-          actually costs versus what vendors claim. Microsoft, Disney, Goldman Sachs, Nike.
-          Hundreds of Fortune 500s.
+          I started RampRate because technology buyers often had less pricing information than the companies selling to them. We built the SPY Index to compare infrastructure prices and help buyers negotiate. Our work has included Microsoft, Disney, Goldman Sachs and Nike. See our <Link href="/clients" className="underline">named client list</Link>.
         </p>
         <p className="mb-6 text-foreground/80">
           Eighteen years of saving companies hundreds of millions of dollars. And then the
-          question that changed everything: <em>what is all this money for?</em> Saving a
+          question that changed everything: what is all this money for? Saving a
           corporation $40 million on cloud infrastructure is satisfying. But if that $40 million
           goes into stock buybacks while the planet burns, the victory is hollow. The work needed
           to point somewhere.
@@ -131,28 +122,16 @@ export default function AboutPage() {
           Chapter Three
         </p>
         <h2 className="mb-6 font-heading text-2xl font-normal text-foreground">
-          Consciousness expansion isn&apos;t optional anymore.
+          Where the work went next.
         </h2>
         <p className="mb-6 text-foreground/80">
-          ImpactSoul is a RampRate company and venture foundry that tokenizes high-value cultural
-          and real estate assets to fund regenerative impact. Four live token ecosystems: BEYOND
-          (ocean cleanup), REX (paleontology), SPACE (digital access), and BEING (mental health),
-          putting everyday people into investments previously reserved for the 0.1%. Facilitated a
-          multi-million-dollar grant for XPRIZE Foundation. Advised Bhutan&apos;s Gross National
-          Happiness Centre. Championed tribal rights from Latin America to Africa under the Nagoya
-          Protocol.
+          ImpactSoul explores how cultural assets and new forms of ownership can support communities and public benefit. In January 2023, <a href="https://www.globenewswire.com/news-release/2023/01/19/2591648/0/en/A-New-Collaboration-in-Advanced-Communities.html" className="underline">DEVxDAO and XPRIZE announced a grant exceeding €3 million</a>. RampRate helped coordinate the collaboration.
         </p>
         <p className="mb-6 text-foreground/80">
-          Investor in MycoMedica Life Sciences and five other psychedelic medicine ventures — from
-          FDA Breakthrough Therapy designations to consciousness research platforms. Because the
-          next infrastructure revolution isn&apos;t servers and switches. It&apos;s the operating
-          system between our ears.
+          I have invested in psychedelic medicine ventures, including MycoMedica Life Sciences. I am interested in what researchers can establish about these treatments, who can access them and how the risks are managed.
         </p>
         <p className="mb-6 text-foreground/80">
-          Spoke at Harvard&apos;s H+ Summit alongside Ray Kurzweil in 2010 on the convergence of
-          humanity and technology. Keynoted at Davos, Paris Blockchain Week, UCLA, and more
-          conferences than memory permits. Written up by Forbes, Wired, Business Week, and others
-          who occasionally regret giving a platform to someone who says what he actually thinks.
+          Spoke at the Humanity+ Summit at Harvard in 2010 on the convergence of humanity and technology. Keynoted at Davos. I have contributed to HuffPost and Business Insider.
         </p>
         <blockquote className="my-8 border-l-2 border-brand-gold-light pl-6 font-heading text-xl text-foreground/70">
           &ldquo;Everyone and their golden retriever is doing AI and data centers. The question
@@ -194,7 +173,7 @@ export default function AboutPage() {
         </h2>
         <p className="mb-4 leading-relaxed text-foreground/80">
           Behind every relentless builder is someone who reminds them why beauty matters. Clarisse
-          Abelarde — artist, partner, constant source of inspiration for creativity and love for
+          Abelarde, artist, partner, constant source of inspiration for creativity and love for
           humankind. Her work is a permanent influence on everything here.
         </p>
         {/* Her own site (owner gave the address, 2026-10-09); live still links an old
@@ -211,13 +190,13 @@ export default function AboutPage() {
 
       <div className="bg-muted/30 px-6 py-6 text-center">
         <p className="mb-5 font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          Featured In &amp; Quoted By
+          Selected publications
         </p>
         <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {FEATURED_IN.map((outlet) => (
-            <span key={outlet} className="font-heading font-semibold text-foreground/70">
-              {outlet}
-            </span>
+            <a key={outlet.name} href={outlet.href} className="font-heading font-semibold text-foreground/70 underline">
+              {outlet.name}
+            </a>
           ))}
         </div>
       </div>
@@ -234,13 +213,10 @@ export default function AboutPage() {
           What Happens Next
         </p>
         <h2 className="mx-auto mb-6 max-w-xl font-heading text-2xl leading-relaxed text-white/90">
-          The door is open. The work is ongoing.
-          <br />
-          <em className="text-brand-gold-light not-italic">The aligned are welcome.</em>
+          Bring me a problem worth working on.
         </h2>
         <p className="mx-auto mb-8 max-w-md text-white/50">
-          Got an injustice worth exposing? A story that needs telling? Something broken that needs
-          naming? The best thinking comes from people who refuse to stay quiet.
+          If you are working on a difficult infrastructure decision, a new ownership model or a story that needs evidence, tell me what is at stake and where you are stuck.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a
@@ -253,7 +229,7 @@ export default function AboutPage() {
             href="/ecosystem"
             className="rounded-sm border border-brand-gold-light/40 px-6 py-2.5 font-mono text-xs tracking-wide text-brand-gold-light"
           >
-            Join the Ecosystem
+            Explore the work
           </Link>
         </div>
         <p className="mt-6 font-mono text-xs text-white/55">Santa Monica · Aspen · At Large</p>
