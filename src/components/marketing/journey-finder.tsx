@@ -1,5 +1,7 @@
 "use client";
 
+import { IMPACTSOUL_POSITIONING } from "@/lib/content/impactsoul-positioning";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Circle, Hexagon, Infinity as InfinityIcon, Gem, Target, Swords, RotateCcw, type LucideIcon } from "lucide-react";
@@ -169,7 +171,7 @@ const JOURNEYS: Record<string, JourneyResult> = {
     key: "impact",
     title: "The Impact Trail",
     subtitle: "For regenerative capitalists and reluctant optimists",
-    description: "You believe profit and purpose shouldn't be different departments. You've heard about tokenization but aren't sure if it's real. This path walks through ImpactSoul's ABIT model, live token ecosystems, and why a dinosaur skeleton might fund a school in rural India.",
+    description: IMPACTSOUL_POSITIONING,
     icon: Target,
     accent: "#D4B96A",
     articles: [
