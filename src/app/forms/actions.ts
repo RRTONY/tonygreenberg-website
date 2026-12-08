@@ -4,6 +4,7 @@ import { createServiceRoleClient, isServiceRoleConfigured } from "@/lib/supabase
 import { getUser } from "@/lib/auth";
 import { visitorSessionId } from "@/lib/visitor-session";
 import { esc, sendEmail } from "@/lib/email";
+import { reportFormFailure } from "@/lib/form-alert";
 
 // The site's one-off forms, ported back to "save it and tell Tony" like the
 // legacy app's pri.submitConsent / pri.submitCorrection / manifesto.submit /
@@ -38,7 +39,10 @@ type Table =
 // Saves one row, after a light flood guard (at most `limit` rows per browser
 // per 10 minutes in that table).
 async function save(table: Table, row: Record<string, unknown>, limit = 5): Promise<FormResult> {
-  if (!isServiceRoleConfigured()) return { ok: false, error: UNAVAILABLE };
+  if (!isServiceRoleConfigured()) {
+    reportFormFailure(`forms:${table}`, "config", "Supabase service role not configured");
+    return { ok: false, error: UNAVAILABLE };
+  }
   const sid = await visitorSessionId(true);
   const db = createServiceRoleClient();
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
@@ -47,6 +51,7 @@ async function save(table: Table, row: Record<string, unknown>, limit = 5): Prom
   const { error } = await db.from(table).insert({ ...row, session_id: sid });
   if (error) {
     console.error(`[forms] ${table} insert failed:`, error.message);
+    reportFormFailure(`forms:${table}`, "insert", error.message);
     return { ok: false, error: UNAVAILABLE };
   }
   return { ok: true };

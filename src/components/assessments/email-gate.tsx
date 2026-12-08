@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import { Loader2, Sparkles } from "lucide-react";
@@ -34,18 +34,45 @@ type Values = Yup.InferType<typeof schema>;
 export function EmailGate({ assessmentSlug, onUnlock }: { assessmentSlug: string; onUnlock: () => void }) {
   const errorId = useId();
 
+  // Set when the sign-up did not save: we keep the reader's results open, but say so honestly.
+  const [saveFailed, setSaveFailed] = useState(false);
+
   const unlock = async ({ email }: Values) => {
+    let saved = false;
     try {
-      await fetch("/api/subscribe", {
+      const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), source: `find-your-${assessmentSlug}` }),
       });
+      saved = res.ok;
     } catch {
-      // Don't block unlock if the API fails.
+      saved = false;
     }
-    onUnlock();
+    // A failed save is alerted server-side by /api/subscribe (see lib/form-alert.ts).
+    // Never block the reader: unlock now if it saved, else show an honest line first.
+    if (saved) onUnlock();
+    else setSaveFailed(true);
   };
+
+  if (saveFailed) {
+    return (
+      <div className="flex min-h-[60vh] w-full min-w-0 items-center justify-center px-8 py-[clamp(6rem,10vw,8rem)]">
+        <div className="max-w-120 text-center">
+          <p role="status" className="mb-8 text-[1.05rem] leading-loose text-[#6B5B4F]">
+            We couldn&apos;t add your email to the list just now, so we won&apos;t be sending your report by email. Your results are ready to view here.
+          </p>
+          <button
+            type="button"
+            onClick={onUnlock}
+            className="min-h-12 bg-linear-to-br from-brand-gold to-brand-gold-light px-6 py-3.5 font-mono text-[0.82rem] font-bold tracking-[0.1em] text-[#0A0A10] uppercase"
+          >
+            See My Results
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-[60vh] w-full min-w-0 items-center justify-center px-8 py-[clamp(6rem,10vw,8rem)]">

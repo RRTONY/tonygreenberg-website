@@ -53,11 +53,15 @@ describe("submitClockKeeper", () => {
   });
 
   it("returns a friendly error when saving fails", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     supabaseResult.error = { message: "db down" };
     await expect(submitClockKeeper({ ...EMPTY, q1: ANSWER })).resolves.toEqual({
       ok: false,
       error: "Your response couldn't be saved just now. Please try again in a minute.",
     });
+    // ...and raises the alert line the log monitor watches for.
+    const alert = errSpy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(alert).toBeTruthy();
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ form: "clock-keeper", step: "insert", message: "db down" });
   });
 });

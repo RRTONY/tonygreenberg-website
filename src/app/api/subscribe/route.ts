@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { reportFormFailure } from "@/lib/form-alert";
 import { resolveKitTag } from "@/lib/content/kit-source-tags";
 
 // Real newsletter subscription, forwarded to Kit (ConvertKit) — ported
@@ -51,9 +52,11 @@ export async function POST(request: NextRequest) {
   const formId = process.env.KIT_FORM_ID;
 
   if (!apiSecret && !apiKey) {
+    reportFormFailure("newsletter-subscribe", "config", "KIT_API_SECRET / KIT_API_KEY not set");
     return NextResponse.json({ success: false, message: "Newsletter service is not configured" }, { status: 503 });
   }
   if (!formId) {
+    reportFormFailure("newsletter-subscribe", "config", "KIT_FORM_ID not set");
     return NextResponse.json({ success: false, message: "No Kit form configured" }, { status: 503 });
   }
 
@@ -93,12 +96,14 @@ export async function POST(request: NextRequest) {
         }
       } catch (tagErr) {
         console.error("[api/subscribe] Kit tagging failed (subscription still succeeded):", tagErr);
+        reportFormFailure("newsletter-subscribe", "kit-tag", tagErr);
       }
     }
 
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[api/subscribe] Kit API error:", err);
+    reportFormFailure("newsletter-subscribe", "kit-subscribe", err);
     return NextResponse.json({ success: false, message: "Newsletter service error" }, { status: 502 });
   }
 }

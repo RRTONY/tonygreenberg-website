@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { getUser } from "@/lib/auth";
 import { createServiceRoleClient, isServiceRoleConfigured } from "@/lib/supabase/service-role";
 import { esc, sendEmail } from "@/lib/email";
+import { reportFormFailure } from "@/lib/form-alert";
 import { partnerSchema, tastingSchema, type PartnerValues, type TastingValues } from "@/lib/content/liquidsun/forms";
 import { PREMIUM_STATUSES, type LiquidsunPlan } from "@/lib/content/liquidsun/premium";
 import {
@@ -41,6 +42,7 @@ async function member(): Promise<{ user: Member; db: Db } | { error: LiquidsunRe
 
 function fail(where: string, message: string): LiquidsunResult<never> {
   console.error(`[liquidsun] ${where}:`, message);
+  reportFormFailure(`liquidsun:${where}`, "fail", message);
   return { ok: false, error: UNAVAILABLE };
 }
 
