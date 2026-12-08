@@ -63,7 +63,7 @@ export function HomeHero({ essayCount }: { essayCount: number }) {
           </Link>
           {" · "}
           <Link href="/engage" className="inline-flex min-h-11 items-center text-[#ffe5aa] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            ENGAGE
+            Tell me what you’re building
           </Link>
         </div>
       </div>
