@@ -22,8 +22,10 @@ export const postsBySlugsQuery = groq`
 // legacy source) does its own client-side search/category/theme filtering
 // over the whole corpus rather than paging server-side. Fine at this corpus
 // size (~120 posts); revisit if it grows an order of magnitude.
+// Exclude the deliberately withdrawn JetBlue edition from every archive consumer.
+// Remove this exclusion only as part of its approved editorial relaunch.
 export const allPostsForArchiveQuery = groq`
-  *[_type == "post"] | order(publishedAt desc){
+  *[_type == "post" && slug.current != "jetblue-put-tuesday-behind-a-velvet-rope"] | order(publishedAt desc){
     _id, title, subtitle, "slug": slug.current, publishedAt, excerpt, heroImage,
     readTime, tags, category->{title, "slug": slug.current},
     // Estimated reading time (230 words a minute) for the archive's

@@ -213,6 +213,10 @@ function readingMinutes(body: unknown): number {
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
+  if (slug === "jetblue-put-tuesday-behind-a-velvet-rope") {
+    // Taken private (M9): the static article was removed; never serve it.
+    notFound();
+  }
   const post = await getPost(slug);
   if (!post) notFound();
 

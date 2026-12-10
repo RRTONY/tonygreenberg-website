@@ -160,7 +160,7 @@ const STATIC_ROUTES = [
 // Password-gated posts are noindex; listing a noindex page in the sitemap is a Search Console
 // warning, so they're left out too.
 // Posts whose address redirects elsewhere (POST_REDIRECTS) aren't listed either.
-const isUnlisted = (slug: string) => slug in POST_REDIRECTS || isGatedPost(slug);
+const isUnlisted = (slug: string) => slug in POST_REDIRECTS || isGatedPost(slug) || slug === "jetblue-put-tuesday-behind-a-velvet-rope";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([
