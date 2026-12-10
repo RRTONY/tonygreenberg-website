@@ -91,17 +91,6 @@ const retailers: Retailer[] = [
     whyTrust: 'Craft-focused philosophy. They taste everything. No filler.',
     notableBottles: ['Mezcal Vago', 'Del Maguey', 'Nuestra Soledad', 'Banhez'],
   },
-  {
-    name: 'Mezcal Reviews Shop',
-    url: 'https://shop.mezcalreviews.com',
-    location: 'Online',
-    tier: 'excellent',
-    shipping: 'Ships to most US states',
-    specialty: 'Community-vetted selections',
-    description: 'From the people who run the review database. They only sell what they\'d drink themselves.',
-    whyTrust: 'Built on transparency and community trust. No paid placements.',
-    notableBottles: ['Various small-batch releases', 'Community favorites'],
-  },
 
   // SOLID TIER
   {
@@ -115,18 +104,6 @@ const retailers: Retailer[] = [
     whyTrust: 'Consistent pricing, easy returns. Won\'t find unicorns but won\'t get ripped off.',
     notableBottles: ['Del Maguey Vida', 'Ilegal Joven', 'Montelobos', 'Banhez'],
     caveats: 'Selection varies wildly by location. Heavy on mass-market brands.',
-  },
-  {
-    name: 'Drizly',
-    url: 'https://www.drizly.com',
-    location: 'Delivery App',
-    tier: 'solid',
-    shipping: 'Delivery in major metros',
-    specialty: 'Convenience and speed',
-    description: 'Aggregates local inventory. Good for finding what\'s available near you right now.',
-    whyTrust: 'Transparent pricing from local shops. Compare before you buy.',
-    notableBottles: ['Varies by location'],
-    caveats: 'You\'re at the mercy of local inventory. Markup can be significant.',
   },
 ];
 

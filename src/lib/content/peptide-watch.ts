@@ -177,7 +177,7 @@ export interface ReportChannel {
 
 export const REPORT_CHANNELS: ReportChannel[] = [
   { agency: "FDA MedWatch", desc: "Adverse events and product quality problems, including compounded semaglutide-related events. FDA specifically recommends this pathway.", url: "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program", label: "Report" },
-  { agency: "FDA Online Pharmacy", desc: "Report unsafe online pharmacies, including “research use only” sellers operating as drug distributors.", url: "https://www.fda.gov/drugs/buying-using-medicine-safely/internet-pharmacy", label: "Report" },
+  { agency: "FDA Online Pharmacy", desc: "Report unsafe online pharmacies, including “research use only” sellers operating as drug distributors.", url: "https://www.fda.gov/drugs/quick-tips-buying-medicines-over-internet/besaferx-your-source-online-pharmacy-information", label: "Report" },
   { agency: "DOJ / HHS-OIG", desc: "For fraud, counterfeit product, or systemic criminal conduct. HHS-OIG hotline: 1-800-HHS-TIPS.", url: "https://oig.hhs.gov/fraud/report-fraud/", label: "Report" },
   { agency: "State Board", desc: "Report to state board of pharmacy (pharmacy/prescriber issues) or state medical board (physician/clinic false claims).", url: "https://www.nabp.pharmacy/boards-of-pharmacy/", label: "Find Board" },
   { agency: "FTC", desc: "For deceptive advertising, fake reviews, misleading pricing, and membership trap schemes.", url: "https://reportfraud.ftc.gov/", label: "Report" },

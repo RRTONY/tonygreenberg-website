@@ -16,7 +16,6 @@ export const RETAILER_SOURCES: RetailerSource[] = [
   { id: "mitsuwa", name: "Mitsuwa Marketplace", url: "https://www.mitsuwa.com", markup: 0.85 },
   { id: "hmart", name: "H Mart", url: "https://www.hmart.com", markup: 0.88 },
   { id: "wine-com", name: "Wine.com", url: "https://www.wine.com", markup: 1.12 },
-  { id: "drizly", name: "Drizly", url: "https://drizly.com", markup: 1.15 },
 ];
 
 /** Base US prices the app priced from (matches its qprData.ts at the time). */

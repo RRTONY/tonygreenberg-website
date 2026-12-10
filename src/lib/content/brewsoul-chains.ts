@@ -424,7 +424,7 @@ export const CHAIN_RANKINGS: ChainEntry[] = [
     ],
     "signatureDrink": "Toro Blend",
     "priceRange": "$16-25/bag",
-    "website": "https://dfrankfurt.com",
+    "website": "https://www.devocion.com",
     "aggregate": 80,
     "tier": "A"
   },
@@ -1278,7 +1278,7 @@ export const CHAIN_RANKINGS: ChainEntry[] = [
     ],
     "signatureDrink": "Varies by subscription",
     "priceRange": "$13-22/bag",
-    "website": "https://trade.coffee",
+    "website": "https://www.drinktrade.com",
     "aggregate": 65,
     "tier": "B"
   },
@@ -1829,7 +1829,7 @@ export const CHAIN_RANKINGS: ChainEntry[] = [
       "Unknown"
     ],
     "priceRange": "$16-35/bag",
-    "website": "https://littlewolfcoffee.com",
+    "website": "https://littlewolf.coffee",
     "aggregate": 74,
     "tier": "A"
   },

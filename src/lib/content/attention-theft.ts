@@ -26,7 +26,7 @@ export const ECONOMICS_DATA = [
 
 export const ECONOMICS_SOURCES = [
   { text: 'Dr. Gloria Mark, UC Irvine — "The Cost of Interrupted Work" (2008)', url: "https://www.ics.uci.edu/~gmark/chi08-mark.pdf" },
-  { text: "Radicati Group — Email Statistics Report, 2023", url: "https://www.radicati.com" },
+  { text: "Radicati Group — Email Statistics Report, 2023", url: "https://web.archive.org/web/20260512071013/http://www.radicati.com/" },
   { text: "McKinsey Global Institute — The Social Economy (2012)", url: "https://www.mckinsey.com" },
   { text: "Basex Research — Information Overload Cost Study (2005)", url: undefined },
 ];

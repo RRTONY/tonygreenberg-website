@@ -49,7 +49,6 @@ const importers: Importer[] = [
     location: 'United States',
     brands: ['Agua del Sol', 'Oaxacan Whiskies'],
     philosophy: 'Education-first approach, community impact focus. Works exclusively with small, independent brands that have positive impact on their communities. Specializes in on-premise customers.',
-    website: 'https://badhombreimports.com',
     tier: 'guardian'
   },
   {
@@ -95,7 +94,6 @@ const importers: Importer[] = [
     location: 'California',
     brands: ['4 Copas', 'Campo Azul', 'Dos Armadillos', 'KAH', 'Rooster Rojo', 'Zapopan'],
     philosophy: 'Innovative approach with exclusive brand experiences. Avoids brand overlap to provide distinctive portfolio for on-premise partners.',
-    website: 'https://pacificedgewine.com',
     tier: 'solid'
   },
   {

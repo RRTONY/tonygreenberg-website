@@ -568,7 +568,6 @@ export const producers: Producer[] = [
     description: "Tears of the Valley. A collaboration that focuses on single-rancho expressions.",
     flavorNotes: ["Agave", "Earth", "Lemongrass", "Limestone", "Anise", "Cooked Agave"],
     buyLinks: [
-      { retailer: "Old Town Tequila", url: "https://www.oldtowntequila.com/lagrimas-del-valle-el-sabino-plata-tequila/", price: 63.99 },
       { retailer: "Sip Tequila", url: "https://siptequila.com/products/lagrimas-plata-el-sabino-2023", price: 54.99 },
     ],
     additiveFree: true,

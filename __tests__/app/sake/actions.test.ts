@@ -312,7 +312,7 @@ describe("prices", () => {
   it("gives a fixed estimate per sake, replaced by recorded prices when there are some", async () => {
     vi.mocked(isServiceRoleConfigured).mockReturnValue(false);
     const est = await getAllLivePrices();
-    expect(est.prices["born-gold"]).toEqual({ lowestPrice: 32.3, lowestRetailer: "Mitsuwa Marketplace", priceDiffPct: -15, inStockCount: 8, estimated: true });
+    expect(est.prices["born-gold"]).toEqual({ lowestPrice: 32.3, lowestRetailer: "Mitsuwa Marketplace", priceDiffPct: -15, inStockCount: 7, estimated: true });
     vi.mocked(isServiceRoleConfigured).mockReturnValue(true);
     respond = () => ({
       data: [

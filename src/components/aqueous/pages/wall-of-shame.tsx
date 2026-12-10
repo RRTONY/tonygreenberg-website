@@ -218,8 +218,8 @@ export const plasticArticles: Article[] = [
   {
     title: 'PFAS "Forever Chemicals" Found in Major Bottled Water Brands',
     source: "Consumer Reports",
-    date: "2024",
-    url: "https://www.consumerreports.org/water-quality/pfas-in-bottled-water/",
+    date: "2020",
+    url: "https://www.consumerreports.org/water-quality/whats-really-in-your-bottled-water-a5361150329/",
     summary:
       'Testing of 47 bottled water brands found PFAS in multiple products, including some marketed as "pure" or "premium." Several exceeded EWG health guidelines.',
   },

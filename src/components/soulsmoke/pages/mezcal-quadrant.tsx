@@ -59,8 +59,6 @@ const buyLinks: Record<string, string> = {
   "us-2": "https://www.klwines.com/search?searchText=vago%20mezcal",
   "us-3": "https://www.astorwines.com/search?searchtype=Contains&term=el%20jolgorio",
   "us-4": "https://www.totalwine.com/spirits/mezcal/mezcal-vago/p/123456",
-  "us-5": "https://www.oldtowntequila.com/el-jolgorio/",
-  "mx-4": "https://www.oldtowntequila.com/fane-kantsini/",
   "mx-5": "https://mezcalistas.com/where-to-buy/",
 };
 

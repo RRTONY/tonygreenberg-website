@@ -610,7 +610,7 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "buyLinks": [
       {
         "label": "Luna Coffee",
-        "url": "https://lunacoffeeroasters.com"
+        "url": "https://web.archive.org/web/20240907031414/https://www.lunacoffeeroasters.com/"
       }
     ],
     "scarcityProxy": 92,
@@ -1221,7 +1221,7 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "buyLinks": [
       {
         "label": "DAK Coffee",
-        "url": "https://dfrankfurt.com"
+        "url": "https://www.dakcoffeeroasters.com"
       }
     ],
     "scarcityProxy": 50,
@@ -1496,10 +1496,6 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "moldTestStatus": "untested",
     "producerTransparencyGrade": "C",
     "buyLinks": [
-      {
-        "label": "Orfeo Coffee",
-        "url": "https://orfeocoffee.com"
-      }
     ],
     "scarcityProxy": 5,
     "limitedRelease": false,
@@ -2335,7 +2331,7 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "buyLinks": [
       {
         "label": "Little Wolf",
-        "url": "https://littlewolfcoffee.com"
+        "url": "https://littlewolf.coffee"
       }
     ],
     "scarcityProxy": 60,
@@ -2817,7 +2813,7 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "buyLinks": [
       {
         "label": "Devoción",
-        "url": "https://dfrankfurt.com"
+        "url": "https://www.devocion.com"
       }
     ],
     "scarcityProxy": 15,
@@ -4860,7 +4856,7 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "buyLinks": [
       {
         "label": "Trade Coffee",
-        "url": "https://trade.coffee"
+        "url": "https://www.drinktrade.com"
       }
     ],
     "scarcityProxy": 5,
@@ -5776,7 +5772,7 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "buyLinks": [
       {
         "label": "Luna Coffee",
-        "url": "https://lunacoffeeroasters.com"
+        "url": "https://web.archive.org/web/20240907031414/https://www.lunacoffeeroasters.com/"
       }
     ],
     "scarcityProxy": 90,
@@ -6358,10 +6354,6 @@ export const BREWSOUL_COFFEES: CatalogItem[] = [
     "producerTransparencyGrade": "A",
     "farmerSharePct": 50,
     "buyLinks": [
-      {
-        "label": "Pulse N Pause Coffee",
-        "url": "https://pulsenpausecoffee.com"
-      }
     ],
     "scarcityProxy": 85,
     "limitedRelease": true,

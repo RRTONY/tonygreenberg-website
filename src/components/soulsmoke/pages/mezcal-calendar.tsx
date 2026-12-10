@@ -62,7 +62,7 @@ const events: MezcalEvent[] = [
       'Educational seminars',
       'Industry networking'
     ],
-    website: 'https://mexicoinabottle.com',
+    website: 'https://web.archive.org/web/20180826041813/http://www.mexicoinabottle.com/',
     ticketPrice: '$75-150',
     recurring: true,
   },

@@ -51,7 +51,7 @@ const QAS: QA[] = [
     data: "By 2017: Producing countries captured less than 10% of the $200B global coffee industry revenue, despite growing 95% of the world's coffee.",
     sources: [
       { label: "Science Direct", url: "https://www.sciencedirect.com/science/article/abs/pii/S0305750X25001883" },
-      { label: "Specialty Coffee Association", url: "https://sca.coffee/pricecrisis" },
+      { label: "Specialty Coffee Association", url: "https://web.archive.org/web/20260408094353/https://sca.coffee/pricecrisis" },
     ],
   },
   {

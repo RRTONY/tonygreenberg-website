@@ -101,7 +101,7 @@ export default function GemSparkShortEsPage() {
             />
           </div>
 
-          <p>La pieza fue creada con <a href="https://es.wikipedia.org/wiki/Sublimaci%C3%B3n_(impresi%C3%B3n)" target="_blank" rel="noopener noreferrer" className="text-[#2C3E50] underline decoration-1 underline-offset-4 hover:text-[#1A252F] transition-colors">sublimación sobre aluminio grabado</a>. Una técnica rara y difícil que le da a la imagen una profundidad holográfica y metálica. Cambia con la luz. Está viva.</p>
+          <p>La pieza fue creada con <a href="https://es.wikipedia.org/wiki/Impresora_de_sublimaci%C3%B3n" target="_blank" rel="noopener noreferrer" className="text-[#2C3E50] underline decoration-1 underline-offset-4 hover:text-[#1A252F] transition-colors">sublimación sobre aluminio grabado</a>. Una técnica rara y difícil que le da a la imagen una profundidad holográfica y metálica. Cambia con la luz. Está viva.</p>
           
           <p>Y ya la había visto antes.</p>
           
