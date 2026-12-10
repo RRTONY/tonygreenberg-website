@@ -9,7 +9,7 @@ import { isSakeCheckoutEnabled } from "@/lib/content/sake/sake-stripe";
 
 // Ported from the Sake app's client/src/pages/SakeDetail.tsx (2026-11-26), the app's /sake/:id. Here it's
 // /sake/bottle/[id] so a sake id can never collide with a page name (/sake/rice...). Every sake in the
-// QPR database is built ahead (generateStaticParams); an unknown id is a real 404 (the app showed a
+// QPR database is built ahead (generateStaticParams); an unknown id is a real 404 via notFound() (the app showed a
 // "Sake Not Found" page with a 200). The app had no per-sake title or description; the title is the
 // sake's name and the description its own description text. Whether ordering is open is read at build
 // time (SAKE_CHECKOUT_ENABLED), like /sake/subscription.
@@ -28,7 +28,10 @@ export function generateStaticParams() {
   return qprSakeDatabase.map((s) => ({ id: s.id }));
 }
 
-export const dynamicParams = false;
+// Not `false`: with dynamicParams=false the Netlify Next runtime answered a cold (uncached) request for a
+// built bottle with 404, then 200 once warm (A4, 2026-12-10). With true, a miss renders on demand; an
+// unknown id still 404s through notFound() below.
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
