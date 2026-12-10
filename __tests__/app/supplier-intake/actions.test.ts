@@ -30,8 +30,23 @@ describe("submitSupplierIntake", () => {
 
   it("says submission is paused when the Apps Script URL isn't set", async () => {
     vi.stubEnv("GOOGLE_APPS_SCRIPT_URL", "");
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     await expect(submitSupplierIntake(validValues())).resolves.toMatchObject({ ok: false, error: expect.stringMatching(/paused/) });
     expect(fetchMock).not.toHaveBeenCalled();
+    const alert = spy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ form: "supplier-intake", step: "config" });
+  });
+
+  it("raises a [FORM-FAILURE] alert for each failed hand-off to the Apps Script", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock.mockResolvedValue(new Response("err", { status: 500 }));
+    await submitSupplierIntake(validValues());
+    fetchMock.mockRejectedValue(new Error("offline"));
+    await submitSupplierIntake(validValues());
+    const found = spy.mock.calls.filter((c) => c[0] === "[FORM-FAILURE]").map((c) => JSON.parse(c[1] as string));
+    expect(found).toHaveLength(2);
+    expect(found[0]).toMatchObject({ form: "supplier-intake", step: "apps-script", message: "status 500" });
+    expect(found[1]).toMatchObject({ form: "supplier-intake", step: "submit", message: "offline" });
   });
 
   it("re-validates on the server: required fields, email format and dropdown values", async () => {
