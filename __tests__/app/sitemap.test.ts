@@ -69,7 +69,7 @@ describe("sitemap.xml", () => {
   it("includes every coffee and charity page", async () => {
     withData();
     const urls = new Set((await sitemap()).map((e) => e.url));
-    for (const c of BREWSOUL_COFFEES) expect(urls.has(`${SITE}/brewsoul/coffee/${c.id}`)).toBe(true);
+    for (const c of BREWSOUL_COFFEES) expect(urls.has(`${SITE}/brewsoul/coffee/${encodeURIComponent(c.id)}`)).toBe(true);
     for (const c of CHARITIES) expect(urls.has(`${SITE}/charity-scorecard/${c.slug}`)).toBe(true);
   });
 
@@ -154,5 +154,39 @@ describe("sitemap.xml", () => {
     }
     expect(urls).not.toContain(`${SITE}/liquid-sun/premium/success`);
     expect(urls).not.toContain(`${SITE}/liquid-sun/speakeasy`);
+  });
+
+  it("has only ASCII, percent-encoded URLs (e.g. tarrazu%C3%BA, not a raw accent)", async () => {
+    withData();
+    const urls = (await sitemap()).map((e) => e.url);
+    for (const u of urls) expect(u).toMatch(/^[\x21-\x7e]+$/);
+    expect(urls).toContain(`${SITE}/brewsoul/coffee/sw-roasting-costa-rica-tarraz%C3%BA`);
+  });
+
+  it("every dynamic sitemap URL maps to a route folder and a real slug in its data", async () => {
+    withData();
+    const pages = pageFiles();
+    const { qprSakeDatabase } = await import("@/lib/content/sake/qpr-data");
+    const { personas } = await import("@/lib/content/intimacy-assessment/personas");
+    const { bottledWaters } = await import("@/lib/content/aqueous/water-data");
+    const { CITIES } = await import("@/lib/content/brewsoul-cities");
+    const groups: [string, string, string[]][] = [
+      ["/sake/bottle/", "/sake/bottle/[id]", qprSakeDatabase.map((s) => s.id)],
+      ["/intimacy-assessment/personas/", "/intimacy-assessment/personas/[id]", personas.map((p) => p.id)],
+      ["/aqueous/water/", "/aqueous/water/[id]", bottledWaters.map((w) => w.id)],
+      ["/brewsoul/coffee/", "/brewsoul/coffee/[id]", BREWSOUL_COFFEES.map((c) => c.id)],
+      ["/brewsoul/cities/", "/brewsoul/cities/[slug]", CITIES.map((c) => c.slug)],
+      ["/charity-scorecard/", "/charity-scorecard/[slug]", CHARITIES.map((c) => c.slug)],
+    ];
+    const urls = (await sitemap()).map((e) => e.url.slice(SITE.length));
+    const problems: string[] = [];
+    for (const [prefix, route, slugs] of groups) {
+      if (!pages.has(route)) problems.push(`${route}: no page.tsx`);
+      const known = new Set(slugs);
+      for (const u of urls.filter((x) => x.startsWith(prefix))) {
+        if (!known.has(decodeURIComponent(u.slice(prefix.length)))) problems.push(`${u}: no matching slug`);
+      }
+    }
+    expect(problems).toEqual([]);
   });
 });
