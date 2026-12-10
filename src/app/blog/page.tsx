@@ -22,7 +22,8 @@ export const metadata: Metadata = {
 type Post = ArchivePost;
 
 export default async function BlogPage() {
-  const posts = await sanityFetch<Post[]>({ query: allPostsForArchiveQuery, tags: ["post"] });
+  const posts = (await sanityFetch<Post[]>({ query: allPostsForArchiveQuery, tags: ["post"] }))
+    .filter((post) => post.slug !== "jetblue-put-tuesday-behind-a-velvet-rope");
   const mostRead = await getMostRead(posts);
 
   return (
