@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { esc, sendEmail } from "@/lib/email";
+import { reportFormFailure } from "@/lib/form-alert";
 
 const TYPES = ["psychedelic", "meditation", "breathwork", "ceremony", "other"] as const;
 const RECOMMEND = ["yes", "no", "unsure"] as const;
@@ -62,6 +63,7 @@ export async function submitPostIntervention(input: PostInterventionInput): Prom
   const { error } = await createServiceRoleClient().from("post_intervention_assessments").insert(row);
   if (error) {
     console.error("[post-intervention] insert failed:", error.message);
+    reportFormFailure("post-intervention", "insert", error.message);
     return { ok: false, error: "Something went wrong. Please try again." };
   }
 

@@ -80,7 +80,17 @@ describe("submitGemSparkStory", () => {
       error: "This couldn't be sent just now. Please try again in a minute.",
     });
     expect(sendEmail).not.toHaveBeenCalled();
+    const alert = spy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ form: "gem-spark-story", step: "insert", message: "boom" });
     spy.mockRestore();
+  });
+
+  it("raises a [FORM-FAILURE] alert when the database isn't set up", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(isServiceRoleConfigured).mockReturnValueOnce(false);
+    await submitGemSparkStory({ story: STORY });
+    const alert = spy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ form: "gem-spark-story", step: "config" });
   });
 });
 

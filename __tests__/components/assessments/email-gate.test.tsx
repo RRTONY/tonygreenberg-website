@@ -19,14 +19,30 @@ describe("EmailGate", () => {
     expect(JSON.parse(init.body as string)).toEqual({ email: "me@example.com", source: "find-your-coffee" });
   });
 
-  it("still unlocks when the subscribe call fails", async () => {
+  it("does not unlock silently when the subscribe call throws: shows an honest line, then lets the reader in", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
     const onUnlock = vi.fn();
     const user = userEvent.setup();
     render(<EmailGate assessmentSlug="sleep" onUnlock={onUnlock} />);
     await user.type(screen.getByPlaceholderText("Your email address"), "me@example.com");
     await user.click(screen.getByRole("button", { name: /get my results/i }));
-    await waitFor(() => expect(onUnlock).toHaveBeenCalled());
+    expect(await screen.findByRole("status")).toHaveTextContent(/couldn't add your email/i);
+    expect(screen.queryByText(/subscribed/i)).not.toBeInTheDocument();
+    expect(onUnlock).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: /see my results/i }));
+    expect(onUnlock).toHaveBeenCalledTimes(1);
+  });
+
+  it("treats a non-OK response (Kit down, 502) the same way: honest line, results still reachable", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ success: false }, { status: 502 })));
+    const onUnlock = vi.fn();
+    const user = userEvent.setup();
+    render(<EmailGate assessmentSlug="sleep" onUnlock={onUnlock} />);
+    await user.type(screen.getByPlaceholderText("Your email address"), "me@example.com");
+    await user.click(screen.getByRole("button", { name: /get my results/i }));
+    expect(await screen.findByRole("status")).toHaveTextContent(/couldn't add your email/i);
+    await user.click(screen.getByRole("button", { name: /see my results/i }));
+    expect(onUnlock).toHaveBeenCalledTimes(1);
   });
 
   it("does nothing without an @ in the address", async () => {

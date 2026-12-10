@@ -75,4 +75,19 @@ describe("POST /api/subscribe", () => {
     expect(res.status).toBe(502);
     expect(await res.json()).toEqual({ success: false, message: "Newsletter service error" });
   });
+
+  it("raises a [FORM-FAILURE] alert when Kit rejects the subscription, and when Kit is not configured", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock.mockImplementation(async () => new Response("kit down", { status: 500 }));
+    expect((await send({ email: "a@b.co" })).status).toBe(502);
+    let alert = errSpy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ form: "newsletter-subscribe", step: "kit-subscribe" });
+    expect(alert![1]).not.toContain("a@b.co");
+
+    errSpy.mockClear();
+    vi.stubEnv("KIT_FORM_ID", "");
+    expect((await send({ email: "a@b.co" })).status).toBe(503);
+    alert = errSpy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ step: "config" });
+  });
 });

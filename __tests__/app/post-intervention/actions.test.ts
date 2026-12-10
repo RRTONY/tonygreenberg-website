@@ -55,9 +55,11 @@ describe("submitPostIntervention", () => {
 
   it("reports a failed save and sends no email", async () => {
     supabaseResult.error = { message: "down" };
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     await expect(submitPostIntervention(valid)).resolves.toEqual({ ok: false, error: "Something went wrong. Please try again." });
     expect(sendEmail).not.toHaveBeenCalled();
+    const alert = spy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ form: "post-intervention", step: "insert", message: "down" });
   });
 
   it("still succeeds when the email fails", async () => {

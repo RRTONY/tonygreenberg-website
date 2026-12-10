@@ -276,8 +276,12 @@ describe("submitPartnerInquiry", () => {
   it("reports a database error and sends no email", async () => {
     signIn();
     results({ then: [{ count: 0 }, { error: { message: "down" } }] });
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(await submitPartnerInquiry(partner)).toMatchObject({ ok: false });
     expect(sendEmail).not.toHaveBeenCalled();
+    const alert = spy.mock.calls.find((c) => c[0] === "[FORM-FAILURE]");
+    expect(JSON.parse(alert![1] as string)).toMatchObject({ step: "fail", message: "down" });
+    expect(JSON.parse(alert![1] as string).form).toMatch(/^liquidsun:/);
   });
 });
 

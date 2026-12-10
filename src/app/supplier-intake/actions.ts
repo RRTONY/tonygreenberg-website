@@ -2,6 +2,7 @@
 
 import { FULL_SCHEMA } from "@/components/supplier-intake/data/supplier-intake.schema";
 import { STEP_FIELDS, type SupplierIntakeValues } from "@/components/supplier-intake/data/supplier-intake.data";
+import { reportFormFailure } from "@/lib/form-alert";
 
 // Sends a Stage 1 supplier application to the Google Apps Script intake that
 // RampRate's own form (ramprate.com/biochain/supplier-intake, its
@@ -21,7 +22,10 @@ export async function submitSupplierIntake(
   if (input.website_url) return { ok: true };
 
   const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
-  if (!scriptUrl) return { ok: false, error: "Online submission is paused. Please use ramprate.com/biochain/supplier-intake." };
+  if (!scriptUrl) {
+    reportFormFailure("supplier-intake", "config", "GOOGLE_APPS_SCRIPT_URL not set");
+    return { ok: false, error: "Online submission is paused. Please use ramprate.com/biochain/supplier-intake." };
+  }
 
   let values: Record<string, string>;
   try {
@@ -52,6 +56,7 @@ export async function submitSupplierIntake(
     });
     if (!res.ok) {
       console.error("[supplier-intake] Apps Script returned", res.status);
+      reportFormFailure("supplier-intake", "apps-script", `status ${res.status}`);
       return { ok: false, error: "Submission failed. Please try again." };
     }
     const data: unknown = await res.json().catch(() => null);
@@ -60,6 +65,7 @@ export async function submitSupplierIntake(
     return { ok: true, supplierId };
   } catch (err) {
     console.error("[supplier-intake] submit failed:", err);
+    reportFormFailure("supplier-intake", "submit", err);
     return { ok: false, error: "Submission failed. Please try again." };
   }
 }

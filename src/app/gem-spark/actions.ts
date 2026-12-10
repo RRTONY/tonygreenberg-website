@@ -4,6 +4,7 @@ import { getUser } from "@/lib/auth";
 import { createServiceRoleClient, isServiceRoleConfigured } from "@/lib/supabase/service-role";
 import { visitorSessionId } from "@/lib/visitor-session";
 import { esc, sendEmail } from "@/lib/email";
+import { reportFormFailure } from "@/lib/form-alert";
 
 // The GemSpark's reader features, ported from its Manus app's tRPC routers
 // (stories.submit, analytics.trackView / getCounts, featured.list) onto this
@@ -28,7 +29,10 @@ export async function submitGemSparkStory(input: { story: string; email?: string
   const email = typeof input.email === "string" ? input.email.trim().slice(0, 320) : "";
   if (story.length < 10) return { ok: false, error: "Story must be at least 10 characters" };
   if (email && !isEmail(email)) return { ok: false, error: "That email address doesn't look right." };
-  if (!isServiceRoleConfigured()) return { ok: false, error: UNAVAILABLE };
+  if (!isServiceRoleConfigured()) {
+    reportFormFailure("gem-spark-story", "config", "Supabase service role not configured");
+    return { ok: false, error: UNAVAILABLE };
+  }
   const sid = await visitorSessionId(true);
   const db = createServiceRoleClient();
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
@@ -45,6 +49,7 @@ export async function submitGemSparkStory(input: { story: string; email?: string
     .single();
   if (error) {
     console.error("[gemspark] story insert failed:", error.message);
+    reportFormFailure("gem-spark-story", "insert", error.message);
     return { ok: false, error: UNAVAILABLE };
   }
   await sendEmail(

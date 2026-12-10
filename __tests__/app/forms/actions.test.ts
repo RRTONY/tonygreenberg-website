@@ -48,11 +48,16 @@ describe("submitStory (server side)", () => {
 
   it("says it couldn't save (and sends no email) when the database is down or not set up", async () => {
     supabaseResult.error = { message: "down" };
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     await expect(submitStory(valid)).resolves.toMatchObject({ ok: false });
     vi.mocked(isServiceRoleConfigured).mockReturnValueOnce(false);
     await expect(submitStory(valid)).resolves.toMatchObject({ ok: false });
     expect(sendEmail).not.toHaveBeenCalled();
+    // ...and each failure raises a [FORM-FAILURE] alert (insert, then config).
+    const found = spy.mock.calls.filter((c) => c[0] === "[FORM-FAILURE]").map((c) => JSON.parse(c[1] as string));
+    expect(found).toHaveLength(2);
+    expect(found[0]).toMatchObject({ form: "forms:cheshire_submissions", step: "insert", message: "down" });
+    expect(found[1]).toMatchObject({ form: "forms:cheshire_submissions", step: "config" });
   });
 });
 

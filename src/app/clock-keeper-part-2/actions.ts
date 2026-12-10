@@ -2,6 +2,7 @@
 
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getUser } from "@/lib/auth";
+import { reportFormFailure } from "@/lib/form-alert";
 
 export type ClockKeeperValues = {
   respondentName: string;
@@ -40,6 +41,7 @@ export async function submitClockKeeper(values: ClockKeeperValues): Promise<{ ok
     .insert({ respondent_name: clip(values.respondentName, 256) || null, respondent_email: email || null, ...answers, user_id: user?.id ?? null });
   if (error) {
     console.error("[clock-keeper] insert failed:", error.message);
+    reportFormFailure("clock-keeper", "insert", error.message);
     return { ok: false, error: "Your response couldn't be saved just now. Please try again in a minute." };
   }
   return { ok: true };
