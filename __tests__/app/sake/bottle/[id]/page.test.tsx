@@ -18,7 +18,8 @@ describe("/sake/bottle/[id]", () => {
     const params = generateStaticParams();
     expect(params).toHaveLength(qprSakeDatabase.length);
     expect(new Set(params.map((p) => p.id)).size).toBe(params.length);
-    expect(dynamicParams).toBe(false);
+    // Cold-404 fix (A4): never `false`, or a cold/uncached bottle URL is a 404 on Netlify; unknown ids still 404 via notFound().
+    expect(dynamicParams).not.toBe(false);
   });
 
   it("titles the page with the sake's name, describes it with its own text, and points the canonical at /sake/bottle", async () => {
