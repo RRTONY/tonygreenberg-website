@@ -27,6 +27,6 @@ const SUPPRESSED_PREFIXES = ["/brewsoul", "/attention-theft", "/kava", "/humanos
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (SUPPRESSED_PREFIXES.some((p) => pathname.startsWith(p))) return null;
+  if (pathname === "/blog/best-buy-customer-service-crusade" || SUPPRESSED_PREFIXES.some((p) => pathname.startsWith(p))) return null;
   return <>{children}</>;
 }
