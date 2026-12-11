@@ -46,6 +46,7 @@ import { PostFaq, ShortAnswer, POST_FAQ_ID, POST_FAQ_TITLE, type PostFaqItem } f
 import { extractFurtherReading, type BodyFurtherReading } from "@/lib/sanity/further-reading-body";
 import type { TocHeading } from "@/lib/sanity/essay-body";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BestBuyCrusade } from "@/components/blog/best-buy-crusade";
 
 type PostDetail = {
   _id: string;
@@ -224,6 +225,28 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   // the body never reaches the HTML without the password.
   if (isGatedPost(post.slug.current) && !(await hasUnlocked(post.slug.current))) {
     return <PostPasswordGate slug={post.slug.current} />;
+  }
+
+  if (slug === "best-buy-customer-service-crusade") {
+    const article = getArticleJsonLd({
+      title: post.title,
+      excerpt: post.excerpt,
+      slug: post.slug,
+      publishedAt: post.publishedAt,
+      updatedAt: post.lastUpdated || post._updatedAt,
+      heroImage: post.heroImage,
+      authorName: post.author?.name,
+      authorAvatar: post.author?.avatar,
+      section: post.category?.title,
+    });
+    return (
+      <>
+        <TrackLastBlogVisit slug={slug} title={post.title} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getPostBreadcrumbJsonLd(post)) }} />
+        <BestBuyCrusade title={post.title} body={post.body} slug={slug} categoryHref={post.category ? `/blog/category/${post.category.slug.current}` : "/blog"} />
+      </>
+    );
   }
 
   // "The thread continues": the post's hand-picked "read next" essays in
