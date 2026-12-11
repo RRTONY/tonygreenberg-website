@@ -520,7 +520,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <PostComments slug={post.slug.current} title={post.title} />
             <PostVerdict slug={post.slug.current} />
             <RateThisThinking slug={post.slug.current} topic={(post.category?.title ?? "this").toLowerCase()} />
-            <PostCtas />
+            <PostCtas title={post.title} />
             <MirrorReflection slug={post.slug.current} />
 
             <ArticleFooter data={post} />
