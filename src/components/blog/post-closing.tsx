@@ -23,7 +23,7 @@ export function PostCtas({ title }: { title?: string }) {
       <div className="mb-6 rounded-r-sm border-l-[3px] border-brand-gold-light bg-brand-gold/4 px-5 py-6 sm:px-6">
         <h2 className="mb-2 font-heading text-[1.3rem] text-foreground">Your next renewal is already on the calendar.</h2>
         <p className="mb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-          Tell us which contract is coming up and we will tell you where the leverage is.
+          Tell us which contract is coming up.
         </p>
         <Link
           href={contactHref}
