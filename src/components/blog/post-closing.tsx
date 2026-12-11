@@ -16,9 +16,22 @@ import { postHref } from "@/lib/content/post-redirects";
 const TONY_HEADSHOT =
   "https://cdn.sanity.io/images/a3q1cyqs/production/adce8df75f9f9debc9faeeb90cbcbb5a9e07881a-980x1721.webp";
 
-export function PostCtas() {
+export function PostCtas({ title }: { title?: string }) {
+  const contactHref = title ? `/contact?from=${encodeURIComponent(title)}` : "/contact";
   return (
     <>
+      <div className="mb-6 rounded-r-sm border-l-[3px] border-brand-gold-light bg-brand-gold/4 px-5 py-6 sm:px-6">
+        <h2 className="mb-2 font-heading text-[1.3rem] text-foreground">Your next renewal is already on the calendar.</h2>
+        <p className="mb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+          Tell us which contract is coming up and we will tell you where the leverage is.
+        </p>
+        <Link
+          href={contactHref}
+          className="inline-flex min-h-11 items-center rounded-xs bg-brand-gold px-7 font-mono text-xs tracking-widest text-white uppercase no-underline hover:opacity-90"
+        >
+          Get in touch
+        </Link>
+      </div>
       <div className="mb-6 rounded-r-sm border-l-[3px] border-brand-gold-light bg-brand-gold/4 px-5 py-6 sm:px-6">
         <h2 className="mb-2 font-heading text-[1.3rem] text-foreground">If this resonated, try a diagnostic tool</h2>
         <p className="mb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
