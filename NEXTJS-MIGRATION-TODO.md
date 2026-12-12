@@ -15,10 +15,12 @@
 
 ## Current status
 
-**Business inquiry entry point (2026-12-08, separate review):**
-- [x] Updated the small homepage link to describe the next step. The hero image, headline, layout and assessment button are unchanged.
-- [x] Added a short, prefilled email introduction at `/engage` using its existing inbox. The audit remains available with its original scoring and booking rules. The shortcut adds no data collection or account settings.
-- [ ] Verify the hosted preview on phone and desktop and obtain release approval before publishing.
+**Editorial homepage opening (2026-12-08, separate review):**
+- [x] Kept the Kintsugi image, crop, contrast treatments and Tony’s headline. The first links now open A Living Declaration, Human OS 2.0 and the essay archive. Business credentials remain below the hero. The assessment library, contact and booking remain in their existing locations.
+- [ ] Verify the hosted preview on phone and desktop and confirm the release before publishing.
+
+**Business inquiry entry point (2026-12-08, PR #87 live):**
+- [x] Published and verified the prefilled email introduction at `/engage`. The audit retains its scoring and booking rules. The editorial opening supersedes the homepage business invitation only; `/engage` is unchanged.
 
 **Cinematic homepage corrections (2026-12-08, PR #86 live):**
 - [x] Retained the full-width kintsugi hero, homepage structure and existing navigation; improved contrast and made ABIT secondary. Verified the homepage and Investments after publication.

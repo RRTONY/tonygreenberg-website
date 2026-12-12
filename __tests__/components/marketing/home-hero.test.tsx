@@ -11,13 +11,18 @@ describe("HomeHero", () => {
     expect(screen.getByText("Then I build what comes next.")).toBeInTheDocument();
   });
 
-  it("shows the essay count and the main links", () => {
+  it("leads with the thesis and the work, not an inquiry", () => {
     render(<HomeHero essayCount={312} />);
-    expect(screen.getByText(/312 ESSAYS/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Explore Assessments" })).toHaveAttribute("href", "/find-my");
-    expect(screen.getByRole("link", { name: "READ" })).toHaveAttribute("href", "#essays-archive");
-    expect(screen.getByRole("link", { name: "DIAGNOSE" })).toHaveAttribute("href", "/find-my");
-    expect(screen.getByRole("link", { name: "Tell me what you’re building" })).toHaveAttribute("href", "/engage");
+    expect(screen.getByText("A system should give people more room to think, choose, and act. Too often, it does the opposite.")).toBeInTheDocument();
+    const links = screen.getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/living-declaration",
+      "/humanos",
+      "#essays-archive",
+    ]);
+    expect(screen.getByRole("link", { name: "Read the Declaration" })).toBe(links[0]);
+    expect(screen.getByRole("link", { name: "Human OS 2.0" })).toBe(links[1]);
+    expect(screen.getByRole("link", { name: "Browse 312 essays" })).toBe(links[2]);
   });
 
   it("keeps the original Sanity hero image and removes the waitlist from the hero", () => {

@@ -33,13 +33,14 @@ describe("/ (home)", () => {
     expect(JSON.stringify(meta.openGraph)).not.toMatch(/manuscdn|manus-storage|\/api\/img\//);
   });
 
-  it("renders one H1, the Four Doors, the case file link and the essay archive", async () => {
+  it("renders one H1, the Declaration, Four Doors and the essay archive", async () => {
     vi.mocked(sanityFetch).mockResolvedValue(posts as never);
     vi.mocked(getMostRead).mockResolvedValue({ posts: [], fromAnalytics: false } as never);
     await renderServer(Home());
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { name: /choose how you want to begin/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Case File/ })).toHaveAttribute("href", "/protecting-your-business");
+    expect(screen.getByRole("link", { name: "Read the Declaration" })).toHaveAttribute("href", "/living-declaration");
+    expect(screen.getByRole("link", { name: "Browse 3 essays" })).toHaveAttribute("href", "#essays-archive");
     expect(screen.getAllByText("Five Cups of Trust").length).toBeGreaterThan(0);
     expect(getMostRead).toHaveBeenCalledWith(posts);
   });
