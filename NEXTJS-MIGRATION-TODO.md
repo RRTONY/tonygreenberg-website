@@ -15,6 +15,12 @@
 
 ## Current status
 
+**Human Uptime service page (2026-12-08, separate review):**
+- [x] Added a new data-center human-infrastructure service page at `/human-uptime` with three engagement levels, no displayed pricing, and three concrete use cases.
+- [x] Added a reusable credibility band naming eight documented former RampRate clients on Human Uptime, the homepage, Engage, Amplifier and Diamond Cut.
+- [x] Added Human Uptime to The Work navigation and the sitemap.
+- [ ] Verify the hosted preview on phone and desktop and obtain release approval before publishing.
+
 **Business inquiry entry point (2026-12-08, separate review):**
 - [x] Updated the small homepage link to describe the next step. The hero image, headline, layout and assessment button are unchanged.
 - [x] Added a short, prefilled email introduction at `/engage` using its existing inbox. The audit remains available with its original scoring and booking rules. The shortcut adds no data collection or account settings.

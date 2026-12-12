@@ -64,6 +64,7 @@ export const navCategories: { title: string; items: (NavLink & { foundation?: st
     title: "The Work",
     items: [
       { href: "/engine-room", label: "Engine Room" },
+      { href: "/human-uptime", label: "Human Uptime" },
       { href: "/under-nda", label: "Under NDA" },
       { href: "/intel", label: "Intel" },
       { href: "/clients", label: "The Rolodex" },

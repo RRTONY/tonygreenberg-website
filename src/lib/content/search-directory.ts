@@ -130,6 +130,7 @@ export const SEARCH_DIRECTORY: PageItem[] = [
   { title: "Ecosystem", href: "/ecosystem", description: "Join the ecosystem — from Spark to Builder to Amplifier", tags: ["ecosystem", "join", "subscribe", "community"] },
   { title: "Published", href: "/published", description: "Books, articles, and published works", tags: ["published", "books", "articles", "writing"] },
   { title: "The Rolodex", href: "/clients", description: "25 years of clients — Microsoft, Disney, Goldman Sachs, Nike", tags: ["clients", "rolodex", "companies", "customers"] },
+  { title: "Human Uptime", href: "/human-uptime", description: "Data-center human-infrastructure diligence across workforce, community, power, water, safety and governance", tags: ["human uptime", "data centers", "workforce", "community", "social license", "ratepayer", "water", "diligence", "ai infrastructure"] },
   { title: "Series", href: "/series", description: "Multi-part essay series on specific topics", tags: ["series", "multi-part", "deep dive"] },
   { title: "Framework", href: "/framework", description: "How I'd Approach Your Problem — the 5-step framework", tags: ["framework", "template", "approach", "methodology"] },
   { title: "Assessments", href: "/assessments", description: "Three research-backed tools: Dharma Finder, Consciousness Scale, Grant Study", tags: ["assessments", "quiz", "dharma", "consciousness", "grant study", "purpose", "test"] },

@@ -385,6 +385,7 @@ Tony's deep-dive into kava culture and science:
 - Certification: https://tonygreenberg.com/kava/certification
 
 ## Tools & Commerce
+- Human Uptime (data-center human infrastructure): https://tonygreenberg.com/human-uptime
 - Diamond Cut (vendor analysis): https://tonygreenberg.com/diamond-cut
 - Charity Scorecard: https://tonygreenberg.com/charity-scorecard
 - Ecosystem Map: https://tonygreenberg.com/ecosystem-map

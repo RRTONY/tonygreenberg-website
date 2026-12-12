@@ -17,6 +17,7 @@ import { pickRecentUpdatePosts } from "@/lib/content/recent-updates";
 import { HomeEntityStatement } from "@/components/marketing/home-entity-statement";
 import { NewsletterPopupLazy } from "@/components/marketing/newsletter-popup-lazy";
 import { ReturningVisitorHero } from "@/components/marketing/returning-visitor-hero";
+import { ClientProofBand } from "@/components/marketing/client-proof-band";
 import Link from "next/link";
 
 // Title and description: the owner's yes (2026-10-10) to the "SEO and UX
@@ -70,6 +71,7 @@ export default async function Home() {
       <ReturningVisitorHero />
       <HomeHero essayCount={posts.length} />
       <HomeEntityStatement />
+      <ClientProofBand tone="dark" />
 
       <section className="bg-[#f5f3ee] px-4 py-10 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-250">
